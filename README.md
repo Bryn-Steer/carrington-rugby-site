@@ -1,70 +1,79 @@
-# Getting Started with Create React App
+# Carrington RUFC website (v2)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+The website of Carrington RUFC, "the Pigs": grassroots rugby union in Carrington, Greater Manchester, since 1957.
 
-## Available Scripts
+Built by Xorify with Next.js 16, React 19, TypeScript and Tailwind CSS 4. Every page is statically generated and deploys to Vercel with no extra services.
 
-In the project directory, you can run:
+## Getting started
 
-### `npm start`
+Requires Node.js 20.9 or later.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```bash
+npm install
+npm run dev        # http://localhost:3000, with unconfirmed content outlined
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+| Command | What it does |
+|---|---|
+| `npm run dev` | Development server with hot reload |
+| `npm run build` | Production build |
+| `npm start` | Serve the production build on port 3000 |
+| `npm run check` | Type-check, lint, unit tests and content report |
+| `npm run content:check` | List every fact still awaiting club confirmation (`-- --strict` to fail on hidden items) |
 
-### `npm test`
+## Editing content
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+All club information lives in **`content/`**. Edit it there, not in the page files.
 
-### `npm run build`
+| File | Contains |
+|---|---|
+| `content/club.ts` | Training times and venue, matchday info, contact details, social links, officials, honours, navigation |
+| `content/fixtures.ts` | Upcoming fixtures and the results archive |
+| `content/news.ts` | News articles and match reports |
+| `content/sponsors.ts` | Sponsors and affiliations |
+| `content/photos.ts` | The photo registry: file, size, alt text and focal point |
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Each fact has a `status`:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- `verified`: published by the club on its own channels.
+- `existing`: carried over from v1; shown, but awaiting sign-off.
+- `unconfirmed`: hidden from production builds.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+In development, anything not verified is outlined and its source shows on hover. See `docs/CONTENT-TO-CONFIRM.md`.
 
-### `npm run eject`
+**Adding a fixture:** add an object to `upcomingFixtures` in `content/fixtures.ts`. It appears on the homepage and Fixtures page, with structured data, automatically.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+**Adding a news article:** add an object to `articles` in `content/news.ts`. Its page, listing card, sitemap entry and metadata are generated for you.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+**Adding a photo:** put the JPEG in `public/images/club/`, then register it in `content/photos.ts` with descriptive alt text.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Project structure
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```
+app/            Routes (one folder per page), layout, sitemap, robots, manifest
+components/     Header, footer, shared blocks, form, UI primitives
+content/        Club data (edit here)
+lib/            SEO helpers, enquiry validation, verification rules
+public/         Images, crest and icons, Open Graph image
+tests/          Vitest unit tests
+scripts/        content-check report
+docs/           Audit, content checklist, shot list, deployment, redirects, design system, screenshots
+legacy/         The original v1 Create React App site, preserved for reference (not built)
+```
 
-## Learn More
+## Environment variables
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Copy `.env.example` to `.env.local`. None of the variables are secret, and none are needed to run locally.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+- `NEXT_PUBLIC_SITE_URL`: canonical URL (default `https://www.carringtonrugby.com`).
+- `NEXT_PUBLIC_FORM_ENDPOINT`: optional JSON form endpoint. Without it, forms open the visitor's email app.
+- `NEXT_PUBLIC_SHOW_UNCONFIRMED`: set to `true` to show unconfirmed content in a production build (for preview deploys only).
 
-### Code Splitting
+## Documentation
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- `docs/AUDIT.md`: recovery, the v1 audit, creative direction, and measured results.
+- `docs/CONTENT-TO-CONFIRM.md`: what the club needs to check before launch.
+- `docs/PHOTOGRAPHY-SHOT-LIST.md`: photography to commission.
+- `docs/DEPLOYMENT-CHECKLIST.md`: how to release on Vercel.
+- `docs/REDIRECTS.md`: v1 URL mapping.
+- `docs/DESIGN-SYSTEM.md`: tokens, components and principles.

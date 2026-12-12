@@ -1,0 +1,60 @@
+# Content to confirm with Carrington RUFC before launch
+
+Every fact on the site carries a status in `content/*.ts`. Run `npm run content:check` for the live list; this document adds the context behind each item.
+
+- **Hidden in production** (`unconfirmed`): not shown on a production build until confirmed.
+- **Shown, needs confirming** (`existing`): already published on the v1 live site, so it stays visible. Each still needs a club sign-off. In `npm run dev` these are outlined with a dashed gold border; unconfirmed items get a dashed red border. Hover an outlined item to see its source.
+
+To mark something confirmed, change its `status` to `"verified"` in the relevant content file.
+
+## Priority 1: facts a new player relies on
+
+| Item | Currently shown | Why it needs checking |
+|---|---|---|
+| Training venue | Partington Sports Village, M31 4RB | From the v1 site. The club's own 2023 FYB profile said Wednesdays 7pm at **Flixton fields, M41 5GJ**, and that it was looking for a winter venue. Confirm the current venue and any winter changes. |
+| Training time | Wednesdays, 7:00pm to 8:30pm | From the v1 site. |
+| Cost to try | "Free to come and try" | v1 listed training as "Free". Confirm, and supply membership categories and annual subs for the Membership page (currently a hidden placeholder). |
+| Home ground and matchday address | "Venue confirmed with each fixture" | **The v1 site gave Banky Lane, Sale, M33 5SL as the club address. That is Ashton on Mersey RUFC's ground.** Pitchero lists The Windmill, Manchester Rd, M31 4BD; FYB lists Manchester Road, M31 4DD. No address is published until the club confirms where home games are played. |
+| Kick-off time | "Usually 2:00pm or 3:00pm" | v1 said 2pm; 2018/19 league fixtures kicked off at 3pm. |
+| Contact email | carringtonrufc@gmail.com | From the club's own FYB profile (2023), so marked verified. v1 used hello@carringtonrugby.com and hello@CarringtonPigs.com: confirm which mailbox is monitored. |
+| Phone number | None shown | v1 showed a placeholder (0161 123456). Pitchero lists an official's personal mobile, which has deliberately not been republished. Add a club number only if the club wants one. |
+
+## Priority 2: people, league and sponsors
+
+| Item | Status | Notes |
+|---|---|---|
+| Captain "Alex", vice-captain "Tom" | Shown | First names only, from the v1 About page. Confirm full names, the season, and consent to be named. |
+| Chairman Stuart Brame | Verified | Pitchero officials list, consistent with v1. |
+| Main contact Adam Brame | Hidden | Club FYB profile (2023). |
+| Current league and division (2026/27) | Not shown | Latest published: Halbro North West Leagues, Division 3 South (2018/19). |
+| 2026/27 fixtures | Empty state shown | Add to `content/fixtures.ts` as they are confirmed. Results archive shows verified 2018/19 results. |
+| Xamax (shirt sponsor) | Hidden | Name is visible on match shirts in club photos. Confirm the company, logo files and permission. |
+| Whittakers Fish & Chips (front row sponsor) | Hidden | Historical Pitchero listing. |
+| Hartford Preschool (sponsor of the backs) | Hidden | Historical Pitchero listing. |
+| Sport England | Hidden | The logo appeared in the v1 partner strip. Display only if the club has had Sport England funding and permission to use the mark. |
+| X / Twitter @Carringtonrufc | Hidden | Listed on Pitchero; check it is still active. |
+| Instagram @carrington_rufc | Shown | From v1. |
+
+## Priority 3: editorial
+
+| Item | Notes |
+|---|---|
+| Four v1 articles | Lightly edited for clarity and UK house style. Byline changed from "Bryn Steer" to "Carrington RUFC": confirm the club is happy with that. |
+| "From 'I'll just watch' to 'see you at training'" | The v1 article accidentally repeated the body of article 1. A new body was written from its introduction and **needs the author's review**. |
+| Archive stories (2015/16 title, 2015 Funday, Unders v Overs) | Based only on headlines and taglines from the club's Pitchero news. The Funday article uses a later summer-social photo; swap in a Funday photo if one exists. |
+| Club history | Paraphrased from the club's own history text (FYB profile). Dates are given only where the club published them. |
+| Mission and vision | From the v1 About page; "all ages" removed because only a senior men's team is verified. |
+| Privacy notice | Plain-language draft. The committee should review it and confirm who handles enquiries and how long messages are kept. |
+
+## Removed from v1 (not carried over)
+
+- **Testimonials** from "Albert", "Hugo" and "Chris". These could not be verified as real members. Reinstate only with real quotes and consent.
+- **Statistics** ("36 Pigs in the Pen", "1,464 games played", "1,000,000 pints drunk"): unverifiable and decorative.
+- **Template content still live on v1**: `/event-details` ("Zunzo Fun Run 2023", $45 tickets, a Pennsylvania address), running-club copy on the About page ("vibrant running community"), the Zunzo/"Spotify"/"Slack" partner logos in template sections, and the login, register and cart modals, which did nothing.
+- **Stock photography**: the v1 hero shows Cape Town Stadium. All template runner and product imagery has been dropped.
+- **Summer Event 2026 (20 June 2026)**: this date has passed. The photo is reused in Community.
+
+## Brand assets requested
+
+- The crest as vector artwork (SVG, AI or EPS). The best available raster is 461 × 518 px, which is fine for the website but not for print.
+- The shirt sponsor's logo files, if the sponsorship is confirmed.

@@ -1,0 +1,110 @@
+import type { Sourced } from "@/lib/verification";
+
+/**
+ * Core club facts. Sources:
+ *  - Pitchero club site: https://www.pitchero.com/clubs/carrington1 (data mostly 2015–2019)
+ *  - FYB Rugby club profile (written by the club, Sept 2023): https://www.fybrugby.com/members/carrinngtonrufc
+ *  - v1 website (this repository, `main` branch / legacy/), live at www.carringtonrugby.com
+ */
+
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.carringtonrugby.com").replace(/\/$/, "");
+
+export const club = {
+  name: "Carrington RUFC",
+  longName: "Carrington Rugby Union Football Club",
+  nickname: "The Pigs",
+  founded: 1957,
+  foundedAs: "Shell Carrington RUFC",
+  colours: { primary: "#FF0000", secondary: "#FCE105", label: "Red and gold" },
+  constituentBody: "Cheshire RFU",
+  area: "Carrington, Partington and the wider Trafford area of Greater Manchester",
+} as const;
+
+export interface Fact extends Sourced {
+  value: string;
+}
+
+export const training = {
+  day: { value: "Wednesday", status: "existing", source: "v1 site (Event1)", note: "Club's 2023 FYB profile says Wednesdays 7pm at Flixton fields (M41 5GJ). Confirm current venue." } satisfies Fact,
+  time: { value: "7:00pm – 8:30pm", status: "existing", source: "v1 site (Event1)" } satisfies Fact,
+  venue: { value: "Partington Sports Village", status: "existing", source: "v1 site (Event1)", note: "Confirm venue and whether training moves for winter." } satisfies Fact,
+  postcode: { value: "M31 4RB", status: "existing", source: "v1 site (Event1)" } satisfies Fact,
+  cost: { value: "Free to come and try", status: "existing", source: "v1 site: training nights listed as “Free”", note: "Confirm membership / subs fees before stating any price." } satisfies Fact,
+} as const;
+
+export const matchday = {
+  day: { value: "Saturday", status: "existing", source: "v1 site (Event1)" } satisfies Fact,
+  kickoff: { value: "Usually 2:00pm or 3:00pm", status: "existing", source: "v1 site says 2:00pm; Pitchero league fixtures kicked off at 3:00pm (2018/19)", note: "Confirm standard kick-off time." } satisfies Fact,
+  venue: { value: "Venue confirmed with each fixture", status: "existing", source: "v1 site: “Contact us for location details”", note: "v1 site lists Banky Lane, Sale M33 5SL, which is Ashton on Mersey RUFC's ground. Pitchero lists The Windmill, Manchester Rd, M31 4BD; FYB lists Manchester Road, M31 4DD. Confirm the current home ground before publishing an address." } satisfies Fact,
+} as const;
+
+export const contact = {
+  email: { value: "carringtonrufc@gmail.com", status: "verified", source: "Club FYB profile (2023)", note: "v1 site used hello@carringtonrugby.com and hello@CarringtonPigs.com. Confirm which mailbox is monitored." } satisfies Fact,
+  mainContact: { value: "Adam Brame", status: "unconfirmed", source: "Club FYB profile (2023)" } satisfies Fact,
+  phone: { value: "", status: "unconfirmed", source: "v1 site showed a placeholder (0161 123456). Pitchero lists an official's personal mobile, deliberately not republished." } satisfies Fact,
+} as const;
+
+export interface SocialLink extends Sourced {
+  label: string;
+  handle: string;
+  href: string;
+}
+
+export const socials: SocialLink[] = [
+  { label: "Instagram", handle: "@carrington_rufc", href: "https://www.instagram.com/carrington_rufc/", status: "existing", source: "v1 site header" },
+  { label: "Facebook", handle: "CRUFCpigs", href: "https://www.facebook.com/CRUFCpigs/", status: "verified", source: "Pitchero club site" },
+  { label: "X", handle: "@Carringtonrufc", href: "https://x.com/Carringtonrufc", status: "unconfirmed", source: "Pitchero club site", note: "Check the account is still active." },
+];
+
+export const officials = [
+  { role: "Chairman", name: "Stuart Brame", shortName: "Stuart", status: "verified", source: "Pitchero officials list; v1 site “Stuart – Chairman”" },
+  { role: "Captain", name: "Alex", shortName: "Alex", status: "existing", source: "v1 About page", note: "Confirm full name and season." },
+  { role: "Vice-captain", name: "Tom", shortName: "Tom", status: "existing", source: "v1 About page", note: "Confirm full name and season." },
+] as const satisfies readonly (Sourced & { role: string; name: string; shortName: string })[];
+
+export const honours = [
+  { season: "2015/16", title: "League winners, Division 4 East", status: "verified", source: "Pitchero news, 14 May 2016: “Its Official, Div 4 East League Winners”" },
+] as const satisfies readonly (Sourced & { season: string; title: string })[];
+
+export const teams = [
+  {
+    slug: "first-xv",
+    name: "Senior men’s XV",
+    short: "1st XV",
+    description:
+      "Carrington’s senior side plays league rugby on Saturdays through the season. New players, returning players and old hands all train together and are picked from the same squad.",
+    status: "verified" as const,
+    source: "Pitchero (Senior: 1st XV); FYB profile: 1 men's team (2023)",
+    note: "Confirm current league and division for 2026/27.",
+  },
+];
+
+export const navigation = [
+  { href: "/about", label: "Club" },
+  { href: "/teams", label: "Teams" },
+  { href: "/fixtures", label: "Fixtures" },
+  { href: "/training", label: "Training" },
+  { href: "/news", label: "News" },
+  { href: "/community", label: "Community" },
+  { href: "/contact", label: "Contact" },
+] as const;
+
+export const footerNavigation = {
+  Club: [
+    { href: "/about", label: "About the club" },
+    { href: "/history", label: "Club history" },
+    { href: "/teams", label: "Teams" },
+    { href: "/news", label: "News and match reports" },
+  ],
+  Play: [
+    { href: "/membership", label: "Join the club" },
+    { href: "/training", label: "Training" },
+    { href: "/fixtures", label: "Fixtures and results" },
+  ],
+  "Get involved": [
+    { href: "/community", label: "Community" },
+    { href: "/volunteer", label: "Volunteer" },
+    { href: "/sponsors", label: "Sponsors and partners" },
+    { href: "/contact", label: "Contact" },
+  ],
+} as const;

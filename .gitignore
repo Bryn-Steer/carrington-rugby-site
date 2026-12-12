@@ -151,3 +151,15 @@ dist
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# --- redesign-v2 (Next.js) ---
+/.next/
+/out/
+/legacy/node_modules/
+/legacy/build/
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+.env*
+!.env.example
+/test-results/

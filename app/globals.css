@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+/*
+ * Carrington RUFC design tokens.
+ * Palette is taken from the kit: red and gold halves, navy shorts.
+ * Every colour pair used for text meets WCAG 2.2 AA (see docs/DESIGN-SYSTEM.md).
+ */
+@theme {
+  --color-scarlet: #d11f1a;       /* crest red, slightly deepened for AA on white */
+  --color-scarlet-deep: #a8140f;  /* hover / pressed */
+  --color-gold: #f6c415;          /* crest gold; text on gold is always navy */
+  --color-gold-soft: #fbe7a1;
+  --color-navy: #12203a;          /* shorts navy: dark surfaces and body text */
+  --color-navy-2: #1c2d4d;
+  --color-navy-3: #2b3f66;
+  --color-chalk: #eef0f3;         /* cool pitch-line grey for quiet surfaces */
+  --color-mist: #c9d0dc;          /* muted text on navy (AA: 10.5:1) */
+  --color-slate: #4b5670;         /* muted text on white (AA: 7.3:1) */
+
+  --font-display: var(--font-big-shoulders), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+
+  --text-mega: clamp(4rem, 13vw, 12.5rem);
+  --text-mega--line-height: 0.84;
+  --text-display: clamp(3rem, 7.4vw, 7rem);
+  --text-display--line-height: 0.9;
+  --text-title: clamp(2.25rem, 4.6vw, 4.25rem);
+  --text-title--line-height: 0.95;
+  --text-heading: clamp(1.6rem, 2.6vw, 2.25rem);
+  --text-heading--line-height: 1;
+  --text-lede: clamp(1.125rem, 1.5vw, 1.375rem);
+  --text-lede--line-height: 1.5;
+
+  --spacing-section: clamp(4.5rem, 10vw, 9rem);
+  --spacing-gutter: clamp(1.25rem, 4vw, 3.5rem);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  body {
+    @apply bg-white font-sans text-navy antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    font-variation-settings: "wdth" 100;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display font-extrabold;
+    font-variation-settings: "opsz" 72;
+    text-wrap: balance;
+    letter-spacing: -0.005em;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-gold); color: var(--color-navy); }
+
+  :focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 0;
+  }
+  .on-light :focus-visible,
+  .on-light:focus-visible { outline-color: var(--color-scarlet); }
+}
+
+@layer components {
+  /* Page frame: content column with fluid gutters */
+  .frame {
+    width: 100%;
+    max-width: 92rem;
+    margin-inline: auto;
+    padding-inline: var(--spacing-gutter);
+  }
+
+  /*
+   * The signature: the crest's diagonal red/gold split.
+   * Used sparingly, as a hard edge where a section meets photography.
+   */
+  .cut-br { clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut, 5vw)), 0 100%); }
+  .cut-tl { clip-path: polygon(0 var(--cut, 5vw), 100% 0, 100% 100%, 0 100%); }
+
+  .halves {
+    background: linear-gradient(var(--halves-angle, 112deg), var(--color-scarlet) 0 50%, var(--color-gold) 50% 100%);
+  }
+
+  /* Small label: sentence case, condensed, never tracked-out caps */
+  .kicker {
+    font-family: var(--font-sans);
+    font-variation-settings: "wdth" 75;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.01em;
+  }
+
+  /* Long-form article text */
+  .prose-club { max-width: 38rem; }
+  .prose-club p { margin-block: 0 1.25em; font-size: 1.125rem; line-height: 1.7; }
+  .prose-club h2 {
+    font-size: clamp(1.75rem, 3vw, 2.4rem);
+    line-height: 1;
+    margin-block: 2.2em 0.6em;
+  }
+
+  /* Underlined text link with a confident offset */
+  .link {
+    text-decoration-line: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.22em;
+    text-decoration-color: currentColor;
+    transition: text-decoration-color 150ms;
+  }
+  .link:hover { text-decoration-color: var(--color-scarlet); }
+  .on-navy .link:hover { text-decoration-color: var(--color-gold); }
+}
+
+/* One orchestrated moment: the hero headline rises in on load. */
+@media (prefers-reduced-motion: no-preference) {
+  .rise > * {
+    animation: rise 900ms var(--ease-out-expo) both;
+    animation-delay: calc(var(--i, 0) * 90ms + 120ms);
+  }
+  @keyframes rise {
+    from { transform: translateY(0.35em); opacity: 0; clip-path: inset(0 0 100% 0); }
+    to { transform: none; opacity: 1; clip-path: inset(0 0 -10% 0); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

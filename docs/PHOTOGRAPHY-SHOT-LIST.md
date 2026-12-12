@@ -50,6 +50,27 @@ The redesign uses only genuine club photography: 11 images in total. That is eno
 - Sponsor logos clearly visible on shirts in close detail.
 - A sponsor representative with the squad, if the relationship allows.
 
+## v3 art direction (what new photography should look like)
+
+The v3 site frames every photograph with the crest's 17° slant and grades it to sit on midnight navy and warm paper. New shots should suit that:
+
+- **Documentary, not posed.** Real moments at training and matchdays: laces being tied, cones going out, the walk off the pitch, the clubhouse after. Avoid staged "thumbs up" groups.
+- **Evening light.** The two dusk training portraits are the best images the club has. Wednesday sessions at sunset are the house look.
+- **Room on one side.** Slanted windows cut a corner, so keep faces away from the frame edges.
+- **Club kit.** Red and gold shirts wherever possible. The current evening player portrait shows a Japan shirt and should be replaced first.
+- **Details.** Close-ups (boots, ball, tape, the crest on a shirt) are used as texture beside text. Shoot plenty.
+- **Graded in the pipeline.** Supply ungraded JPEGs. `scripts/grade-photos.py` applies the house grade (tamed greens, navy shadows, warm highlights) and makes monochrome variants for heritage use.
+
+## Video, later
+
+Video is not needed to launch, and the site does not use placeholder footage. When the club has real material, it should be used like this:
+
+1. **A 6–10 second silent loop** of Wednesday training at dusk for the homepage hero, behind the same diagonal split. Shot horizontally, steady, with no faces close to the split line. Under 2MB (H.264 and WebM), with a still photograph as its poster. It will not play for visitors who ask for reduced motion.
+2. **A 60–90 second "first night" film**, from arriving at the car park to the post-session drink, for Join the club and social channels. Captions are required.
+3. **Short vertical clips** (tries, lineouts, socials) for Instagram, linked from Stories rather than embedded.
+
+Host the larger films on YouTube or Vimeo, and load them only after a click so the site stays fast.
+
 ## Technical guidance
 
 - Deliver JPEGs at full resolution in sRGB. The site generates responsive AVIF and WebP versions automatically.

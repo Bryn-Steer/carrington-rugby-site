@@ -42,3 +42,11 @@ export const archiveSeasonLabel = "2018/19";
 export function formatMatchDate(iso: string, opts: Intl.DateTimeFormatOptions = { weekday: "short", day: "numeric", month: "short", year: "numeric" }) {
   return new Intl.DateTimeFormat("en-GB", { ...opts, timeZone: "Europe/London" }).format(new Date(`${iso}T12:00:00Z`));
 }
+
+/**
+ * Where to check fixtures while this site has none confirmed. Only channels
+ * the club itself runs or has published through.
+ */
+export const fixtureSources: ({ label: string; href: string; note: string } & Sourced)[] = [
+  { label: "Carrington on Pitchero", href: "https://www.pitchero.com/clubs/carrington1", note: "The club’s results archive and older news", status: "verified", source: "Club’s own Pitchero site" },
+];

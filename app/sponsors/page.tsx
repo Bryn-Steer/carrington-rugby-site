@@ -1,8 +1,8 @@
-import { PageHero } from "@/components/blocks";
+import { IntroWindow } from "@/components/blocks";
 import { Confirm } from "@/components/Confirm";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { JsonLd } from "@/components/JsonLd";
-import { Photo, SectionHead } from "@/components/ui";
+import { Folio, Lines } from "@/components/ui";
 import { contact } from "@/content/club";
 import { affiliations, partners } from "@/content/sponsors";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
@@ -25,23 +25,29 @@ export default function SponsorsPage() {
   const shown = publishable(partners);
   return (
     <>
-      <PageHero
-        title="Sponsors and partners"
-        intro={<p>Grassroots rugby runs on local support. Partnering with Carrington puts your business at the heart of a club with deep roots in the community.</p>}
-        photo="maul"
+      <IntroWindow
+        title={["Your name on", <span key="v" className="voice text-gold">the red and gold.</span>]}
         crumbs={[{ href: "/sponsors", label: "Sponsors" }]}
+        photo="maul"
+        focus="40% 50%"
+        intro={<p>Grassroots rugby runs on local support. Partnering with Carrington puts your business at the heart of a club with deep roots in the community.</p>}
       />
 
       {shown.length ? (
-        <section aria-labelledby="current" className="py-section">
-          <div className="frame">
-            <SectionHead id="current" title="Our partners" />
-            <ul className="mt-12 grid gap-px bg-navy/15 sm:grid-cols-2 lg:grid-cols-4">
+        <section aria-labelledby="current" className="bg-paper py-section">
+          <div className="frame grid gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <Folio n="01">With thanks to</Folio>
+              <h2 id="current" className="sr-only">Our partners</h2>
+            </div>
+            <ul className="border-t border-midnight/15 lg:col-span-8">
               {shown.map((p) => (
-                <Confirm key={p.name} fact={p} as="li" className="flex min-h-40 flex-col justify-end bg-white p-6">
-                  <span className="font-display text-3xl leading-none font-extrabold uppercase">{p.name}</span>
-                  <span className="mt-2 text-slate">{p.role}</span>
-                  {p.href ? <a href={p.href} className="link mt-3 text-sm font-semibold" rel="noopener noreferrer sponsored" target="_blank">Visit website<span className="sr-only"> for {p.name} (opens in a new tab)</span></a> : null}
+                <Confirm key={p.name} fact={p} as="li" className="grid gap-2 border-b border-midnight/15 py-7 sm:grid-cols-[1fr_auto] sm:items-baseline">
+                  <span className="font-display text-[clamp(2.2rem,4.4vw,4rem)] leading-none font-bold [font-variation-settings:'wdth'_75,'opsz'_96]">{p.name}</span>
+                  <span className="flex items-baseline gap-6">
+                    <span className="label text-stone">{p.role}</span>
+                    {p.href ? <a href={p.href} className="link text-sm font-semibold" rel="noopener noreferrer sponsored" target="_blank">Visit<span className="sr-only"> {p.name} (opens in a new tab)</span></a> : null}
+                  </span>
                 </Confirm>
               ))}
             </ul>
@@ -49,43 +55,45 @@ export default function SponsorsPage() {
         </section>
       ) : null}
 
-      <section aria-labelledby="options" className="on-navy bg-navy py-section text-white">
+      <section aria-labelledby="options" className="border-t border-midnight/10 bg-paper py-section">
         <div className="frame grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <SectionHead id="options" tone="dark" title="Ways to partner with the Pigs">
-              <p>Packages can be shaped around your budget and what you want to achieve.</p>
-            </SectionHead>
-            <div className="relative mt-10 aspect-[4/3] overflow-hidden">
-              <Photo name="squad" sizes="(min-width: 1024px) 40vw, 100vw" />
-            </div>
+            <Folio n="02">Ways to partner</Folio>
+            <h2 id="options" className="mt-10 text-title" data-reveal="">
+              <Lines lines={["Shaped around", <span key="v" className="voice text-red-deep">your budget.</span>]} />
+            </h2>
+            <p className="mt-8 max-w-sm text-stone">Packages can be shaped around what you want to achieve: visibility, goodwill, or simply backing your local club.</p>
           </div>
-          <ul className="grid gap-px self-start bg-white/15 sm:grid-cols-2 lg:col-span-7">
-            {options.map((o) => (
-              <li key={o.title} className="bg-navy p-7">
-                <h3 className="text-heading text-gold uppercase">{o.title}</h3>
-                <p className="mt-3 text-mist">{o.body}</p>
+          <ol className="border-t border-midnight/15 lg:col-span-6 lg:col-start-7">
+            {options.map((o, i) => (
+              <li key={o.title} className="grid grid-cols-[3rem_1fr] gap-x-4 border-b border-midnight/15 py-8" data-reveal="fade">
+                <span className="label pt-2 text-red-deep">{String(i + 1).padStart(2, "0")}</span>
+                <div>
+                  <h3 className="text-heading">{o.title}</h3>
+                  <p className="mt-3 text-stone">{o.body}</p>
+                </div>
               </li>
             ))}
-          </ul>
+          </ol>
         </div>
       </section>
 
-      <section aria-labelledby="sponsor-form" className="bg-chalk py-section">
+      <section id="enquire" aria-labelledby="sponsor-form" className="scroll-mt-16 on-dark bg-midnight py-section">
         <div className="frame grid gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <SectionHead id="sponsor-form" title="Start a conversation">
-              <p>Tell us about your business and what you’re looking for.</p>
-            </SectionHead>
-            <div className="mt-10">
-              <h3 className="font-display text-2xl font-extrabold uppercase">Affiliations</h3>
-              <ul className="mt-3 space-y-2">
+          <div className="text-bone lg:col-span-4">
+            <Folio n="03" tone="dark">Start a conversation</Folio>
+            <h2 id="sponsor-form" className="mt-10 text-title">Let’s talk <span className="voice text-gold">about your business.</span></h2>
+            <p className="mt-6 text-fog">Tell us about your business and what you’re looking for. Someone from the committee will reply.</p>
+            <div className="mt-12 border-t border-white/12 pt-6">
+              <h3 className="label text-fog-2 [font-variation-settings:normal]">Affiliations</h3>
+              <ul className="mt-4 space-y-2">
                 {affiliations.map((a) => (
                   <li key={a.name}><a className="link" href={a.href} target="_blank" rel="noopener noreferrer">{a.name}<span className="sr-only"> (opens in a new tab)</span></a></li>
                 ))}
               </ul>
             </div>
           </div>
-          <div className="bg-white p-6 sm:p-10 lg:col-span-8">
+          <div className="on-paper bg-paper p-6 sm:p-10 lg:col-span-7 lg:col-start-6">
             <EnquiryForm to={contact.email.value} defaultInterest="sponsorship" heading="Sponsorship enquiry" />
           </div>
         </div>

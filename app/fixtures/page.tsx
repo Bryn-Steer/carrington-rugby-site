@@ -1,9 +1,8 @@
-import { FixtureBoard, JoinBand, PageHero, ResultsArchive } from "@/components/blocks";
-import { Confirm } from "@/components/Confirm";
+import { Closing, IntroWindow, MatchdayFacts, ResultsLedger, SeasonLedger } from "@/components/blocks";
 import { JsonLd } from "@/components/JsonLd";
-import { SectionHead } from "@/components/ui";
+import { Folio, Lines } from "@/components/ui";
 import { club, honours, matchday, siteUrl } from "@/content/club";
-import { upcomingFixtures } from "@/content/fixtures";
+import { archiveSeasonLabel, upcomingFixtures } from "@/content/fixtures";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { publishable } from "@/lib/verification";
 
@@ -28,54 +27,61 @@ export default function FixturesPage() {
 
   return (
     <>
-      <PageHero
-        title="Fixtures and results"
-        intro={<p>League rugby on {matchday.day.value}s through the season. Players, families and anyone who fancies an afternoon of rugby are welcome on the touchline.</p>}
+      <IntroWindow
+        title={["Matchday."]}
+        crumbs={[{ href: "/fixtures", label: "Fixtures and results" }]}
         photo="tackle"
-        crumbs={[{ href: "/fixtures", label: "Fixtures" }]}
+        focus="55% 40%"
+        intro={<p>League rugby on {matchday.day.value}s through the season. Players, families and anyone who fancies an afternoon of rugby are welcome on the touchline.</p>}
+        aside={<MatchdayFacts />}
       />
 
-      <section aria-labelledby="season" className="py-section">
-        <div className="frame grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <SectionHead id="season" title="This season">
-              <p>The 2026/27 fixture list will be published here as matches are confirmed.</p>
-            </SectionHead>
-            <dl className="mt-10 space-y-5">
-              <Confirm fact={matchday.kickoff} as="div" className="border-t-2 border-navy pt-3">
-                <dt className="kicker text-slate">Kick-off</dt>
-                <dd className="font-display text-3xl font-extrabold uppercase">{matchday.kickoff.value}</dd>
-              </Confirm>
-              <Confirm fact={matchday.venue} as="div" className="border-t-2 border-navy pt-3">
-                <dt className="kicker text-slate">Venue</dt>
-                <dd className="font-display text-3xl font-extrabold uppercase">{matchday.venue.value}</dd>
-              </Confirm>
-            </dl>
+      <section aria-labelledby="season" className="on-dark border-t border-white/10 bg-midnight py-section text-bone">
+        <div className="frame grid gap-14 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <Folio n="01" tone="dark">This season</Folio>
+            <h2 id="season" className="mt-10 text-heading">Season 2026/27</h2>
+            <p className="mt-5 max-w-xs text-fog">Fixtures are added as soon as the club confirms them, with structured data so they appear correctly in search.</p>
           </div>
-          <div className="lg:col-span-7"><FixtureBoard /></div>
+          <div className="lg:col-span-7 lg:col-start-6"><SeasonLedger /></div>
         </div>
       </section>
 
-      <section aria-label="Results archive" className="bg-chalk py-section">
-        <div className="frame grid gap-12 lg:grid-cols-12">
-          <div className="min-w-0 lg:col-span-8"><ResultsArchive /></div>
-          <aside className="lg:col-span-4">
-            <h2 className="font-display text-3xl font-extrabold uppercase">Honours</h2>
-            <ul className="mt-4 space-y-4">
-              {honours.map((h) => (
-                <li key={h.season} className="border-t-4 border-gold bg-white p-5">
-                  <p className="font-display text-4xl leading-none font-extrabold text-scarlet">{h.season}</p>
-                  <p className="mt-1 font-semibold">{h.title}</p>
-                </li>
-              ))}
-            </ul>
-          </aside>
+      <section aria-labelledby="results" className="bg-paper py-section">
+        <div className="frame grid gap-14 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <Folio n="02">Results</Folio>
+            <h2 id="results" className="mt-10 text-title" data-reveal="">
+              <Lines lines={["The last", <span key="v" className="voice text-red-deep">published season.</span>]} />
+            </h2>
+            <p className="mt-8 max-w-sm text-stone">
+              These are the most recent results the club has published online, from {archiveSeasonLabel}. Newer results will be added here as they are confirmed. Scores are shown Carrington first.
+            </p>
+          </div>
+          <div className="min-w-0 lg:col-span-7 lg:col-start-6"><ResultsLedger /></div>
         </div>
       </section>
 
-      <JoinBand title="Want a game on Saturday?">
+      <section aria-labelledby="honours" className="border-t border-midnight/10 bg-paper py-section">
+        <div className="frame grid gap-10 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-4">
+            <Folio n="03">Honours</Folio>
+            <h2 id="honours" className="sr-only">Honours</h2>
+          </div>
+          <ul className="lg:col-span-8">
+            {honours.map((h) => (
+              <li key={h.season} className="flex flex-wrap items-baseline gap-x-10 gap-y-2" data-reveal="fade">
+                <span className="tabular font-display text-[clamp(5rem,14vw,12rem)] leading-[0.8] font-bold tracking-[-0.04em] text-red [font-variation-settings:'wdth'_100,'opsz'_96]">{h.season}</span>
+                <span className="voice text-[clamp(1.8rem,3vw,2.8rem)] leading-tight">{h.title}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <Closing photo="maul" title={["Want a game", <span key="v" className="voice text-gold">on Saturday?</span>]} secondary={{ href: "/training", label: "Training details" }}>
         <p>Saturday’s team is picked from the players who train on Wednesday. Come along, get to know the squad, and you could be in the matchday squad sooner than you think.</p>
-      </JoinBand>
+      </Closing>
       {events.map((e, i) => <JsonLd key={i} data={e} />)}
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Fixtures and results", path: "/fixtures" }])} />
     </>

@@ -1,8 +1,8 @@
-# Carrington RUFC website (v2)
+# Carrington RUFC website (v3)
 
 The website of Carrington RUFC, "the Pigs": grassroots rugby union in Carrington, Greater Manchester, since 1957.
 
-Built by Xorify with Next.js 16, React 19, TypeScript and Tailwind CSS 4. Every page is statically generated and deploys to Vercel with no extra services.
+Designed and built by Xorify with Next.js 16, React 19, TypeScript and Tailwind CSS 4. Every page is statically generated and deploys to Vercel with no extra services.
 
 ## Getting started
 
@@ -45,18 +45,19 @@ In development, anything not verified is outlined and its source shows on hover.
 
 **Adding a news article:** add an object to `articles` in `content/news.ts`. Its page, listing card, sitemap entry and metadata are generated for you.
 
-**Adding a photo:** put the JPEG in `public/images/club/`, then register it in `content/photos.ts` with descriptive alt text.
+**Adding a photo:** put the untouched original in `assets-src/photos/`, add it to `scripts/grade-photos.py` and run `python3 scripts/grade-photos.py` (needs Pillow). This applies the house grade and writes the web version to `public/images/club/`. Then register it in `content/photos.ts` with descriptive alt text and a focal point.
 
 ## Project structure
 
 ```
-app/            Routes (one folder per page), layout, sitemap, robots, manifest
-components/     Header, footer, shared blocks, form, UI primitives
+app/            Routes (one folder per page), layout, sitemap, robots, manifest; concepts/ holds the v3 concept prototypes (dev only, 404 in production)
+components/     Shared blocks, form, Find your place, UI primitives; site/ holds header, menu, footer and reveal observer
 content/        Club data (edit here)
 lib/            SEO helpers, enquiry validation, verification rules
 public/         Images, crest and icons, Open Graph image
 tests/          Vitest unit tests
-scripts/        content-check report
+scripts/        content-check report, photo grading pipeline
+assets-src/     Untouched source photographs (not served)
 docs/           Audit, content checklist, shot list, deployment, redirects, design system, screenshots
 legacy/         The original v1 Create React App site, preserved for reference (not built)
 ```
@@ -71,7 +72,8 @@ Copy `.env.example` to `.env.local`. None of the variables are secret, and none 
 
 ## Documentation
 
-- `docs/AUDIT.md`: recovery, the v1 audit, creative direction, and measured results.
+- `docs/XORIFY-CREATIVE-DIRECTION.md`: v3 creative direction, concepts, systems, QA results and outstanding items.
+- `docs/AUDIT.md`: recovery, the v1 audit, v2 creative direction, and measured results.
 - `docs/CONTENT-TO-CONFIRM.md`: what the club needs to check before launch.
 - `docs/PHOTOGRAPHY-SHOT-LIST.md`: photography to commission.
 - `docs/DEPLOYMENT-CHECKLIST.md`: how to release on Vercel.

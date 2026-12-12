@@ -1,4 +1,5 @@
 import type { Sourced } from "@/lib/verification";
+import type { PhotoKey } from "./photos";
 
 /**
  * Core club facts. Sources:
@@ -79,22 +80,31 @@ export const teams = [
   },
 ];
 
+/** Compact header links (desktop only). Everything else lives in the menu. */
 export const navigation = [
-  { href: "/about", label: "Club" },
-  { href: "/teams", label: "Teams" },
-  { href: "/fixtures", label: "Fixtures" },
+  { href: "/fixtures", label: "Matchday" },
   { href: "/training", label: "Training" },
-  { href: "/news", label: "News" },
-  { href: "/community", label: "Community" },
-  { href: "/contact", label: "Contact" },
+  { href: "/about", label: "The club" },
 ] as const;
+
+/** The full-screen menu: numbered, each with a photograph for its window. */
+export const menu = [
+  { href: "/about", label: "The club", note: "Since 1957", photo: "squad" },
+  { href: "/teams", label: "Teams", note: "One squad", photo: "huddle" },
+  { href: "/fixtures", label: "Matchday", note: "Fixtures and results", photo: "tackle" },
+  { href: "/training", label: "Training", note: "Wednesday nights", photo: "duskCoach" },
+  { href: "/news", label: "Stories", note: "News and reports", photo: "lineout" },
+  { href: "/community", label: "Community", note: "Beyond the pitch", photo: "socialGroup" },
+  { href: "/volunteer", label: "Volunteer", note: "Help run the club", photo: "conesDetail" },
+  { href: "/contact", label: "Contact", note: "Say hello", photo: "squadLine" },
+] as const satisfies readonly { href: string; label: string; note: string; photo: PhotoKey }[];
 
 export const footerNavigation = {
   Club: [
     { href: "/about", label: "About the club" },
     { href: "/history", label: "Club history" },
     { href: "/teams", label: "Teams" },
-    { href: "/news", label: "News and match reports" },
+    { href: "/news", label: "Stories and reports" },
   ],
   Play: [
     { href: "/membership", label: "Join the club" },

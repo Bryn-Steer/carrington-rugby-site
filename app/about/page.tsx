@@ -1,7 +1,7 @@
-import { JoinBand, MoreLink, PageHero } from "@/components/blocks";
+import { Closing, IntroPaper } from "@/components/blocks";
 import { Confirm } from "@/components/Confirm";
 import { JsonLd } from "@/components/JsonLd";
-import { Photo, SectionHead } from "@/components/ui";
+import { Folio, Frame, Lines, TextLink } from "@/components/ui";
 import { club, honours, officials } from "@/content/club";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
@@ -21,82 +21,109 @@ const values = [
 export default function AboutPage() {
   return (
     <>
-      <PageHero
-        title="A club where everyone belongs"
-        intro={<p>Carrington RUFC has played rugby union in this corner of Greater Manchester since {club.founded}. Known to everyone as the Pigs, the club is run by volunteers and open to anyone who wants to play.</p>}
+      <IntroPaper
+        title={["A club, not", <span key="v" className="voice text-red-deep">just a team.</span>]}
+        crumbs={[{ href: "/about", label: "The club" }]}
         photo="squad"
-        crumbs={[{ href: "/about", label: "About" }]}
-      />
+        intro={<p>Carrington RUFC has played rugby union in this corner of Greater Manchester since {club.founded}. Known to everyone as the Pigs, the club is run by volunteers and open to anyone who wants to play.</p>}
+      >
+        <dl className="grid grid-cols-3 gap-4">
+          {[["Founded", String(club.founded)], ["Colours", "Red and gold"], ["Affiliated", "Cheshire RFU"]].map(([k, v]) => (
+            <div key={k}>
+              <dt className="label text-stone">{k}</dt>
+              <dd className="mt-2 font-semibold">{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </IntroPaper>
 
-      <section aria-labelledby="mission" className="py-section">
-        <div className="frame grid gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <SectionHead id="mission" title="What we’re here for">
-              <Confirm fact={{ status: "existing", source: "v1 About page: “Our Mission” and “Our Vision”" }} as="div">
-                <p>To run a welcoming, inclusive rugby club where people of all abilities and backgrounds can enjoy the game, grow in confidence and feel part of a strong community.</p>
-                <p className="mt-4">We want Carrington to be known as the home of inclusive rugby in Manchester: a club where community, enjoyment and opportunity come before ego.</p>
-              </Confirm>
-            </SectionHead>
-          </div>
-          <div className="relative aspect-[4/5] overflow-hidden lg:col-span-5 lg:col-start-8">
-            <Photo name="duskCoach" sizes="(min-width: 1024px) 40vw, 100vw" />
-          </div>
-        </div>
-      </section>
-
-      <section aria-labelledby="values" className="bg-chalk py-section">
-        <div className="frame">
-          <SectionHead id="values" title="What the Pigs stand for" />
-          <ul className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2">
-            {values.map((v) => (
-              <li key={v.title} className="border-t-4 border-navy pt-5">
-                <h3 className="text-heading uppercase">{v.title}</h3>
-                <p className="mt-3 max-w-md text-slate">{v.body}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section aria-labelledby="people" className="py-section">
+      {/* Mission: a pull quote beside the plain statement */}
+      <section aria-labelledby="mission" className="bg-paper py-section">
         <div className="frame grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <SectionHead id="people" title="The people who run it">
-              <p>Carrington is run entirely by volunteers: players, former players and friends of the club who give up their evenings and weekends.</p>
-            </SectionHead>
-            <div className="mt-8"><MoreLink href="/volunteer">Lend a hand</MoreLink></div>
+          <div className="lg:col-span-6">
+            <Folio n="01">What we’re here for</Folio>
+            <h2 id="mission" className="voice mt-10 text-[clamp(2.4rem,4.4vw,4.4rem)] leading-[1] text-midnight" data-reveal="fade">
+              “The home of inclusive rugby in Manchester.”
+            </h2>
           </div>
-          <dl className="grid gap-px self-start bg-navy/15 sm:grid-cols-3 lg:col-span-7">
-            {officials.map((o) => (
-              <Confirm key={o.role} fact={o} as="div" className="bg-white p-6">
-                <dt className="kicker text-slate">{o.role}</dt>
-                <dd className="mt-1 font-display text-3xl font-extrabold uppercase">{o.name}</dd>
-              </Confirm>
-            ))}
-          </dl>
+          <Confirm fact={{ status: "existing", source: "v1 About page: “Our Mission” and “Our Vision”" }} as="div" className="space-y-5 text-lede lg:col-span-5 lg:col-start-8 lg:pt-20">
+            <p>To run a welcoming, inclusive rugby club where people of all abilities and backgrounds can enjoy the game, grow in confidence and feel part of a strong community.</p>
+            <p className="text-stone">We want Carrington to be known as the home of inclusive rugby in Manchester: a club where community, enjoyment and opportunity come before ego.</p>
+          </Confirm>
         </div>
       </section>
 
-      <section aria-labelledby="heritage" className="on-navy bg-navy py-section text-white">
-        <div className="frame grid gap-12 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <SectionHead id="heritage" tone="dark" title={`Founded ${club.founded}. Still here.`}>
-              <p>From the Shell works team to the club it is today, Carrington has survived losing its ground, a change of name and a spell out of the league, every time thanks to the people who refused to let it go.</p>
-            </SectionHead>
-            <div className="mt-8 [&_a]:text-white"><MoreLink href="/history">Read the club history</MoreLink></div>
-          </div>
-          <ul className="lg:col-span-5">
-            {honours.map((h) => (
-              <li key={h.season} className="border-t-2 border-gold pt-4">
-                <p className="font-display text-6xl leading-none font-extrabold text-gold">{h.season}</p>
-                <p className="mt-2 text-lede">{h.title}</p>
+      {/* Values: a numbered manifesto */}
+      <section aria-labelledby="values" className="border-t border-midnight/10 bg-paper py-section">
+        <div className="frame">
+          <Folio n="02">What the Pigs stand for</Folio>
+          <h2 id="values" className="sr-only">What the Pigs stand for</h2>
+          <ol className="mt-12 border-t border-midnight/15">
+            {values.map((v, i) => (
+              <li key={v.title} className="grid gap-4 border-b border-midnight/15 py-8 sm:grid-cols-12 sm:items-baseline sm:gap-8 sm:py-10" data-reveal="fade">
+                <span className="voice text-5xl leading-none text-red-deep sm:col-span-2 sm:text-7xl">{i + 1}.</span>
+                <h3 className="text-[clamp(2rem,4.4vw,4.2rem)] leading-[0.9] sm:col-span-6">{v.title}</h3>
+                <p className="max-w-sm text-stone sm:col-span-4">{v.body}</p>
               </li>
             ))}
-          </ul>
+          </ol>
         </div>
       </section>
 
-      <JoinBand />
+      {/* The honours board: how a clubhouse records its people */}
+      <section aria-labelledby="board" className="on-dark bg-midnight py-section text-bone">
+        <div className="frame grid gap-16 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <Folio n="03" tone="dark">The people who run it</Folio>
+            <h2 id="board" className="mt-10 text-title" data-reveal="">
+              <Lines lines={["Run by volunteers,", <span key="v" className="voice text-gold">every one of them.</span>]} />
+            </h2>
+            <p className="mt-8 max-w-md text-fog">Players, former players and friends of the club give up their evenings and weekends to keep Carrington going. There is always room for one more.</p>
+            <div className="mt-8"><TextLink href="/volunteer">Lend a hand</TextLink></div>
+          </div>
+
+          <div className="lg:col-span-6 lg:col-start-7">
+            <div className="border border-gold/40 p-6 sm:p-10">
+              <p className="voice text-center text-2xl text-gold">Carrington RUFC</p>
+              <p className="label mt-1 text-center text-fog">Officers of the club</p>
+              <dl className="mt-8 border-t border-gold/25">
+                {officials.map((o) => (
+                  <Confirm key={o.role} fact={o} as="div" className="flex items-baseline justify-between gap-6 border-b border-gold/25 py-4">
+                    <dt className="label text-fog">{o.role}</dt>
+                    <dd className="voice text-[clamp(1.7rem,2.6vw,2.3rem)] leading-none text-bone">{o.name}</dd>
+                  </Confirm>
+                ))}
+              </dl>
+              <p className="voice mt-10 text-center text-2xl text-gold">Honours</p>
+              <dl className="mt-4 border-t border-gold/25">
+                {honours.map((h) => (
+                  <div key={h.season} className="flex items-baseline justify-between gap-6 border-b border-gold/25 py-4">
+                    <dt className="tabular font-display text-3xl font-bold text-gold [font-variation-settings:'wdth'_100,'opsz'_48]">{h.season}</dt>
+                    <dd className="text-right text-bone">{h.title}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Heritage */}
+      <section aria-labelledby="heritage" className="bg-paper py-section">
+        <div className="frame grid gap-12 lg:grid-cols-12 lg:items-center">
+          <Frame name="squadLineMono" sizes="(min-width: 1024px) 50vw, 100vw" box="aspect-[16/9]" className="lg:col-span-6" slant="br" slantScale={0.2} caption="Arm in arm after a match." />
+          <div className="lg:col-span-5 lg:col-start-8">
+            <Folio n="04">Heritage</Folio>
+            <h2 id="heritage" className="mt-10 text-title" data-reveal="">
+              <Lines lines={[`Founded ${club.founded}.`, <span key="v" className="voice text-red-deep">Still here.</span>]} />
+            </h2>
+            <p className="mt-8 text-stone">From the Shell works team to the club it is today, Carrington has survived losing its ground, a change of name and a spell out of the league, every time thanks to the people who refused to let it go.</p>
+            <div className="mt-8"><TextLink href="/history">Read the club’s story</TextLink></div>
+          </div>
+        </div>
+      </section>
+
+      <Closing photo="huddle" title={["There’s a place", <span key="v" className="voice text-gold">for you here.</span>]} secondary={{ href: "/training", label: "Training details" }} />
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "About", path: "/about" }])} />
     </>
   );

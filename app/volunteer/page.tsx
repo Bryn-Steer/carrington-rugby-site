@@ -1,7 +1,7 @@
-import { PageHero } from "@/components/blocks";
+import { IntroPaper } from "@/components/blocks";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { JsonLd } from "@/components/JsonLd";
-import { SectionHead } from "@/components/ui";
+import { Folio, Frame } from "@/components/ui";
 import { contact } from "@/content/club";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
@@ -23,37 +23,41 @@ const roles = [
 export default function VolunteerPage() {
   return (
     <>
-      <PageHero
-        title="Help run the club"
-        intro={<p>Carrington exists because volunteers keep it going. You don’t need to have played rugby to make a real difference.</p>}
-        photo="duskCoach"
+      <IntroPaper
+        title={["The club runs", <span key="v" className="voice text-red-deep">on people like you.</span>]}
         crumbs={[{ href: "/volunteer", label: "Volunteer" }]}
-      />
+        intro={<p>Carrington exists because volunteers keep it going. You don’t need to have played rugby to make a real difference. One Saturday a month helps.</p>}
+      >
+        <a href="#offer" className="link font-semibold">Offer to help</a>
+      </IntroPaper>
 
-      <section aria-labelledby="ways" className="py-section">
-        <div className="frame">
-          <SectionHead id="ways" title="Ways to help">
-            <p>Give as much or as little time as you can. One Saturday a month makes a difference.</p>
-          </SectionHead>
-          <ul className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-            {roles.map((r) => (
-              <li key={r.title} className="border-t-4 border-navy pt-5">
-                <h3 className="text-heading uppercase">{r.title}</h3>
-                <p className="mt-3 text-slate">{r.body}</p>
+      <section aria-labelledby="ways" className="border-t border-midnight/10 bg-paper py-section">
+        <div className="frame grid gap-14 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <Folio n="01">Ways to help</Folio>
+            <h2 id="ways" className="mt-10 text-heading">Give as much or as little time as you can.</h2>
+            <Frame name="conesDetail" sizes="(min-width: 1024px) 30vw, 100vw" box="aspect-[4/3]" className="mt-12" slant="tr" slantScale={0.25} caption="Someone has to put the cones out." />
+          </div>
+          <ol className="grid gap-x-10 sm:grid-cols-2 lg:col-span-7 lg:col-start-6">
+            {roles.map((r, i) => (
+              <li key={r.title} className="border-t border-midnight/15 py-8" data-reveal="fade">
+                <span className="label text-red-deep">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="mt-4 text-[clamp(1.8rem,2.6vw,2.4rem)] leading-[0.95]">{r.title}</h3>
+                <p className="mt-3 text-stone">{r.body}</p>
               </li>
             ))}
-          </ul>
+          </ol>
         </div>
       </section>
 
-      <section aria-labelledby="volunteer-form" className="bg-chalk py-section">
+      <section id="offer" aria-labelledby="volunteer-form" className="scroll-mt-16 on-dark bg-midnight py-section">
         <div className="frame grid gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <SectionHead id="volunteer-form" title="Offer to help">
-              <p>Tell us a little about yourself and what you’d like to do, and someone from the committee will be in touch.</p>
-            </SectionHead>
+          <div className="text-bone lg:col-span-4">
+            <Folio n="02" tone="dark">Offer to help</Folio>
+            <h2 id="volunteer-form" className="mt-10 text-title">Tell us <span className="voice text-gold">what you’d enjoy.</span></h2>
+            <p className="mt-6 text-fog">Tell us a little about yourself and what you’d like to do, and someone from the committee will be in touch.</p>
           </div>
-          <div className="bg-white p-6 sm:p-10 lg:col-span-8">
+          <div className="on-paper bg-paper p-6 sm:p-10 lg:col-span-7 lg:col-start-6">
             <EnquiryForm to={contact.email.value} defaultInterest="volunteering" heading="Your details" />
           </div>
         </div>

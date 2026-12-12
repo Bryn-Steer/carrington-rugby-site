@@ -12,7 +12,7 @@ To mark something confirmed, change its `status` to `"verified"` in the relevant
 | Item | Currently shown | Why it needs checking |
 |---|---|---|
 | Training venue | Partington Sports Village, M31 4RB | From the v1 site. The club's own 2023 FYB profile said Wednesdays 7pm at **Flixton fields, M41 5GJ**, and that it was looking for a winter venue. Confirm the current venue and any winter changes. |
-| Training time | Wednesdays, 7:00pm to 8:30pm | From the v1 site. |
+| Training time | Wednesdays, 7:00pm to 8:30pm | From the v1 site. The v3 closing line "Wednesday. Seven o’clock. Bring your boots." is written for this time: if it changes, update `Closing` in `components/blocks.tsx`. |
 | Cost to try | "Free to come and try" | v1 listed training as "Free". Confirm, and supply membership categories and annual subs for the Membership page (currently a hidden placeholder). |
 | Home ground and matchday address | "Venue confirmed with each fixture" | **The v1 site gave Banky Lane, Sale, M33 5SL as the club address. That is Ashton on Mersey RUFC's ground.** Pitchero lists The Windmill, Manchester Rd, M31 4BD; FYB lists Manchester Road, M31 4DD. No address is published until the club confirms where home games are played. |
 | Kick-off time | "Usually 2:00pm or 3:00pm" | v1 said 2pm; 2018/19 league fixtures kicked off at 3pm. |

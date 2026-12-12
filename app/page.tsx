@@ -1,12 +1,14 @@
 import Link from "next/link";
-import { FixtureBoard, JoinBand, MoreLink, NewsCard } from "@/components/blocks";
+import type { CSSProperties } from "react";
+import { Closing, ResultsLedger, SeasonLedger, Story } from "@/components/blocks";
 import { Confirm } from "@/components/Confirm";
-import { ButtonLink, Photo, SectionHead } from "@/components/ui";
+import { FindYourPlace } from "@/components/FindYourPlace";
+import { Arrow, ButtonLink, Folio, Frame, Lines, Photo, TextLink } from "@/components/ui";
 import { club, honours, matchday, officials, training } from "@/content/club";
 import { articles } from "@/content/news";
-import { partners } from "@/content/sponsors";
+import { affiliations, partners } from "@/content/sponsors";
 import { pageMetadata } from "@/lib/seo";
-import { publishable } from "@/lib/verification";
+import { isPublishable, publishable } from "@/lib/verification";
 
 export const metadata = pageMetadata({
   title: "Carrington RUFC | Rugby club in Carrington, Manchester",
@@ -17,248 +19,273 @@ export const metadata = pageMetadata({
 });
 
 export default function HomePage() {
-  const news = publishable(articles);
-  const [lead, ...rest] = news;
+  const stories = publishable(articles).sort((a, b) => b.date.localeCompare(a.date));
+  const current = stories.filter((a) => a.category !== "From the archive");
+  const archive = stories.filter((a) => a.category === "From the archive");
+  const [lead, ...features] = current;
   const shownPartners = publishable(partners);
+  const people = officials.filter(isPublishable);
 
   return (
     <>
-      {/* HERO ----------------------------------------------------------- */}
-      <section aria-labelledby="hero-title" className="on-navy relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-navy text-white">
-        <div className="absolute inset-0 -z-10">
-          <Photo name="huddle" sizes="100vw" priority quality={75} />
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(18,32,58,0.92)_0%,rgba(18,32,58,0.65)_45%,rgba(18,32,58,0.15)_100%)]" />
-          <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-navy via-navy/60 to-transparent" />
+      {/* ================================================================== */}
+      {/* 01 · THE SPLIT                                                      */}
+      {/* The hero is divided like the crest: a 17-degree line, photograph    */}
+      {/* above, midnight below, and the headline straddling the two.         */}
+      {/* ================================================================== */}
+      <section aria-labelledby="hero-title" className="on-dark hero-in relative isolate min-h-[max(100svh,44rem)] overflow-hidden bg-midnight text-bone">
+        <div aria-hidden="true" className="hero-split hero-split--gold absolute inset-0">
+          <div className="absolute inset-0 bg-gold" data-hero="photo" />
+        </div>
+        <div className="hero-split absolute inset-0">
+          <div className="absolute inset-0" data-hero="photo">
+            <Photo name="huddle" sizes="(max-aspect-ratio: 1/1) 110vh, 100vw" priority quality={75} focus="50% 62%" />
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,19,34,0.55)_0%,rgba(11,19,34,0)_26%,rgba(11,19,34,0)_55%,rgba(11,19,34,0.78)_100%)]" />
+          </div>
         </div>
 
-        <div className="frame flex flex-1 flex-col justify-end pt-32 pb-14 sm:pb-20">
-          <p className="kicker mb-5 text-gold">Carrington RUFC, est. {club.founded}</p>
-          <h1 id="hero-title" className="rise text-mega uppercase">
-            <span className="block" style={{ ["--i" as string]: 0 }}>Find your</span>
-            <span className="block" style={{ ["--i" as string]: 1 }}>place on</span>
-            <span className="block" style={{ ["--i" as string]: 2 }}>the pitch.</span>
-          </h1>
-          <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:items-end">
-            <p className="max-w-xl text-lede text-white/90 lg:col-span-6">
-              Grassroots rugby union for Carrington, Partington and the rest of Trafford. Never played, not played for years, or played all your life: there’s a place for you in the Pigs.
+        <div className="frame relative flex min-h-[max(100svh,44rem)] flex-col justify-end pt-28 pb-8 sm:pb-10">
+          {/* Headline and supporting copy share one grid cell on desktop: the copy
+              sits in the open midnight beside "More than", the action beside
+              the end of the second line. */}
+          <div className="grid gap-y-8 lg:grid-cols-12">
+            <h1 id="hero-title" className="text-colossal lg:col-span-12 lg:col-start-1 lg:row-start-1">
+              <Lines lines={["More than", <span key="v" className="voice text-bone">eighty minutes.</span>]} />
+            </h1>
+            <p className="max-w-sm text-lede text-fog lg:col-span-4 lg:col-start-9 lg:row-start-1 lg:self-start lg:pt-[1.5vw]" data-hero="fade">
+              Grassroots rugby union in Carrington since {club.founded}. Never played, stopped years ago or play every week: there’s a place for you here.
             </p>
-            <div className="flex flex-col gap-3 sm:flex-row lg:col-span-6 lg:justify-end">
-              <ButtonLink href="/training" variant="gold">Come to training</ButtonLink>
-              <ButtonLink href="/fixtures" variant="outline-light">Fixtures and results</ButtonLink>
+            <div className="lg:col-span-3 lg:col-start-10 lg:row-start-1 lg:self-end lg:pb-[1.2vw]" data-hero="fade" style={{ "--i": 1 } as CSSProperties}>
+              <ButtonLink href="#find-your-place" variant="red-on-dark" className="w-full">Find your place</ButtonLink>
             </div>
           </div>
-        </div>
 
-        {/* The training strip sits on the crest's diagonal split */}
-        <div className="relative">
-          <div aria-hidden="true" className="halves h-3" />
-          <Confirm fact={training.venue} as="div" className="block bg-white text-navy">
-            <div className="frame flex flex-col gap-1 py-4 sm:flex-row sm:items-center sm:gap-6">
-              <p className="font-display text-2xl leading-none font-extrabold uppercase">Training every {training.day.value}</p>
-              <p className="text-slate">
-                {training.time.value} at {training.venue.value}, {training.postcode.value}. {training.cost.value}.
-              </p>
-              <Link href="/training" className="link font-semibold sm:ml-auto">What to expect</Link>
-            </div>
-          </Confirm>
-        </div>
-      </section>
-
-      {/* MATCHDAY ------------------------------------------------------- */}
-      <section aria-labelledby="matchday" className="py-section">
-        <div className="frame grid gap-12 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-5 lg:pt-6">
-            <SectionHead id="matchday" title="Matchday">
-              <Confirm fact={matchday.kickoff} as="div">
-                <p>
-                  League rugby on {matchday.day.value}s through the season, kick-off {matchday.kickoff.value.toLowerCase()}. Come and play, or come and shout.
-                </p>
-              </Confirm>
-            </SectionHead>
-            <ul className="mt-10 space-y-4">
-              {honours.map((h) => (
-                <li key={h.season} className="flex items-baseline gap-4 border-t-2 border-navy pt-4">
-                  <span className="font-display text-4xl leading-none font-extrabold text-scarlet">{h.season}</span>
-                  <span className="font-semibold">{h.title}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="lg:col-span-7">
-            <FixtureBoard />
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/12 pt-5" data-hero="fade" style={{ "--i": 3 } as CSSProperties}>
+            <Confirm fact={training.venue} as="div" className="label text-fog">
+              Training · {training.day.value}s {training.time.value} · {training.venue.value}
+            </Confirm>
+            <p className="label hidden text-fog-2 sm:block">Carrington RUFC · Est. {club.founded} · Trafford</p>
           </div>
         </div>
       </section>
 
-      {/* OUR CLUB ------------------------------------------------------- */}
-      <section aria-labelledby="our-club" className="relative overflow-hidden bg-chalk py-section">
-        <div className="frame grid gap-12 lg:grid-cols-12 lg:items-center">
-          <div className="relative lg:col-span-5">
-            <div aria-hidden="true" data-year={club.founded} className="font-display text-[clamp(7rem,22vw,17rem)] leading-[0.78] font-black text-navy/[0.07] select-none before:content-[attr(data-year)]" />
-            <div className="-mt-[0.45em] lg:-mt-[0.55em]">
-              <SectionHead id="our-club" title={<>Rugby in Carrington since {club.founded}</>}>
-                <p>
-                  The club began in September {club.founded} as {club.foundedAs}, the works team of the Shell site. When the works social club closed, the players refused to let the team fold. They found a pitch on Manchester Road and made The Windmill opposite their clubhouse.
-                </p>
-                <p className="mt-4">
-                  Names have changed, the club once nearly folded, and it came back stronger. That’s the Pigs: stubborn, welcoming, and still turning out in red and gold.
-                </p>
-              </SectionHead>
-              <div className="mt-8 flex flex-wrap gap-x-8 gap-y-4">
-                <MoreLink href="/history">Read the club history</MoreLink>
-                <MoreLink href="/about">About the club</MoreLink>
-              </div>
-            </div>
-          </div>
-          <div className="lg:col-span-7">
-            <figure className="relative">
-              <div className="relative aspect-[16/9] w-full overflow-hidden lg:w-[112%]">
-                <Photo name="squad" sizes="(min-width: 1024px) 62vw, 100vw" />
-              </div>
-              <figcaption className="mt-3 text-sm text-slate">The Carrington squad in the club’s red and gold.</figcaption>
-            </figure>
-          </div>
-        </div>
-      </section>
+      {/* ================================================================== */}
+      {/* 02 · THE CLUB: an editorial statement, deliberately still            */}
+      {/* ================================================================== */}
+      <section aria-labelledby="club-statement" className="bg-paper py-section">
+        <div className="frame">
+          <Folio n="01">The club</Folio>
+          <h2 id="club-statement" className="mt-10 max-w-[32ch] text-[clamp(2.2rem,4.8vw,5.2rem)] leading-[0.94] tracking-[-0.03em]">
+            The rugby lasts eighty minutes. <span className="voice text-red-deep">The rest of it</span>, the Wednesday nights, the lifts to away games, the people who notice when you’re missing, is why people stay.
+          </h2>
 
-      {/* FIND YOUR TEAM ------------------------------------------------- */}
-      <section aria-labelledby="find-your-team" className="on-navy relative overflow-hidden bg-navy py-section text-white">
-        <div className="frame grid gap-14 lg:grid-cols-12">
-          <div className="relative hidden lg:col-span-4 lg:block">
-            <div className="cut-tl relative h-full min-h-[34rem] overflow-hidden [--cut:4rem]">
-              <Photo name="duskPlayer" sizes="30vw" />
-            </div>
-          </div>
-          <div className="lg:col-span-8 lg:pl-6">
-            <SectionHead id="find-your-team" tone="dark" title="One squad. Every kind of player.">
-              <p>
-                Carrington runs a senior men’s XV. Everyone trains together on Wednesdays, and the team for Saturday is picked from the same squad. Wherever you’re starting from, here’s how it works.
-              </p>
-            </SectionHead>
-            <div className="mt-12 grid gap-px bg-white/15 sm:grid-cols-3">
-              {[
-                { title: "Never played", body: "Start with the basics: handling, safe tackling and how the game fits together. You’ll be paired with experienced players and nobody will throw you in before you’re ready." },
-                { title: "Coming back", body: "Not played since school or university? Most of the squad has been there. Pick up where you left off, at your own pace, and build back to a Saturday." },
-                { title: "Played for years", body: "Moved to the area or looking for a new club? Come to a session, meet the captain and coaches, and get yourself in contention." },
-              ].map((p) => (
-                <div key={p.title} className="bg-navy p-6 sm:p-7">
-                  <h3 className="font-display text-3xl font-extrabold text-gold uppercase">{p.title}</h3>
-                  <p className="mt-3 text-mist">{p.body}</p>
+          <div className="mt-16 grid gap-10 sm:mt-24 lg:grid-cols-12 lg:gap-8">
+            <Frame name="duskCoach" sizes="(min-width: 1024px) 30vw, 100vw" box="aspect-[4/5]" className="lg:col-span-4" slant="tr" slantScale={0.35} caption="Wednesday evening. The cones go out before seven." />
+            <div className="flex flex-col justify-between gap-10 lg:col-span-7 lg:col-start-6">
+              <Frame name="squadLine" sizes="(min-width: 1024px) 55vw, 100vw" box="aspect-[16/9]" delay={150} caption="After the final whistle." />
+              <div className="grid gap-8 sm:grid-cols-2">
+                <p className="text-stone">
+                  Founded in {club.founded} as {club.foundedAs}, the works team of the Shell site. The club has lost its ground, changed its name and nearly folded. It is still here because its people would not let it go.
+                </p>
+                <div className="flex flex-col items-start gap-4 sm:pt-1">
+                  <TextLink href="/about">About the club</TextLink>
+                  <TextLink href="/history">The story since {club.founded}</TextLink>
                 </div>
-              ))}
-            </div>
-            <div className="mt-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-mist">
-                Led by{" "}
-                {officials.filter((o) => o.role !== "Chairman").map((o, i, arr) => (
-                  <Confirm key={o.role} fact={o}>
-                    {o.role.toLowerCase()} {o.shortName}
-                    {i < arr.length - 1 ? " and " : ""}
-                  </Confirm>
-                ))}
-                .
-              </p>
-              <ButtonLink href="/teams" variant="gold">Meet the team</ButtonLink>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* MORE THAN RUGBY ------------------------------------------------ */}
-      <section aria-labelledby="more-than-rugby" className="py-section">
+      {/* ================================================================== */}
+      {/* 03 · MATCHDAY                                                        */}
+      {/* ================================================================== */}
+      <section aria-labelledby="matchday" className="on-dark bg-midnight py-section text-bone">
+        <div className="frame grid gap-16 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-5">
+            <Folio n="02" tone="dark">Matchday</Folio>
+            <h2 id="matchday" className="mt-10 text-title" data-reveal="">
+              <Lines lines={["Saturdays are", <span key="v" className="voice text-gold">for the Pigs.</span>]} />
+            </h2>
+            <Confirm fact={matchday.kickoff} as="div" className="mt-8 block max-w-sm text-fog">
+              <p>League rugby on {matchday.day.value}s through the season, kick-off {matchday.kickoff.value.toLowerCase()}. Come and play, or come and shout.</p>
+            </Confirm>
+
+            {honours.map((h) => (
+              <div key={h.season} className="mt-14 border-t border-white/12 pt-6" data-reveal="fade">
+                <p className="label text-fog-2">Honours</p>
+                <p className="mt-3 font-display text-[clamp(3.4rem,6vw,5.5rem)] leading-[0.85] font-bold text-gold tabular [font-variation-settings:'wdth'_100,'opsz'_96]">{h.season}</p>
+                <p className="voice mt-2 text-2xl text-bone">{h.title}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="lg:col-span-6 lg:col-start-7">
+            <SeasonLedger />
+            <div className="mt-16">
+              <div className="flex items-baseline justify-between gap-4">
+                <h3 className="label text-fog [font-variation-settings:normal]">Last published results</h3>
+                <TextLink href="/fixtures" className="text-[0.95rem]">All fixtures and results</TextLink>
+              </div>
+              <div className="mt-5"><ResultsLedger tone="dark" limit={4} /></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================== */}
+      {/* 04 · THE PEOPLE: a documentary sequence                              */}
+      {/* ================================================================== */}
+      <section aria-labelledby="people" className="overflow-hidden bg-paper py-section">
         <div className="frame">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-            <SectionHead id="more-than-rugby" title="More than rugby" className="lg:col-span-7">
-              <p>
-                The friendships last longer than the bruises. Socials, away days, the Unders v Overs tradition, and plenty of time in the pub afterwards.
-              </p>
-            </SectionHead>
-            <div className="lg:col-span-5 lg:text-right">
-              <MoreLink href="/community">Club life and community</MoreLink>
+            <div className="lg:col-span-7">
+              <Folio n="03">The people</Folio>
+              <h2 id="people" className="mt-10 text-title" data-reveal="">
+                <Lines lines={["Built by the people", <span key="v" className="voice text-red-deep">who turn up.</span>]} />
+              </h2>
             </div>
-          </div>
-
-          <div className="mt-12 grid gap-4 sm:grid-cols-6 lg:grid-rows-[repeat(2,minmax(0,16rem))]">
-            <figure className="relative aspect-[4/3] overflow-hidden sm:col-span-6 lg:col-span-3 lg:row-span-2 lg:aspect-auto">
-              <Photo name="socialGroup" sizes="(min-width: 1024px) 48vw, 100vw" />
-              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/90 to-transparent p-5 pt-16 text-white">
-                <span className="font-display text-3xl font-extrabold uppercase">Days out together</span>
-              </figcaption>
-            </figure>
-            <figure className="relative aspect-[4/3] overflow-hidden sm:col-span-3 lg:col-span-2 lg:aspect-auto">
-              <Photo name="summerSocial" sizes="(min-width: 1024px) 32vw, 50vw" />
-              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/90 to-transparent p-4 pt-12 text-white">
-                <span className="font-display text-2xl font-extrabold uppercase">Summer socials</span>
-              </figcaption>
-            </figure>
-            <div className="flex flex-col justify-between bg-gold p-6 text-navy sm:col-span-3 lg:col-span-1">
-              <p className="font-display text-2xl leading-none font-extrabold uppercase">Family Funday</p>
-              <p className="mt-4 text-sm">
-                In 2015 the club held a Family Funday to raise money for the Willow Rose Fund.
-              </p>
-            </div>
-            <div className="on-navy flex flex-col justify-between bg-navy p-6 text-white sm:col-span-3 lg:col-span-1">
-              <p className="font-display text-2xl leading-none font-extrabold text-gold uppercase">Unders v Overs</p>
-              <p className="mt-4 text-sm text-mist">
-                The end-of-season grudge match between the club’s younger and older players.
-              </p>
-            </div>
-            <figure className="relative aspect-[4/3] overflow-hidden sm:col-span-3 lg:col-span-2 lg:aspect-auto">
-              <Photo name="squadLine" sizes="(min-width: 1024px) 32vw, 50vw" />
-              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/90 to-transparent p-4 pt-12 text-white">
-                <span className="font-display text-2xl font-extrabold uppercase">After the final whistle</span>
-              </figcaption>
-            </figure>
-          </div>
-        </div>
-      </section>
-
-      {/* NEWS ----------------------------------------------------------- */}
-      <section aria-labelledby="club-news" className="border-t border-navy/10 py-section">
-        <div className="frame">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHead id="club-news" title="Club news" />
-            <MoreLink href="/news">All news</MoreLink>
-          </div>
-          <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-10">
-            {lead ? <div className="lg:col-span-7"><NewsCard article={lead} size="lead" /></div> : null}
-            <div className="grid gap-10 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
-              {rest.slice(0, 2).map((a) => (
-                <NewsCard key={a.slug} article={a} />
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SPONSORS ------------------------------------------------------- */}
-      <section aria-labelledby="partners" className="bg-chalk py-16 sm:py-20">
-        <div className="frame grid gap-8 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-5">
-            <h2 id="partners" className="text-heading uppercase">Sponsors and partners</h2>
-            <p className="mt-3 max-w-md text-slate">
-              Local businesses keep grassroots rugby going. Put your name on the shirts, the pitch side or the club’s socials.
+            <p className="max-w-md text-stone lg:col-span-4 lg:col-start-9" data-reveal="fade">
+              Players, coaches, whoever brings the cones, the people on the touchline. Carrington is run entirely by volunteers, and everyone who comes through the gate shapes it.
             </p>
           </div>
-          <div className="lg:col-span-7">
-            {shownPartners.length ? (
-              <ul className="grid grid-cols-2 gap-px bg-navy/15 sm:grid-cols-4">
-                {shownPartners.map((p) => (
-                  <Confirm key={p.name} fact={p} as="li" className="flex min-h-28 flex-col justify-center bg-chalk p-4">
-                    <span className="font-display text-2xl leading-none font-extrabold uppercase">{p.name}</span>
-                    <span className="mt-1 text-sm text-slate">{p.role}</span>
-                  </Confirm>
-                ))}
-              </ul>
-            ) : null}
-            <div className="mt-6">
-              <ButtonLink href="/sponsors" variant="outline-dark">Become a sponsor</ButtonLink>
+
+          {/* Asymmetric documentary grid: different sizes, offset rhythm */}
+          <div className="mt-16 grid grid-cols-6 gap-x-4 gap-y-10 sm:mt-20 lg:grid-cols-12 lg:gap-x-6">
+            <Frame name="lineoutDetail" sizes="(min-width: 1024px) 26vw, 60vw" box="aspect-[4/5]" className="col-span-4 lg:col-span-3" caption="Lineout, winter." />
+            <Frame name="socialGroup" sizes="(min-width: 1024px) 50vw, 100vw" box="aspect-[16/10]" className="col-span-6 lg:col-span-6 lg:mt-24" delay={120} caption="Away days are part of it." />
+            <Frame name="bootsDetail" sizes="(min-width: 1024px) 24vw, 50vw" box="aspect-[3/4]" className="col-span-3 col-start-4 -mt-24 sm:mt-0 lg:col-span-3 lg:col-start-auto lg:mt-48" delay={220} focus="38% 60%" caption="Red socks, every week." />
+            <Frame name="summerSocial" sizes="(min-width: 1024px) 34vw, 70vw" box="aspect-[3/2]" className="col-span-5 lg:col-span-4 lg:col-start-2 lg:-mt-20" caption="Summer socials." />
+            <div className="col-span-6 flex flex-col justify-end lg:col-span-5 lg:col-start-7" data-reveal="fade">
+              {people.length ? (
+                <dl className="border-t border-midnight/15">
+                  {people.map((o) => (
+                    <Confirm key={o.role} fact={o} as="div" className="flex items-baseline justify-between gap-6 border-b border-midnight/15 py-4">
+                      <dt className="label text-stone">{o.role}</dt>
+                      <dd className="font-display text-[clamp(1.6rem,2.4vw,2.2rem)] leading-none font-bold [font-variation-settings:'wdth'_75,'opsz'_48]">{o.name}</dd>
+                    </Confirm>
+                  ))}
+                </dl>
+              ) : null}
+              <div className="mt-8 flex flex-wrap gap-x-8 gap-y-4">
+                <TextLink href="/community">Club life</TextLink>
+                <TextLink href="/volunteer">Lend a hand</TextLink>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <JoinBand />
+      {/* ================================================================== */}
+      {/* 05 · FIND YOUR PLACE                                                 */}
+      {/* ================================================================== */}
+      <section id="find-your-place" aria-labelledby="fyp-title" className="scroll-mt-16 border-t border-midnight/10 bg-paper-2 py-section">
+        <div className="frame">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <Folio n="04">Your way in</Folio>
+              <h2 id="fyp-title" className="mt-10 text-title" data-reveal="">
+                <Lines lines={["Find your place", <span key="v" className="voice text-red-deep">at Carrington.</span>]} />
+              </h2>
+            </div>
+            <p className="max-w-md text-stone lg:col-span-4 lg:col-start-9" data-reveal="fade">
+              Everyone’s first step is a little different. Tell us where you’re starting from and we’ll tell you exactly what happens next.
+            </p>
+          </div>
+          <div className="mt-14 sm:mt-20">
+            <FindYourPlace />
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================== */}
+      {/* 06 · STORIES                                                         */}
+      {/* ================================================================== */}
+      <section aria-labelledby="stories" className="bg-paper py-section">
+        <div className="frame">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <Folio n="05">Stories from the club</Folio>
+              <h2 id="stories" className="mt-10 text-title" data-reveal="">
+                <Lines lines={["From the touchline."]} />
+              </h2>
+            </div>
+            <TextLink href="/news">Every story</TextLink>
+          </div>
+
+          <div className="mt-14 grid gap-14 lg:grid-cols-12 lg:gap-10">
+            {lead ? <div className="lg:col-span-7"><Story article={lead} size="lead" /></div> : null}
+            <div className="grid content-start gap-12 sm:grid-cols-2 lg:col-span-4 lg:col-start-9 lg:grid-cols-1">
+              {features.slice(0, 2).map((a) => <Story key={a.slug} article={a} />)}
+            </div>
+          </div>
+
+          {archive.length ? (
+            <div className="mt-20 grid gap-6 lg:grid-cols-12">
+              <h3 className="label text-stone lg:col-span-3 [font-variation-settings:normal]">From the archive</h3>
+              <div className="lg:col-span-9">
+                {archive.map((a, i) => <Story key={a.slug} article={a} size="line" index={i + 1} />)}
+              </div>
+            </div>
+          ) : null}
+        </div>
+      </section>
+
+      {/* ================================================================== */}
+      {/* 07 · PARTNERS                                                        */}
+      {/* ================================================================== */}
+      <section aria-labelledby="partners" className="border-t border-midnight/10 bg-paper py-section">
+        <div className="frame grid gap-14 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <Folio n="06">Partners</Folio>
+            <h2 id="partners" className="mt-10 text-title" data-reveal="">
+              <Lines lines={["Your name on", <span key="v" className="voice text-red-deep">the red and gold.</span>]} />
+            </h2>
+            <p className="mt-8 max-w-md text-stone">
+              Local businesses keep grassroots rugby going. In return, Carrington puts you in front of players, families and visiting clubs from across Trafford, every week of the season.
+            </p>
+            <div className="mt-10"><ButtonLink href="/sponsors" variant="dark">Partner with the Pigs</ButtonLink></div>
+          </div>
+
+          <div className="lg:col-span-6 lg:col-start-7">
+            {shownPartners.length ? (
+              <div className="mb-12">
+                <h3 className="label text-stone [font-variation-settings:normal]">With thanks to</h3>
+                <ul className="mt-4 border-t border-midnight/15">
+                  {shownPartners.map((p) => (
+                    <Confirm key={p.name} fact={p} as="li" className="flex items-baseline justify-between gap-6 border-b border-midnight/15 py-5">
+                      <span className="font-display text-[clamp(1.8rem,3vw,2.8rem)] leading-none font-bold [font-variation-settings:'wdth'_75,'opsz'_48]">{p.name}</span>
+                      <span className="label text-stone">{p.role}</span>
+                    </Confirm>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+            <h3 className="label text-stone [font-variation-settings:normal]">Ways to partner</h3>
+            <ol className="mt-4 border-t border-midnight/15">
+              {["Shirt sponsorship", "Matchday and pitch side", "Digital and social", "Kit, equipment and events"].map((o, i) => (
+                <li key={o} className="border-b border-midnight/15">
+                  <Link href="/sponsors" className="group flex items-center gap-6 py-5">
+                    <span className="label text-red-deep">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="flex-1 text-lg font-semibold transition-transform duration-500 ease-[var(--ease-out)] group-hover:translate-x-1.5">{o}</span>
+                    <Arrow className="w-4" />
+                  </Link>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-8 text-sm text-stone">
+              Affiliated to {affiliations.map((a, i) => (
+                <span key={a.name}>{i ? " and " : ""}<a href={a.href} className="link" target="_blank" rel="noopener noreferrer">{a.name}<span className="sr-only"> (opens in a new tab)</span></a></span>
+              ))}.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================== */}
+      {/* 08 · CLOSING INVITATION                                              */}
+      {/* ================================================================== */}
+      <Closing photo="duskPlayer" secondary={{ href: "/training", label: "What happens on a first night" }} action={{ href: "/membership", label: "Join the club" }} />
     </>
   );
 }

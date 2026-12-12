@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { emptyEnquiry, enquiryBody, isSpam, mailtoHref, validateEnquiry, type Enquiry } from "@/lib/enquiry";
+import { emptyEnquiry, enquiryBody, isSpam, mailtoHref, prefillFromQuery, validateEnquiry, type Enquiry } from "@/lib/enquiry";
 
 const valid: Enquiry = { ...emptyEnquiry, name: "Sam Taylor", email: "sam@example.com", interest: "playing", experience: "never", consent: true };
 
@@ -52,5 +52,16 @@ describe("enquiry output", () => {
     const href = mailtoHref("club@example.com", valid);
     expect(href.startsWith("mailto:club@example.com?subject=")).toBe(true);
     expect(href).not.toContain(" ");
+  });
+});
+
+describe("prefillFromQuery", () => {
+  it("accepts known values from Find your place links", () => {
+    expect(prefillFromQuery("playing", "returning")).toEqual({ interest: "playing", experience: "returning" });
+  });
+
+  it("ignores unknown or injected values", () => {
+    expect(prefillFromQuery("<script>", "pro")).toEqual({ interest: "", experience: "" });
+    expect(prefillFromQuery(null, null, "volunteering")).toEqual({ interest: "volunteering", experience: "" });
   });
 });

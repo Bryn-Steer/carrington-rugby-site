@@ -92,3 +92,15 @@ export function enquiryBody(e: Enquiry) {
 export function mailtoHref(to: string, e: Enquiry) {
   return `mailto:${to}?subject=${encodeURIComponent(enquirySubject(e))}&body=${encodeURIComponent(enquiryBody(e))}`;
 }
+
+/** Read ?interest= and ?experience= safely: only known option values are accepted. */
+export function prefillFromQuery(
+  interest: string | null,
+  experience: string | null,
+  fallbackInterest: Interest | "" = "",
+): { interest: Interest | ""; experience: Experience | "" } {
+  return {
+    interest: interests.find((i) => i.value === interest)?.value ?? fallbackInterest,
+    experience: experienceLevels.find((e) => e.value === experience)?.value ?? "",
+  };
+}

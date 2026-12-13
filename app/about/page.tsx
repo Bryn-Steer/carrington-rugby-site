@@ -74,27 +74,27 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="people" className="panel on-dark bg-navy text-white">
+      <section aria-labelledby="people" className="on-red bg-red-glow grain mask-in relative overflow-hidden text-white">
         <div className="frame section grid gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-5">
             <Eyebrow>The people who run it</Eyebrow>
             <h2 id="people" className="mt-5 max-w-[14ch] text-h2" data-reveal="">Run by volunteers, every one of them.</h2>
-            <p className="mt-5 max-w-md text-mist" data-reveal="" style={i(1)}>
+            <p className="mt-5 max-w-md text-white/85" data-reveal="" style={i(1)}>
               Players, former players and friends of the club give up their evenings and weekends to keep Carrington going. There is always room for one more.
             </p>
             <div className="mt-8" data-reveal="" style={i(2)}><TextLink href="/volunteer">Lend a hand</TextLink></div>
           </div>
           <div className="lg:col-span-6 lg:col-start-7" data-reveal="" style={i(1)}>
-            <h3 className="text-small text-mist">Officers of the club</h3>
+            <h3 className="text-small text-white/80">Officers of the club</h3>
             <dl className="mt-4 border-t border-line-dark">
               {officials.map((o) => (
                 <Confirm key={o.role} fact={o} as="div" className="flex items-baseline justify-between gap-6 border-b border-line-dark py-5">
-                  <dt className="text-mist">{o.role}</dt>
+                  <dt className="text-white/80">{o.role}</dt>
                   <dd className="text-h3">{o.name}</dd>
                 </Confirm>
               ))}
             </dl>
-            <h3 className="mt-12 text-small text-mist">Honours</h3>
+            <h3 className="mt-12 text-small text-white/80">Honours</h3>
             <dl className="mt-4 border-t border-line-dark">
               {honours.map((h) => (
                 <div key={h.season} className="flex items-baseline justify-between gap-6 border-b border-line-dark py-5">

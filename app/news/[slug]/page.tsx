@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { StoryMeta, StoryRow } from "@/components/blocks";
+import { StoryRow } from "@/components/blocks";
 import { Confirm } from "@/components/Confirm";
 import { JsonLd } from "@/components/JsonLd";
 import { Lines, Photo } from "@/components/ui";
 import { club, siteUrl } from "@/content/club";
-import { articles, getArticle } from "@/content/news";
+import { articles, formatArticleDate, getArticle } from "@/content/news";
 import { photos } from "@/content/photos";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { isPublishable, publishable } from "@/lib/verification";
@@ -38,26 +38,30 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   return (
     <>
       <article>
-        <header className="hero-in">
-          <div className="frame pt-10 pb-12 sm:pt-14 lg:pt-20 lg:pb-16">
-            <nav aria-label="Breadcrumb" className="text-small text-muted">
+        <header className="hero-in on-dark bg-night-glow grain overflow-hidden text-white">
+          <div className="frame pt-[calc(var(--header-h)+3rem)] pb-12 lg:pb-16">
+            <nav aria-label="Breadcrumb" className="text-[0.75rem] font-bold tracking-[0.14em] text-white/65 uppercase" data-hero="fade">
               <ol className="flex flex-wrap gap-2">
-                <li><Link href="/" className="hover:text-ink">Home</Link></li>
-                <li aria-hidden="true">/</li>
-                <li><Link href="/news" className="hover:text-ink">News</Link></li>
+                <li><Link href="/" className="hover:text-white">Home</Link></li>
+                <li aria-hidden="true" className="text-gold">/</li>
+                <li><Link href="/news" className="hover:text-white">News</Link></li>
               </ol>
             </nav>
-            <div className="mx-auto mt-10 max-w-3xl">
-              <StoryMeta article={article} />
+            <div className="mt-10 max-w-4xl">
+              <p className="flex flex-wrap items-center gap-x-2 text-small text-mist" data-hero="fade">
+                <span className="font-bold text-gold">{article.category}</span>
+                <span aria-hidden="true">·</span>
+                <time dateTime={article.date}>{formatArticleDate(article.date)}</time>
+              </p>
               <h1 className="mt-5 text-h1">
                 <Lines lines={[article.title]} />
               </h1>
-              <p className="mt-6 text-lead text-muted" data-hero="fade">{article.summary}</p>
-              <p className="mt-6 text-small text-muted" data-hero="fade">By {article.author} · {minutes} min read</p>
+              <p className="mt-6 max-w-2xl text-lead text-white/85" data-hero="fade">{article.summary}</p>
+              <p className="mt-6 text-small text-mist" data-hero="fade">By {article.author} · {minutes} min read</p>
             </div>
           </div>
           {article.image ? (
-            <div className="frame">
+            <div className="frame pb-[var(--inset)]">
               <div className="photo aspect-[4/3] sm:aspect-[16/8]">
                 <div className="absolute inset-0" data-hero="photo">
                   <Photo name={article.image} sizes="(min-width: 1440px) 1320px, 100vw" priority />

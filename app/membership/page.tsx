@@ -32,7 +32,7 @@ export default function MembershipPage() {
         actions={<a href="#enquire" className="link font-semibold">Skip to the form</a>}
       />
 
-      <section aria-labelledby="how" className="pb-[var(--section)]">
+      <section aria-labelledby="how" className="section">
         <div className="frame">
           <h2 id="how" className="sr-only">How joining works</h2>
           <ol className="grid gap-x-8 md:grid-cols-3">

@@ -53,7 +53,7 @@ export default function TrainingPage() {
 
       <div className="h-[var(--section)]" aria-hidden="true" />
 
-      <section aria-labelledby="first-night" className="panel on-dark bg-navy text-white">
+      <section aria-labelledby="first-night" className="on-dark bg-night-glow grain mask-in overflow-hidden text-white">
         <div className="frame section">
           <SectionHead id="first-night" layout="split" eyebrow="Your first night" title="Nobody feels ready. Here’s what happens." />
           <ol className="mt-12 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-5">

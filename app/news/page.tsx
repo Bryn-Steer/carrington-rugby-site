@@ -25,7 +25,7 @@ export default function NewsPage() {
         intro={<p>News, advice for new players, and the occasional tale from the archive.</p>}
       />
 
-      <section aria-label="Latest stories" className="pb-[var(--section)]">
+      <section aria-label="Latest stories" className="section">
         <div className="frame">
           {lead ? <StoryCard article={lead} headingLevel={2} large /> : <p className="text-lead">Stories will appear here soon.</p>}
           {rest.length ? (

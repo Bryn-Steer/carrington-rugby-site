@@ -41,7 +41,7 @@ export default function FixturesPage() {
 
       <div className="h-[var(--section)]" aria-hidden="true" />
 
-      <section aria-labelledby="season" className="panel on-dark bg-navy text-white">
+      <section aria-labelledby="season" className="on-dark bg-night-glow grain mask-in overflow-hidden text-white">
         <div className="frame section grid gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
             <SectionHead id="season" eyebrow="This season" title="Season 2026/27" intro={<p className="text-mist">Fixtures are added as soon as the club confirms them.</p>} />

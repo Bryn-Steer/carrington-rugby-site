@@ -13,7 +13,7 @@ export default function PrivacyPage() {
   return (
     <>
       <PageHeader title={["Privacy notice."]} crumbs={[{ href: "/privacy", label: "Privacy" }]} intro={<p>What happens to the information you share with Carrington RUFC through this website.</p>} />
-      <section className="pb-[var(--section)]">
+      <section className="section">
         <div className="frame grid lg:grid-cols-12">
           <Confirm
             fact={{ status: "existing", source: "Drafted for v2", note: "Plain-language draft. The club committee should review it, and confirm who handles enquiries and how long emails are kept, before launch." }}

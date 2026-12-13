@@ -58,15 +58,15 @@ export default function CommunityPage() {
         </div>
       </section>
 
-      <section aria-labelledby="giving-back" className="panel on-dark bg-navy text-white">
+      <section aria-labelledby="giving-back" className="on-red bg-red-glow grain mask-in relative overflow-hidden text-white">
         <div className="frame section grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-8">
           <Picture name="huddleMono" sizes="(min-width: 1024px) 45vw, 100vw" ratio="aspect-[4/3]" className="lg:col-span-6" />
           <div className="lg:col-span-5 lg:col-start-8">
-            <SectionHead id="giving-back" eyebrow="Giving back" title="Something bigger than a match." intro={<p className="text-mist">On 18 July 2015 the club held a Family Funday to raise money for the Willow Rose Fund, a family fund run with Muscular Dystrophy UK.</p>} />
+            <SectionHead id="giving-back" eyebrow="Giving back" title="Something bigger than a match." intro={<p className="text-white/85">On 18 July 2015 the club held a Family Funday to raise money for the Willow Rose Fund, a family fund run with Muscular Dystrophy UK.</p>} />
             <div className="mt-8"><TextLink href="/news/family-funday-2015">Read about the Funday</TextLink></div>
             <div className="mt-12 border-t border-line-dark pt-8">
               <h3 className="text-h3">Running an event in the area?</h3>
-              <p className="mt-3 text-mist">If you’re organising a community event in Carrington, Partington or nearby and would like the club involved, get in touch.</p>
+              <p className="mt-3 text-white/85">If you’re organising a community event in Carrington, Partington or nearby and would like the club involved, get in touch.</p>
               <div className="mt-5"><TextLink href="/contact">Contact the club</TextLink></div>
             </div>
           </div>

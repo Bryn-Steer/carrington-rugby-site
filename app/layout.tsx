@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Inter_Tight } from "next/font/google";
+import { Archivo } from "next/font/google";
 import { JsonLd } from "@/components/JsonLd";
+import { MotionEffects } from "@/components/site/MotionEffects";
 import { RevealObserver } from "@/components/site/RevealObserver";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
@@ -8,8 +9,12 @@ import { club, siteUrl } from "@/content/club";
 import { defaultDescription, organisationJsonLd } from "@/lib/seo";
 import "./globals.css";
 
-/* One typeface throughout (SIL Open Font Licence, self-hosted by next/font). */
-const sans = Inter_Tight({ subsets: ["latin"], variable: "--font-inter-tight", display: "swap" });
+/*
+ * One family throughout: Archivo (SIL Open Font Licence, self-hosted by
+ * next/font). Its width axis gives condensed campaign headlines and a
+ * normal-width reading face from the same file.
+ */
+const sans = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -25,7 +30,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f6f3ee",
+  themeColor: "#120c0d",
   width: "device-width",
   initialScale: 1,
 };
@@ -45,7 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: motionHead }} />
       </head>
       <body>
-        <a href="#main" className="sr-only z-[90] rounded-full bg-ink px-5 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
+        <a href="#main" className="sr-only z-[90] rounded-full bg-gold px-5 py-3 font-semibold text-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
           Skip to content
         </a>
         <SiteHeader />
@@ -55,6 +60,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteFooter />
         <JsonLd data={organisationJsonLd()} />
         <RevealObserver />
+        <MotionEffects />
       </body>
     </html>
   );

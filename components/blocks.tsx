@@ -6,6 +6,7 @@ import { formatArticleDate, type Article } from "@/content/news";
 import type { PhotoKey } from "@/content/photos";
 import { isPublishable, publishable, type Sourced } from "@/lib/verification";
 import { Confirm } from "./Confirm";
+import { CrestWatermark } from "./brand";
 import { Arrow, Eyebrow, Lines, Photo } from "./ui";
 
 const verified: Pick<Sourced, "status" | "source"> = { status: "verified", source: "Standard guidance" };
@@ -17,13 +18,13 @@ type Crumb = { href: string; label: string };
 
 function Crumbs({ crumbs }: { crumbs: Crumb[] }) {
   return (
-    <nav aria-label="Breadcrumb" className="text-small text-muted" data-hero="fade">
+    <nav aria-label="Breadcrumb" className="text-[0.75rem] font-bold tracking-[0.14em] text-white/65 uppercase" data-hero="fade">
       <ol className="flex flex-wrap items-center gap-2">
-        <li><Link href="/" className="transition-colors hover:text-ink">Home</Link></li>
+        <li><Link href="/" className="transition-colors hover:text-white">Home</Link></li>
         {crumbs.map((c, i) => (
           <li key={c.href} className="flex items-center gap-2">
-            <span aria-hidden="true" className="opacity-40">/</span>
-            {i === crumbs.length - 1 ? <span aria-current="page" className="text-ink">{c.label}</span> : <Link href={c.href} className="transition-colors hover:text-ink">{c.label}</Link>}
+            <span aria-hidden="true" className="text-gold">/</span>
+            {i === crumbs.length - 1 ? <span aria-current="page" className="text-white">{c.label}</span> : <Link href={c.href} className="transition-colors hover:text-white">{c.label}</Link>}
           </li>
         ))}
       </ol>
@@ -32,8 +33,10 @@ function Crumbs({ crumbs }: { crumbs: Crumb[] }) {
 }
 
 /**
- * Inner page opening: breadcrumb, a confident title, a short intro beside
- * it, and optionally a wide photograph beneath.
+ * Inner page opening: a campaign stage. With a photograph it runs full
+ * bleed behind the title (drifting slightly as the page scrolls); without
+ * one the stage is lit scarlet with the crest faded into it. `children`
+ * follow on the paper below.
  */
 export function PageHeader({ title, intro, crumbs, photo, focus, actions, children }: {
   title: ReactNode[];
@@ -45,32 +48,39 @@ export function PageHeader({ title, intro, crumbs, photo, focus, actions, childr
   children?: ReactNode;
 }) {
   return (
-    <section className="hero-in">
-      <div className="frame pt-10 pb-12 sm:pt-14 lg:pt-20 lg:pb-16">
-        <Crumbs crumbs={crumbs} />
-        <div className="mt-8 grid gap-8 lg:mt-10 lg:grid-cols-12 lg:items-end lg:gap-8">
-          <h1 className="text-h1 lg:col-span-7">
-            <Lines lines={title} />
-          </h1>
-          {intro || actions ? (
-            <div className="lg:col-span-5 lg:col-start-8 xl:col-span-4 xl:col-start-9" data-hero="fade" style={{ "--i": 1 } as CSSProperties}>
-              {intro ? <div className="text-lead text-muted">{intro}</div> : null}
-              {actions ? <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">{actions}</div> : null}
+    <>
+      <section className={`hero-in relative isolate overflow-hidden text-white ${photo ? "on-dark bg-night" : "on-red bg-red-glow grain"}`}>
+        {photo ? (
+          <>
+            <div className="hero-parallax absolute inset-0 -z-10">
+              <div className="absolute inset-0" data-hero="photo">
+                <Photo name={photo} sizes="100vw" priority focus={focus} />
+              </div>
             </div>
-          ) : null}
-        </div>
-        {children}
-      </div>
-      {photo ? (
-        <div className="frame">
-          <div className="photo aspect-[4/3] sm:aspect-[16/8] lg:aspect-[16/7]">
-            <div className="absolute inset-0" data-hero="photo">
-              <Photo name={photo} sizes="(min-width: 1440px) 1320px, 100vw" priority focus={focus} />
-            </div>
+            <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(18_12_13/0.94)_0%,rgb(18_12_13/0.6)_34%,rgb(18_12_13/0.05)_68%,rgb(18_12_13/0.45)_100%)]" />
+            <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(70%_60%_at_0%_100%,rgb(200_9_12/0.35),transparent_70%)]" />
+          </>
+        ) : (
+          <CrestWatermark className="-top-[8%] -right-[12%] sm:-right-[4%]" size="min(78vw, 640px)" opacity={0.1} />
+        )}
+        <div className={`frame flex flex-col justify-end pt-[calc(var(--header-h)+3rem)] pb-12 sm:pb-16 lg:pb-20 ${photo ? "min-h-[min(88svh,860px)]" : "min-h-[min(64svh,620px)]"}`}>
+          <Crumbs crumbs={crumbs} />
+          <div className="mt-6 grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-8">
+            <h1 className="text-h1 lg:col-span-8">
+              <Lines lines={title} />
+            </h1>
+            {intro || actions ? (
+              <div className="lg:col-span-4 lg:pb-2" data-hero="fade" style={{ "--i": 1 } as CSSProperties}>
+                {intro ? <div className="text-lead text-white/85">{intro}</div> : null}
+                {actions ? <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">{actions}</div> : null}
+              </div>
+            ) : null}
           </div>
+          <span aria-hidden="true" data-hero="rule" className="mt-10 block h-[3px] w-full bg-[linear-gradient(90deg,var(--color-gold)_0_18%,rgb(255_255_255/0.18)_18%)] lg:mt-14" />
         </div>
-      ) : null}
-    </section>
+      </section>
+      {children ? <div className="frame pt-12 lg:pt-16">{children}</div> : null}
+    </>
   );
 }
 
@@ -87,8 +97,8 @@ export function FactGrid({ items, tone = "light", columns = 4 }: { items: FactIt
     <dl className={`grid gap-x-8 ${cols}`}>
       {items.map((r, i) => (
         <Confirm key={r.label} fact={r.fact ?? verified} as="div" className={`border-t py-6 ${line}`} reveal={i}>
-          <dt className={`text-small ${muted}`}>{r.label}</dt>
-          <dd className="mt-2 text-h3">{r.value}</dd>
+          <dt className={`text-[0.75rem] font-bold tracking-[0.14em] uppercase ${tone === "dark" ? "text-gold" : "text-red-deep"}`}>{r.label}</dt>
+          <dd className="mt-2 text-[clamp(1.75rem,1.3rem+1.3vw,2.5rem)] leading-[0.95] font-extrabold uppercase [font-stretch:66%]">{r.value}</dd>
           {r.sub ? <dd className={`mt-1 text-small ${muted}`}>{r.sub}</dd> : null}
         </Confirm>
       ))}
@@ -128,12 +138,12 @@ export function Rows({ items, tone = "light", numbered = false }: { items: RowIt
           <>
             {numbered ? <span className={`tabular text-small ${muted}`} aria-hidden="true">{String(i + 1).padStart(2, "0")}</span> : null}
             <div className="min-w-0 flex-1">
-              <h3 className="text-[1.2rem] leading-snug font-semibold tracking-[-0.015em] sm:text-[1.3rem]">{r.title}</h3>
+              <h3 className="text-[1.2rem] leading-snug font-bold tracking-[-0.01em] sm:text-[1.35rem]">{r.title}</h3>
               {r.text ? <p className={`mt-1.5 max-w-xl text-small ${muted}`}>{r.text}</p> : null}
             </div>
             {r.meta ? <span className={`hidden text-small sm:block ${muted}`}>{r.meta}</span> : null}
             {r.href ? (
-              <span className={`grid size-10 shrink-0 place-items-center rounded-full border transition-colors duration-200 ${tone === "dark" ? "border-line-dark group-hover:bg-white group-hover:text-ink" : "border-line group-hover:bg-ink group-hover:text-white"}`}>
+              <span className={`grid size-10 shrink-0 place-items-center rounded-full border transition-colors duration-200 ${tone === "dark" ? "border-line-dark group-hover:border-gold group-hover:bg-gold group-hover:text-ink" : "border-line group-hover:border-red group-hover:bg-red group-hover:text-white"}`}>
                 <Arrow className="size-3.5" />
               </span>
             ) : null}
@@ -231,11 +241,15 @@ export function ResultsTable({ limit, tone = "light" }: { limit?: number; tone?:
                 <span className="block font-semibold">{m.opponent}</span>
                 <span className={`text-small ${muted}`}>{m.venue === "home" ? "Home" : "Away"}<span className="sm:hidden"> · {outcomeLabel(m.outcome)}</span></span>
               </th>
-              <td className={`hidden py-5 pr-4 align-top text-small sm:table-cell ${m.outcome === "W" ? "" : muted}`}>{outcomeLabel(m.outcome)}</td>
+              <td className="hidden py-5 pr-4 align-top sm:table-cell">
+                <span className={`inline-block rounded-full px-2.5 py-1 text-[0.6875rem] font-bold tracking-[0.12em] uppercase ${m.outcome === "W" ? "bg-gold text-ink" : tone === "dark" ? "bg-white/10 text-mist" : "bg-ink/[0.07] text-muted"}`}>{outcomeLabel(m.outcome)}</span>
+              </td>
               <td className="py-5 text-right align-top">
                 {m.score ? (
-                  <span className="tabular text-[1.35rem] leading-none font-semibold tracking-[-0.02em] sm:text-[1.6rem]">
-                    {m.score.carrington}<span className={`px-1 ${muted}`}>–</span>{m.score.opponent}
+                  <span className="tabular text-[1.9rem] leading-none font-extrabold [font-stretch:66%] sm:text-[2.4rem]">
+                    <span className={m.outcome === "W" ? (tone === "dark" ? "text-gold" : "text-red") : ""}>{m.score.carrington}</span>
+                    <span className={`px-1.5 ${muted}`}>–</span>
+                    {m.score.opponent}
                   </span>
                 ) : (
                   <span className={`text-small ${muted}`}>{m.outcomeNote}</span>

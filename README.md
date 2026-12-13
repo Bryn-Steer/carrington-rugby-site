@@ -1,4 +1,4 @@
-# Carrington RUFC website (v4)
+# Carrington RUFC website (v5)
 
 The website of Carrington RUFC, "the Pigs": grassroots rugby union in Carrington, Greater Manchester, since 1957.
 
@@ -72,7 +72,7 @@ Copy `.env.example` to `.env.local`. None of the variables are secret, and none 
 
 ## Documentation
 
-- `docs/DESIGN-SYSTEM.md`: v4 layout, colour, type, components and motion.
+- `docs/DESIGN-SYSTEM.md`: v5 "The Pigs" identity: colour, type, brand components, layout and motion.
 - `docs/XORIFY-CREATIVE-DIRECTION.md`: the v3 report, kept for history (superseded by v4).
 - `docs/AUDIT.md`: recovery, the v1 audit, v2 creative direction, and measured results.
 - `docs/CONTENT-TO-CONFIRM.md`: what the club needs to check before launch.

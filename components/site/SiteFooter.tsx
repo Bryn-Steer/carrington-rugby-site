@@ -3,40 +3,60 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { club, contact, footerNavigation, socials, training } from "@/content/club";
 import { publishable } from "@/lib/verification";
+import { CrestBadge } from "../brand";
 import { Confirm } from "../Confirm";
-import { Arrow, Picture } from "../ui";
+import { Arrow, Photo } from "../ui";
+
+const i = (n: number) => ({ "--i": n }) as CSSProperties;
 
 /**
- * The closing invitation and the footer share one dark panel, so every page
- * ends in a single, continuous piece rather than two stacked blocks.
+ * Every page ends the same way: a recruitment stage over the squad photo,
+ * then the club's footer with the name set large.
  */
 export function SiteFooter() {
   const year = new Date().getFullYear();
   return (
-    <footer className="pb-[var(--inset)]">
-      <div className="panel on-dark bg-navy text-white">
-        {/* Closing invitation */}
-        <section aria-labelledby="closing" className="frame grid gap-10 pt-[var(--section)] pb-16 lg:grid-cols-12 lg:items-center lg:gap-8 lg:pb-24">
-          <div className="lg:col-span-6">
-            <p className="eyebrow" data-reveal="">Come and try</p>
-            <h2 id="closing" className="mt-5 max-w-[16ch] text-h2" data-reveal="" style={{ "--i": 1 } as CSSProperties}>
-              Bring your boots on a Wednesday night.
+    <footer className="on-dark bg-night text-white">
+      {/* Become a Pig */}
+      <section aria-labelledby="closing" className="mask-in relative isolate overflow-hidden">
+        <div className="absolute inset-0 -z-10 parallax">
+          <Photo name="squad" sizes="100vw" focus="50% 40%" />
+        </div>
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,rgb(148_7_9/0.95)_0%,rgb(148_7_9/0.82)_40%,rgb(92_4_6/0.25)_70%,rgb(18_12_13/0.35)_100%)]" />
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-[linear-gradient(to_top,var(--color-night),transparent)]" />
+        <div className="on-red frame grid gap-10 py-[calc(var(--section)*1.1)] lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-8">
+            <p className="eyebrow" data-reveal="">New season. Same welcome.</p>
+            <h2 id="closing" className="mt-6 text-display" data-reveal="lines">
+              <span data-line=""><span style={i(0)}>Become</span></span>
+              <span data-line=""><span style={i(1)}>a <span className="text-gold">Pig.</span></span></span>
             </h2>
-            <p className="mt-5 max-w-md text-lead text-mist" data-reveal="" style={{ "--i": 2 } as CSSProperties}>
-              New players, returners, volunteers and supporters are all welcome. Tell us you’re coming and someone will look out for you.
+            <p className="mt-7 max-w-md text-lead text-white/90" data-reveal="" style={i(2)}>
+              New players, returners, volunteers and supporters are all welcome. Bring your boots on a {training.day.value} night and someone will look out for you.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3" data-reveal="" style={{ "--i": 3 } as CSSProperties}>
-              <Link href="/membership" className="btn btn-red">Join the club <Arrow /></Link>
+            <div className="mt-9 flex flex-wrap gap-3" data-reveal="" style={i(3)}>
+              <Link href="/membership" className="btn btn-gold">Join the Pigs <Arrow /></Link>
               <Link href="/training" className="btn btn-glass">Training details</Link>
             </div>
           </div>
-          <Picture name="squad" sizes="(min-width: 1024px) 40vw, 100vw" ratio="aspect-[16/10]" className="lg:col-span-6" />
-        </section>
+          <div className="hidden justify-end text-white lg:col-span-4 lg:flex" data-reveal="" style={i(2)}>
+            <CrestBadge size={200} />
+          </div>
+        </div>
+      </section>
 
+      {/* The club's footer */}
+      <div className="bg-night-glow">
         <div className="frame">
-          <div className="grid gap-12 border-t border-line-dark pt-14 pb-12 lg:grid-cols-12 lg:gap-8">
+          <div className="grid gap-12 pt-16 pb-12 lg:grid-cols-12 lg:gap-8 lg:pt-20">
             <div className="lg:col-span-4">
-              <Image src="/brand/crest.png" alt="" width={56} height={63} className="h-14 w-auto" />
+              <div className="flex items-center gap-4">
+                <Image src="/brand/crest.png" alt="" width={64} height={72} className="h-16 w-auto" />
+                <p className="leading-none">
+                  <span className="block text-[1.9rem] font-extrabold uppercase [font-stretch:64%]">Carrington RUFC</span>
+                  <span className="mt-1 block text-[0.6875rem] font-bold tracking-[0.18em] text-gold uppercase">The Pigs · Est. {club.founded}</span>
+                </p>
+              </div>
               <p className="mt-6 max-w-xs text-small text-mist">
                 Grassroots rugby union in Carrington, Greater Manchester. Founded in {club.founded} as {club.foundedAs}.
               </p>
@@ -45,11 +65,11 @@ export function SiteFooter() {
             <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-5">
               {Object.entries(footerNavigation).map(([group, links]) => (
                 <div key={group}>
-                  <h2 className="text-small text-mist">{group}</h2>
+                  <h2 className="text-[0.75rem] font-bold tracking-[0.16em] text-gold uppercase">{group}</h2>
                   <ul className="mt-4 space-y-2.5">
                     {links.map((l) => (
                       <li key={l.href}>
-                        <Link href={l.href} className="text-small text-white/90 transition-colors hover:text-white hover:underline hover:underline-offset-4">{l.label}</Link>
+                        <Link href={l.href} className="text-small text-white/85 transition-colors hover:text-gold">{l.label}</Link>
                       </li>
                     ))}
                   </ul>
@@ -58,7 +78,7 @@ export function SiteFooter() {
             </nav>
 
             <div className="lg:col-span-3">
-              <h2 className="text-small text-mist">Find us</h2>
+              <h2 className="text-[0.75rem] font-bold tracking-[0.16em] text-gold uppercase">Find us</h2>
               <address className="mt-4 space-y-4 text-small not-italic">
                 <Confirm fact={training.venue} as="div">
                   {training.day.value}s, {training.time.value}
@@ -81,7 +101,16 @@ export function SiteFooter() {
               </ul>
             </div>
           </div>
+        </div>
 
+        {/* The name, set large */}
+        <div aria-hidden="true" className="overflow-hidden select-none">
+          <p className="drift-rev frame text-center text-[clamp(5rem,1rem+19vw,19rem)] leading-[0.78] font-extrabold whitespace-nowrap uppercase [font-stretch:62%]">
+            <span className="text-red">The</span> <span className="outline-text text-gold">Pigs</span>
+          </p>
+        </div>
+
+        <div className="frame">
           <div className="flex flex-col gap-3 border-t border-line-dark py-7 text-[0.8125rem] text-mist sm:flex-row sm:items-center sm:justify-between">
             <p>© {year} {club.name}. Affiliated to {club.constituentBody}.</p>
             <ul className="flex flex-wrap gap-x-6 gap-y-2">
@@ -90,7 +119,7 @@ export function SiteFooter() {
               <li><Link href="/sitemap.xml" className="transition-colors hover:text-white" prefetch={false}>Sitemap</Link></li>
               <li>
                 Designed &amp; developed by{" "}
-                <a href="https://www.xorify.com" className="text-white underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white" rel="noopener">Xorify</a>.
+                <a href="https://www.xorify.com" className="text-white underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-gold" rel="noopener">Xorify</a>.
               </li>
             </ul>
           </div>

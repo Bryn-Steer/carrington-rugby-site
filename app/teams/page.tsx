@@ -66,7 +66,7 @@ export default function TeamsPage() {
         </div>
       </section>
 
-      <section aria-labelledby="train" className="panel on-dark bg-navy text-white">
+      <section aria-labelledby="train" className="on-red bg-red-glow grain mask-in relative overflow-hidden text-white">
         <div className="frame section">
           <SectionHead
             id="train"

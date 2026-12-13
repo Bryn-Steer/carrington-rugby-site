@@ -17,7 +17,7 @@ export function Arrow({ className = "size-4" }: { className?: string }) {
 /* ------------------------------------------------------------------------ */
 /* Buttons                                                                    */
 /* ------------------------------------------------------------------------ */
-export type ButtonVariant = "red" | "ink" | "white" | "outline" | "glass";
+export type ButtonVariant = "red" | "gold" | "ink" | "white" | "outline" | "glass";
 
 function btnClass(variant: ButtonVariant, size: "md" | "sm", className: string) {
   return `btn btn-${variant} ${size === "sm" ? "btn-sm" : ""} ${className}`;

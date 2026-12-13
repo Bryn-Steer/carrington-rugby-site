@@ -31,7 +31,7 @@ export default function VolunteerPage() {
         actions={<a href="#offer" className="link font-semibold">Offer to help</a>}
       />
 
-      <section aria-labelledby="ways" className="pb-[var(--section)]">
+      <section aria-labelledby="ways" className="section">
         <div className="frame grid gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
             <SectionHead id="ways" eyebrow="Ways to help" title="Give as much or as little time as you can." />

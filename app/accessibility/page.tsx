@@ -12,7 +12,7 @@ export default function AccessibilityPage() {
   return (
     <>
       <PageHeader title={["Accessibility."]} crumbs={[{ href: "/accessibility", label: "Accessibility" }]} intro={<p>We want everyone to be able to use this website.</p>} />
-      <section className="pb-[var(--section)]">
+      <section className="section">
         <div className="frame grid lg:grid-cols-12">
           <div className="prose-club mx-auto max-w-3xl lg:col-span-8 lg:col-start-3">
             <p>This website has been designed and built to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA.</p>

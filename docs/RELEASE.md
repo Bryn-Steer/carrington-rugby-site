@@ -27,4 +27,15 @@ If that deployment has expired under the project's 30-day retention policy, rede
 
 ## Releases
 
-Release details are added below as each release ships.
+### v5 "The Pigs" (13 December 2026)
+
+| | |
+|---|---|
+| Commit | `8bdd281` on `main` (fast-forward from `7cb4247`) |
+| Preview checked | `CqC5ynshovCZwkrT6ArQqfquXk9k` (7593545) and the `release-v5-final` branch alias (8bdd281) |
+| Production deployment | `2uwwdN5zVU6iow77fGka9BFNxFFr`, built by Vercel as Next.js through `vercel.json` |
+| Previous production | `3NXJL47NptDcYRPbN4ZCuVHPAigH` (7cb4247, the CRA site). Use this one for Instant Rollback |
+| Live checks | www 200; apex 307 to www; http 308 to https; HSTS; Let's Encrypt certificate valid to 21 Jan 2027; all 21 sitemap routes 200; legacy URLs 308; `/nope` 404; images served as AVIF |
+| Live Lighthouse, mobile | Performance 96 to 100 on all routes tested, home 100 on a warm cache; accessibility, best practices and SEO 100; CLS 0 |
+| Live Lighthouse, desktop | 100 in every category for home and training |
+| Infrastructure | No DNS, domain or plan changes. No environment variables added |

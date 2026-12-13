@@ -53,7 +53,11 @@ Static-first: the content is complete without JS, and `html.motion` turns effect
 
 - **Hero:** photo settle, a red wash wipe, line-by-line headline, rule draw and badge entrance, all timed from `--hero-delay`.
 - **Reveals:** `data-reveal` values `""`, `lines`, `photo` and `rule`, triggered by `RevealObserver`.
-- **Scroll-linked** (CSS `animation-timeline`, no JS, no scroll hijacking): `.parallax`, `.hero-parallax`, `.hero-lift`, `.drift`, `.drift-rev`, `.mask-in`.
+- **Scroll-linked** (CSS `animation-timeline`, no JS, no scroll hijacking): `.parallax`, `.parallax-soft`, `.hero-parallax`, `.hero-lift`, `.drift`, `.drift-rev`, `.mask-in`. `.parallax-soft` (scale 1.06, ±2.5%) is for group photos, so movement never crops a face.
 - **MotionEffects:** magnetic buttons on fine pointers, and `data-count` number count-ups.
 - **Durations:** hover 220ms, UI 450ms, text 900ms, photo 1200ms.
 - **Reduced motion:** `prefers-reduced-motion` disables all of the above.
+
+## Photography
+
+See `docs/PHOTOGRAPHY.md`: per-photo focal points, portrait crops for full-bleed stages, tight-headroom stages that start below the nav, and cover-aware `sizes`.

@@ -28,7 +28,6 @@ export default function AboutPage() {
         title={["A club, not just a team."]}
         crumbs={[{ href: "/about", label: "The club" }]}
         photo="maul"
-        focus="40% 50%"
         intro={<p>Carrington RUFC has played rugby union in this corner of Greater Manchester since {club.founded}. Known to everyone as the Pigs, the club is run by volunteers and open to anyone who wants to play.</p>}
       />
 

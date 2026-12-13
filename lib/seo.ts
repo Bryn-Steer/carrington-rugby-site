@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { club, contact, siteUrl, socials, training } from "@/content/club";
+import { club, contact, siteUrl, socials, training, venueShown } from "@/content/club";
 import { isPublishable } from "@/lib/verification";
 
 export const defaultDescription =
@@ -52,7 +52,7 @@ export function organisationJsonLd() {
     areaServed: { "@type": "Place", name: "Carrington, Partington and Trafford, Greater Manchester" },
     memberOf: { "@type": "SportsOrganization", name: club.constituentBody },
     sameAs: socials.filter(isPublishable).map((s) => s.href),
-    location: {
+    location: !venueShown ? undefined : {
       "@type": "SportsActivityLocation",
       name: `${training.venue.value} (training)`,
       address: {

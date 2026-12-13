@@ -35,7 +35,6 @@ export default function HistoryPage() {
         title={[`The Pigs, since ${club.founded}.`]}
         crumbs={[{ href: "/about", label: "The club" }, { href: "/history", label: "History" }]}
         photo="squadLineMono"
-        focus="50% 55%"
         intro={<p>Carrington RUFC has lost its ground, changed its name and nearly folded. It is still here because its people would not let it go.</p>}
       />
 

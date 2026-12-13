@@ -31,7 +31,6 @@ export default function FixturesPage() {
         title={["Fixtures and results."]}
         crumbs={[{ href: "/fixtures", label: "Fixtures and results" }]}
         photo="tackle"
-        focus="55% 40%"
         intro={<p>League rugby on {matchday.day.value}s through the season. Players, families and anyone who fancies an afternoon of rugby are welcome on the touchline.</p>}
       />
 

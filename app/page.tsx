@@ -44,7 +44,7 @@ export default function HomePage() {
       <section className="hero-in on-dark relative isolate flex min-h-[max(640px,100svh)] flex-col overflow-hidden bg-night text-white" style={{ "--hero-delay": "620ms" } as CSSProperties}>
         <div className="hero-parallax absolute inset-0 -z-20">
           <div className="absolute inset-0" data-hero="photo">
-            <Photo name="huddle" sizes="100vw" priority quality={80} focus="50% 42%" />
+            <Photo name="huddle" bleed="max(640px, 100svh)" priority quality={80} focus="50% 42%" />
           </div>
         </div>
         {/* Light, not a blanket: the shirts stay bright, the type stays readable */}
@@ -161,12 +161,12 @@ export default function HomePage() {
           <h2 id="club-title" className="mt-6 text-display" data-reveal="">
             One club.{" "}
             <span aria-hidden="true" className="relative inline-block h-[0.72em] w-[1.5em] -translate-y-[0.04em] overflow-hidden rounded-full align-middle">
-              <Photo name="carry" sizes="200px" focus="50% 35%" />
+              <Photo name="carry" sizes="240px" box="aspect-[25/12]" focus="50% 30%" />
             </span>{" "}
             One squad.{" "}
             <span className="whitespace-nowrap text-red">All welcome.</span>{" "}
             <span aria-hidden="true" className="relative inline-block h-[0.72em] w-[1.5em] -translate-y-[0.04em] overflow-hidden rounded-full align-middle">
-              <Photo name="tackle" sizes="200px" focus="50% 35%" />
+              <Photo name="tackle" sizes="240px" box="aspect-[25/12]" focus="45% 30%" />
             </span>
           </h2>
 
@@ -289,10 +289,10 @@ export default function HomePage() {
           </div>
 
           <div className="mt-14 grid grid-cols-6 gap-3 sm:gap-4 lg:grid-cols-12">
-            <Picture name="socialGroup" sizes="(min-width: 1024px) 58vw, 100vw" ratio="aspect-[16/11]" className="parallax col-span-6 lg:col-span-7" zoom caption={<span className="text-mist">Players and supporters on a summer afternoon.</span>} />
+            <Picture name="socialGroup" sizes="(min-width: 1024px) 58vw, 100vw" ratio="aspect-[16/10]" className="parallax-soft col-span-6 lg:col-span-7" zoom caption={<span className="text-mist">Players and supporters on a summer afternoon.</span>} />
             <div className="col-span-6 grid grid-cols-2 gap-3 sm:gap-4 lg:col-span-5 lg:grid-cols-1">
-              <Picture name="lineout" sizes="(min-width: 1024px) 40vw, 50vw" ratio="aspect-[4/3] lg:aspect-[16/9]" className="parallax" delay={100} />
-              <Picture name="summerSocial" sizes="(min-width: 1024px) 40vw, 50vw" ratio="aspect-[4/3] lg:aspect-[16/9]" className="parallax" delay={200} />
+              <Picture name="lineout" sizes="(min-width: 1024px) 40vw, 50vw" ratio="aspect-[4/3] lg:aspect-[16/9]" className="parallax-soft" delay={100} />
+              <Picture name="summerSocial" sizes="(min-width: 1024px) 40vw, 50vw" ratio="aspect-[4/3] lg:aspect-[16/9]" className="parallax-soft" delay={200} />
             </div>
           </div>
 

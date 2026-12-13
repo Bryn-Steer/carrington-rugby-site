@@ -1,14 +1,13 @@
 import type { CSSProperties } from "react";
 import { FactGrid, PageHeader, trainingFacts } from "@/components/blocks";
-import { Confirm } from "@/components/Confirm";
 import { JsonLd } from "@/components/JsonLd";
 import { ButtonLink, Eyebrow, Picture, SectionHead, TextLink } from "@/components/ui";
-import { training } from "@/content/club";
+import { contact, training, venueShown } from "@/content/club";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Training",
-  description: "Rugby training in Partington, Manchester: Wednesday evenings with Carrington RUFC. Beginners welcome, free to come and try. What to bring and what to expect.",
+  description: "Rugby training near Carrington, Manchester: Wednesday evenings with Carrington RUFC. Beginners welcome, free to come and try. What to bring and what to expect.",
   path: "/training",
 });
 
@@ -37,12 +36,15 @@ export default function TrainingPage() {
         title={[`${training.day.value} nights.`]}
         crumbs={[{ href: "/training", label: "Training" }]}
         photo="duskCoach"
-        focus="50% 35%"
         intro={<p>Every {training.day.value} evening the squad trains together: beginners, returners and regulars on the same pitch. {training.cost.value}.</p>}
         actions={
           <>
             <ButtonLink href="/membership#enquire">Tell us you’re coming</ButtonLink>
-            <Confirm fact={training.venue}><TextLink href={mapsHref} external>Directions</TextLink></Confirm>
+            {venueShown ? (
+              <TextLink href={mapsHref} external>Directions</TextLink>
+            ) : (
+              <TextLink href={`mailto:${contact.email.value}?subject=${encodeURIComponent("Training venue")}`} external={false}>Ask for this week’s venue</TextLink>
+            )}
           </>
         }
       />

@@ -64,7 +64,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             <div className="frame pb-[var(--inset)]">
               <div className="photo aspect-[4/3] sm:aspect-[16/8]">
                 <div className="absolute inset-0" data-hero="photo">
-                  <Photo name={article.image} sizes="(min-width: 1440px) 1320px, 100vw" priority />
+                  <Photo name={article.image} sizes="(min-width: 1440px) 1320px, 100vw" box="aspect-[4/3] sm:aspect-[16/8]" priority />
                 </div>
               </div>
             </div>

@@ -1,4 +1,4 @@
-import type { Sourced } from "@/lib/verification";
+import { isPublishable, type Sourced } from "@/lib/verification";
 
 /**
  * Core club facts. Sources:
@@ -25,12 +25,18 @@ export interface Fact extends Sourced {
 }
 
 export const training = {
-  day: { value: "Wednesday", status: "existing", source: "v1 site (Event1)", note: "Club's 2023 FYB profile says Wednesdays 7pm at Flixton fields (M41 5GJ). Confirm current venue." } satisfies Fact,
-  time: { value: "7:00pm – 8:30pm", status: "existing", source: "v1 site (Event1)" } satisfies Fact,
-  venue: { value: "Partington Sports Village", status: "existing", source: "v1 site (Event1)", note: "Confirm venue and whether training moves for winter." } satisfies Fact,
-  postcode: { value: "M31 4RB", status: "existing", source: "v1 site (Event1)" } satisfies Fact,
+  day: { value: "Wednesday", status: "verified", source: "Club FYB profile (2023): “Wednesdays @ 7pm”; v1 site (Event1) agrees" } satisfies Fact,
+  time: { value: "7:00pm – 8:30pm", status: "existing", source: "v1 site (Event1). Start time 7pm matches the club FYB profile", note: "Confirm finish time." } satisfies Fact,
+  venue: { value: "Partington Sports Village", status: "unconfirmed", source: "v1 site (Event1)", note: "Sources conflict: the club FYB profile (2023) says Flixton fields, M41 5GJ, and that winter training moves. Hidden in production until the club confirms; the site offers the venue by email instead." } satisfies Fact,
+  postcode: { value: "M31 4RB", status: "unconfirmed", source: "v1 site (Event1)", note: "See venue." } satisfies Fact,
   cost: { value: "Free to come and try", status: "existing", source: "v1 site: training nights listed as “Free”", note: "Confirm membership / subs fees before stating any price." } satisfies Fact,
 } as const;
+
+/** Whether the training venue may be published, and how to describe it either way. */
+export const venueShown = isPublishable(training.venue);
+export const trainingWhere = venueShown
+  ? `${training.venue.value}, ${training.postcode.value}`
+  : "Email us and we’ll send you this week’s venue";
 
 export const matchday = {
   day: { value: "Saturday", status: "existing", source: "v1 site (Event1)" } satisfies Fact,
@@ -58,8 +64,8 @@ export const socials: SocialLink[] = [
 
 export const officials = [
   { role: "Chairman", name: "Stuart Brame", shortName: "Stuart", status: "verified", source: "Pitchero officials list; v1 site “Stuart – Chairman”" },
-  { role: "Captain", name: "Alex", shortName: "Alex", status: "existing", source: "v1 About page", note: "Confirm full name and season." },
-  { role: "Vice-captain", name: "Tom", shortName: "Tom", status: "existing", source: "v1 About page", note: "Confirm full name and season." },
+  { role: "Captain", name: "Alex", shortName: "Alex", status: "unconfirmed", source: "v1 About page", note: "Confirm full name and season. Hidden in production until confirmed." },
+  { role: "Vice-captain", name: "Tom", shortName: "Tom", status: "unconfirmed", source: "v1 About page", note: "Confirm full name and season. Hidden in production until confirmed." },
 ] as const satisfies readonly (Sourced & { role: string; name: string; shortName: string })[];
 
 export const honours = [

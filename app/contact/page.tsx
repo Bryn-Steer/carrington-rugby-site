@@ -4,7 +4,7 @@ import { Confirm } from "@/components/Confirm";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { JsonLd } from "@/components/JsonLd";
 import { SectionHead } from "@/components/ui";
-import { contact, matchday, socials, training } from "@/content/club";
+import { contact, matchday, socials, training, trainingWhere } from "@/content/club";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { publishable } from "@/lib/verification";
 
@@ -29,10 +29,10 @@ export default function ContactPage() {
           </a>
         </Confirm>
         <dl className="mt-10 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
-          <Confirm fact={training.venue} as="div" className="border-t border-line py-6">
+          <div className="border-t border-line py-6">
             <dt className="text-small text-muted">Training</dt>
-            <dd className="mt-2">{training.day.value}s, {training.time.value}<br />{training.venue.value}, {training.postcode.value}</dd>
-          </Confirm>
+            <dd className="mt-2">{training.day.value}s, {training.time.value}<br />{trainingWhere}.</dd>
+          </div>
           <Confirm fact={matchday.venue} as="div" className="border-t border-line py-6">
             <dt className="text-small text-muted">Matchdays</dt>
             <dd className="mt-2">{matchday.day.value}s. {matchday.venue.value}.</dd>

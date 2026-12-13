@@ -425,6 +425,12 @@
       animation: parallax linear both;
       animation-timeline: view();
     }
+    /* Group photos: the same movement, gentle enough to keep every face in frame. */
+    .motion .parallax-soft img {
+      scale: 1.06;
+      animation: parallax-soft linear both;
+      animation-timeline: view();
+    }
     .motion .drift {
       animation: drift linear both;
       animation-timeline: view();
@@ -451,6 +457,7 @@
   }
 }
 @keyframes parallax { from { translate: 0 -7%; } to { translate: 0 7%; } }
+@keyframes parallax-soft { from { translate: 0 -2.5%; } to { translate: 0 2.5%; } }
 @keyframes drift { from { translate: 12% 0; } to { translate: -12% 0; } }
 @keyframes drift-rev { from { translate: -12% 0; } to { translate: 12% 0; } }
 @keyframes mask-in { from { clip-path: inset(0 3.5% 0 3.5% round 48px); } to { clip-path: inset(0 0 0 0 round 0px); } }
@@ -495,3 +502,7 @@
 .chapter-n { color: var(--color-red-deep); }
 .on-dark .chapter-n { color: var(--color-gold); }
 .on-red .chapter-n { color: #fff; }
+
+/* Art-directed full-bleed photos: each crop keeps its own focal point. */
+.art-photo { object-position: var(--fp); }
+@media (max-aspect-ratio: 1/1) { .art-photo { object-position: var(--fp-tall); } }

@@ -45,7 +45,7 @@ In development, add `?review` to any URL to outline everything not verified; its
 
 **Adding a news article:** add an object to `articles` in `content/news.ts`. Its page, listing card, sitemap entry and metadata are generated for you.
 
-**Adding a photo:** put the untouched original in `assets-src/photos/`, add it to `scripts/grade-photos.py` and run `python3 scripts/grade-photos.py` (needs Pillow). This applies the house grade and writes the web version to `public/images/club/`. Then register it in `content/photos.ts` with descriptive alt text and a focal point.
+**Photography:** see `docs/PHOTOGRAPHY.md` for the inventory, the pipeline (`python3 scripts/grade-photos.py`, needs Pillow) and the composition rules (focal points, portrait crops, tight-headroom stages). Camera originals stay local in `assets-src/originals/` (git-ignored; the repo is public).
 
 ## Project structure
 
@@ -73,6 +73,8 @@ Copy `.env.example` to `.env.local`. None of the variables are secret, and none 
 ## Documentation
 
 - `docs/DESIGN-SYSTEM.md`: v5 "The Pigs" identity: colour, type, brand components, layout and motion.
+- `docs/PHOTOGRAPHY.md`: photo inventory, enhancement pipeline and composition rules.
+- `docs/RELEASE.md`: production release record and rollback instructions.
 - `docs/XORIFY-CREATIVE-DIRECTION.md`: the v3 report, kept for history (superseded by v4).
 - `docs/AUDIT.md`: recovery, the v1 audit, v2 creative direction, and measured results.
 - `docs/CONTENT-TO-CONFIRM.md`: what the club needs to check before launch.

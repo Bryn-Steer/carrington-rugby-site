@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { club, contact, footerNavigation, socials, training } from "@/content/club";
+import { club, contact, footerNavigation, socials, training, trainingWhere } from "@/content/club";
 import { publishable } from "@/lib/verification";
 import { CrestBadge } from "../brand";
 import { Confirm } from "../Confirm";
@@ -20,7 +20,7 @@ export function SiteFooter() {
       {/* Become a Pig */}
       <section aria-labelledby="closing" className="mask-in relative isolate overflow-hidden">
         <div className="absolute inset-0 -z-10 parallax">
-          <Photo name="squad" sizes="100vw" focus="50% 40%" />
+          <Photo name="squad" bleed="min(100svh, 900px) * 1.16" focus="50% 40%" />
         </div>
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,rgb(148_7_9/0.95)_0%,rgb(148_7_9/0.82)_40%,rgb(92_4_6/0.25)_70%,rgb(18_12_13/0.35)_100%)]" />
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-[linear-gradient(to_top,var(--color-night),transparent)]" />
@@ -80,11 +80,11 @@ export function SiteFooter() {
             <div className="lg:col-span-3">
               <h2 className="text-[0.75rem] font-bold tracking-[0.16em] text-gold uppercase">Find us</h2>
               <address className="mt-4 space-y-4 text-small not-italic">
-                <Confirm fact={training.venue} as="div">
-                  {training.day.value}s, {training.time.value}
+                <div>
+                  Training {training.day.value}s, {training.time.value}
                   <br />
-                  {training.venue.value}, {training.postcode.value}
-                </Confirm>
+                  {trainingWhere}.
+                </div>
                 <Confirm fact={contact.email} as="div">
                   <a className="link break-all" href={`mailto:${contact.email.value}`}>{contact.email.value}</a>
                 </Confirm>

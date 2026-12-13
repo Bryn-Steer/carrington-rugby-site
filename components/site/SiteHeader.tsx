@@ -4,8 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
-import { club, contact, menu, navigation, training } from "@/content/club";
-import { isPublishable } from "@/lib/verification";
+import { club, contact, menu, navigation, training, venueShown } from "@/content/club";
 import { CrestWatermark } from "../brand";
 import { Arrow } from "../ui";
 
@@ -92,7 +91,7 @@ export function SiteHeader() {
       >
         <div className="frame flex h-[var(--header-h)] items-center gap-6">
           <Link href="/" className="group mr-auto flex shrink-0 items-center gap-3" onClick={close}>
-            <Image src="/brand/crest.png" alt="" width={48} height={54} priority className="h-11 w-auto transition-transform duration-500 ease-[var(--ease-out)] group-hover:-rotate-6 group-hover:scale-[1.06] lg:h-[3.25rem]" />
+            <Image src="/brand/crest.png" alt="" width={48} height={54} preload className="h-11 w-auto transition-transform duration-500 ease-[var(--ease-out)] group-hover:-rotate-6 group-hover:scale-[1.06] lg:h-[3.25rem]" />
             <span className="flex flex-col leading-none">
               <span className="text-[1.35rem] leading-[0.9] font-extrabold tracking-[0.01em] uppercase [font-stretch:66%] lg:text-[1.55rem]">Carrington</span>
               <span className="mt-1 text-[0.6875rem] font-bold tracking-[0.18em] text-gold uppercase">The Pigs · Est. {club.founded}</span>
@@ -107,10 +106,10 @@ export function SiteHeader() {
                   <Link
                     href={item.href}
                     aria-current={isActive(item.href) ? "page" : undefined}
-                    className="group relative block px-3.5 py-2 text-[0.8125rem] font-bold tracking-[0.1em] text-white/80 uppercase transition-colors duration-200 hover:text-white aria-[current=page]:text-white"
+                    className="group relative block px-2.5 py-2 text-[0.8125rem] font-bold tracking-[0.1em] whitespace-nowrap text-white/80 uppercase xl:px-3.5 transition-colors duration-200 hover:text-white aria-[current=page]:text-white"
                   >
                     {item.label}
-                    <span aria-hidden="true" className="absolute inset-x-3.5 -bottom-0.5 h-[3px] origin-left scale-x-0 rounded-full bg-gold transition-transform duration-[450ms] ease-[var(--ease-out)] group-hover:scale-x-100 group-aria-[current=page]:scale-x-100" />
+                    <span aria-hidden="true" className="absolute inset-x-2.5 -bottom-0.5 xl:inset-x-3.5 h-[3px] origin-left scale-x-0 rounded-full bg-gold transition-transform duration-[450ms] ease-[var(--ease-out)] group-hover:scale-x-100 group-aria-[current=page]:scale-x-100" />
                   </Link>
                 </li>
               ))}
@@ -172,11 +171,9 @@ export function SiteHeader() {
           </nav>
           <div className="menu-item mt-auto pt-10" style={{ "--i": menu.length } as CSSProperties}>
             <div className="border-t border-white/25 pt-6 text-small">
-              {isPublishable(training.venue) ? (
-                <p className="text-white/85">
-                  <span className="font-bold text-gold">Training</span> {training.day.value}s, {training.time.value}, {training.venue.value}
-                </p>
-              ) : null}
+              <p className="text-white/85">
+                <span className="font-bold text-gold">Training</span> {training.day.value}s, {training.time.value}{venueShown ? `, ${training.venue.value}` : ""}
+              </p>
               <p className="mt-1">
                 <a href={`mailto:${contact.email.value}`} className="link">{contact.email.value}</a>
               </p>

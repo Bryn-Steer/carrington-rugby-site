@@ -23,7 +23,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
-    deviceSizes: [375, 640, 828, 1080, 1440, 1920],
+    deviceSizes: [390, 640, 828, 1080, 1440, 1920, 2560, 2880],
     qualities: [70, 75, 80],
   },
   turbopack: {

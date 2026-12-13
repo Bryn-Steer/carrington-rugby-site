@@ -163,3 +163,6 @@ next-env.d.ts
 .env*
 !.env.example
 /test-results/
+
+# Full-resolution camera originals: local only (public repo)
+assets-src/originals/

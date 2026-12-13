@@ -1,9 +1,9 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
-import { matchday, socials, training } from "@/content/club";
+import { matchday, socials, training, venueShown } from "@/content/club";
 import { archiveSeasonLabel, fixtureSources, formatMatchDate, resultsArchive, upcomingFixtures, type Match } from "@/content/fixtures";
 import { formatArticleDate, type Article } from "@/content/news";
-import type { PhotoKey } from "@/content/photos";
+import { photos, type Photo as PhotoData, type PhotoKey } from "@/content/photos";
 import { isPublishable, publishable, type Sourced } from "@/lib/verification";
 import { Confirm } from "./Confirm";
 import { CrestWatermark } from "./brand";
@@ -47,17 +47,20 @@ export function PageHeader({ title, intro, crumbs, photo, focus, actions, childr
   actions?: ReactNode;
   children?: ReactNode;
 }) {
+  const tight = photo ? Boolean((photos[photo] as PhotoData).tight) : false;
   return (
     <>
       <section className={`hero-in relative isolate overflow-hidden text-white ${photo ? "on-dark bg-night" : "on-red bg-red-glow grain"}`}>
         {photo ? (
           <>
-            <div className="hero-parallax absolute inset-0 -z-10">
+            {/* Photos framed tightly above the heads start below the navigation,
+                rising out of the night, so no face sits under the menu. */}
+            <div className={`hero-parallax absolute inset-x-0 bottom-0 -z-10 ${tight ? "top-[var(--header-h)] [mask-image:linear-gradient(to_bottom,transparent,#000_2.5rem)]" : "top-0"}`}>
               <div className="absolute inset-0" data-hero="photo">
-                <Photo name={photo} sizes="100vw" priority focus={focus} />
+                <Photo name={photo} bleed={tight ? "calc(min(88svh, 860px) - 72px)" : "min(88svh, 860px)"} priority focus={focus} />
               </div>
             </div>
-            <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(18_12_13/0.94)_0%,rgb(18_12_13/0.6)_34%,rgb(18_12_13/0.05)_68%,rgb(18_12_13/0.45)_100%)]" />
+            <div aria-hidden="true" className={`absolute inset-0 -z-10 ${tight ? "bg-[linear-gradient(to_top,rgb(18_12_13/0.94)_0%,rgb(18_12_13/0.6)_34%,rgb(18_12_13/0.05)_68%,rgb(18_12_13/0)_100%)]" : "bg-[linear-gradient(to_top,rgb(18_12_13/0.94)_0%,rgb(18_12_13/0.6)_34%,rgb(18_12_13/0.05)_68%,rgb(18_12_13/0.45)_100%)]"}`} />
             <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(70%_60%_at_0%_100%,rgb(200_9_12/0.35),transparent_70%)]" />
           </>
         ) : (
@@ -109,7 +112,9 @@ export function FactGrid({ items, tone = "light", columns = 4 }: { items: FactIt
 export function trainingFacts(): FactItem[] {
   return [
     { label: "When", value: `${training.day.value}s`, sub: training.time.value, fact: training.day },
-    { label: "Where", value: training.venue.value, sub: training.postcode.value, fact: training.venue },
+    venueShown
+      ? { label: "Where", value: training.venue.value, sub: training.postcode.value, fact: training.venue }
+      : { label: "Where", value: "Venue by email", sub: "Ask and we’ll send this week’s pitch" },
     { label: "Cost", value: "Free to try", sub: "No commitment", fact: training.cost },
     { label: "Bring", value: "Boots and a gum shield", sub: "And something to drink" },
   ];
@@ -285,7 +290,7 @@ export function StoryCard({ article, headingLevel = 3, large = false, index = 0 
       <article className="group relative flex h-full flex-col" data-reveal="" style={{ "--i": index } as CSSProperties}>
         {article.image ? (
           <div className={`photo zoom ${large ? "aspect-[4/3] lg:aspect-[3/2]" : "aspect-[4/3]"}`}>
-            <Photo name={article.image} sizes={large ? "(min-width: 1024px) 60vw, 100vw" : "(min-width: 1024px) 32vw, (min-width: 640px) 50vw, 100vw"} />
+            <Photo name={article.image} sizes={large ? "(min-width: 1440px) 1320px, 100vw" : "(min-width: 1024px) 32vw, (min-width: 640px) 50vw, 100vw"} box={large ? "aspect-[4/3] lg:aspect-[3/2]" : "aspect-[4/3]"} scale={1.05} />
           </div>
         ) : null}
         <div className="pt-5">

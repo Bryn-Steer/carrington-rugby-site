@@ -22,7 +22,6 @@ export default function SponsorsPage() {
         title={["Your name on the red and gold."]}
         crumbs={[{ href: "/sponsors", label: "Sponsors" }]}
         photo="carry"
-        focus="50% 22%"
         intro={<p>Grassroots rugby runs on local support. Partnering with Carrington puts your business at the heart of a club with deep roots in the community.</p>}
         actions={<a href="#enquire" className="link font-semibold">Start a conversation</a>}
       />

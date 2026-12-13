@@ -20,7 +20,6 @@ export default function CommunityPage() {
         title={["The friendships outlast the bruises."]}
         crumbs={[{ href: "/community", label: "Community" }]}
         photo="socialGroup"
-        focus="50% 45%"
         intro={<p>Players come for the rugby and stay for the people. Here’s what club life at Carrington looks like off the pitch.</p>}
       />
 

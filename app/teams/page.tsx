@@ -42,7 +42,9 @@ export default function TeamsPage() {
               {[
                 { k: "Matches", v: `${matchday.day.value}s`, fact: matchday.day },
                 { k: "Kick-off", v: matchday.kickoff.value, fact: matchday.kickoff },
-                ...leaders.map((o) => ({ k: o.role, v: o.name, fact: o })),
+                ...(leaders.length
+                  ? leaders.map((o) => ({ k: o.role, v: o.name, fact: o }))
+                  : [{ k: "Captains", v: "Meet them at training", fact: { status: "verified" as const, source: "Site copy" } }]),
               ].map((r) => (
                 <Confirm key={r.k} fact={r.fact} as="div" className="flex items-baseline justify-between gap-6 border-b border-line py-4">
                   <dt className="text-muted">{r.k}</dt>

@@ -1,4 +1,4 @@
-import { IntroPaper } from "@/components/blocks";
+import { PageHeader } from "@/components/blocks";
 import { Confirm } from "@/components/Confirm";
 import { contact } from "@/content/club";
 import { pageMetadata } from "@/lib/seo";
@@ -12,13 +12,13 @@ export const metadata = pageMetadata({
 export default function PrivacyPage() {
   return (
     <>
-      <IntroPaper title={["Privacy notice."]} crumbs={[{ href: "/privacy", label: "Privacy" }]} intro={<p>What happens to the information you share with Carrington RUFC through this website.</p>} />
-      <section className="border-t border-midnight/10 bg-paper py-section">
+      <PageHeader title={["Privacy notice."]} crumbs={[{ href: "/privacy", label: "Privacy" }]} intro={<p>What happens to the information you share with Carrington RUFC through this website.</p>} />
+      <section className="pb-[var(--section)]">
         <div className="frame grid lg:grid-cols-12">
           <Confirm
             fact={{ status: "existing", source: "Drafted for v2", note: "Plain-language draft. The club committee should review it, and confirm who handles enquiries and how long emails are kept, before launch." }}
             as="div"
-            className="prose-club block lg:col-span-7 lg:col-start-4"
+            className="prose-club block mx-auto max-w-3xl lg:col-span-8 lg:col-start-3"
           >
             <p>This notice explains what happens to the information you share with Carrington RUFC through this website.</p>
             <h2>What we collect</h2>

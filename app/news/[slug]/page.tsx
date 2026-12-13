@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Closing, Story, StoryMeta } from "@/components/blocks";
+import { StoryMeta, StoryRow } from "@/components/blocks";
 import { Confirm } from "@/components/Confirm";
 import { JsonLd } from "@/components/JsonLd";
 import { Lines, Photo } from "@/components/ui";
@@ -38,69 +38,57 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   return (
     <>
       <article>
-        <header className="hero-in bg-paper pt-32 sm:pt-40">
-          <div className="frame">
-            <nav aria-label="Breadcrumb" className="label text-stone">
+        <header className="hero-in">
+          <div className="frame pt-10 pb-12 sm:pt-14 lg:pt-20 lg:pb-16">
+            <nav aria-label="Breadcrumb" className="text-small text-muted">
               <ol className="flex flex-wrap gap-2">
-                <li><Link href="/" className="hover:underline">Home</Link></li>
-                <li aria-hidden="true" className="opacity-50">/</li>
-                <li><Link href="/news" className="hover:underline">Stories</Link></li>
+                <li><Link href="/" className="hover:text-ink">Home</Link></li>
+                <li aria-hidden="true">/</li>
+                <li><Link href="/news" className="hover:text-ink">News</Link></li>
               </ol>
             </nav>
-            <div className="mt-10 grid gap-8 lg:grid-cols-12">
-              <div className="lg:col-span-10">
-                <StoryMeta article={article} />
-                <h1 className="mt-6 text-[clamp(2.8rem,6.6vw,7rem)] leading-[0.86]">
-                  <Lines lines={[article.title]} />
-                </h1>
-              </div>
-            </div>
-            <div className="mt-10 grid gap-6 border-t border-midnight/15 pt-6 lg:grid-cols-12" data-hero="fade">
-              <p className="text-lede lg:col-span-7">{article.summary}</p>
-              <p className="label text-stone lg:col-span-3 lg:col-start-10 lg:text-right">By {article.author} · {minutes} min read</p>
+            <div className="mx-auto mt-10 max-w-3xl">
+              <StoryMeta article={article} />
+              <h1 className="mt-5 text-h1">
+                <Lines lines={[article.title]} />
+              </h1>
+              <p className="mt-6 text-lead text-muted" data-hero="fade">{article.summary}</p>
+              <p className="mt-6 text-small text-muted" data-hero="fade">By {article.author} · {minutes} min read</p>
             </div>
           </div>
           {article.image ? (
-            <div className="frame mt-14">
-              <div className="slant-host">
-                <div className="slant-br relative aspect-[16/10] overflow-hidden bg-navy sm:aspect-[2/1] [--slant-scale:0.14]">
-                  <div className="absolute inset-0" data-hero="photo">
-                    <Photo name={article.image} sizes="(min-width: 1600px) 1500px, 100vw" priority />
-                  </div>
+            <div className="frame">
+              <div className="photo aspect-[4/3] sm:aspect-[16/8]">
+                <div className="absolute inset-0" data-hero="photo">
+                  <Photo name={article.image} sizes="(min-width: 1440px) 1320px, 100vw" priority />
                 </div>
               </div>
             </div>
           ) : null}
         </header>
 
-        <div className="bg-paper">
-          <div className="frame grid gap-10 py-16 lg:grid-cols-12 lg:py-24">
-            <aside className="lg:col-span-3">
-              <div className="lg:sticky lg:top-28">
-                <span aria-hidden="true" className="split-mark text-2xl" />
-                <p className="mt-4 text-sm text-stone">Published by {club.name}.</p>
-                <Link href="/news" className="link mt-3 inline-block text-sm font-semibold">All stories</Link>
-              </div>
-            </aside>
-            <Confirm fact={article} as="div" className="prose-club lg:col-span-7">
-              {article.body.map((b, i) => (b.type === "h2" ? <h2 key={i}>{b.text}</h2> : <p key={i}>{b.text}</p>))}
-            </Confirm>
+        <div className="frame py-16 lg:py-24">
+          <Confirm fact={article} as="div" className="prose-club mx-auto max-w-3xl">
+            {article.body.map((b, n) => (b.type === "h2" ? <h2 key={n}>{b.text}</h2> : <p key={n}>{b.text}</p>))}
+          </Confirm>
+          <div className="mx-auto mt-12 flex max-w-3xl items-center justify-between gap-6 border-t border-line pt-6 text-small text-muted">
+            <span>Published by {club.name}.</span>
+            <Link href="/news" className="link font-semibold text-ink">All news</Link>
           </div>
         </div>
       </article>
 
       {more.length ? (
-        <section aria-labelledby="more-stories" className="border-t border-midnight/10 bg-paper py-section">
-          <div className="frame grid gap-10 lg:grid-cols-12">
-            <h2 id="more-stories" className="text-heading lg:col-span-3">More from the club</h2>
-            <div className="lg:col-span-9">
-              {more.map((a, i) => <Story key={a.slug} article={a} size="line" index={i + 1} />)}
-            </div>
+        <section aria-labelledby="more-stories" className="pb-[var(--section)]">
+          <div className="frame grid gap-8 lg:grid-cols-12 lg:gap-8">
+            <h2 id="more-stories" className="text-h3 lg:col-span-4">More from the club</h2>
+            <ul className="border-t border-line lg:col-span-8">
+              {more.map((a, n) => <StoryRow key={a.slug} article={a} index={n} />)}
+            </ul>
           </div>
         </section>
       ) : null}
 
-      <Closing photo="duskPlayer" />
       <JsonLd
         data={{
           "@context": "https://schema.org",

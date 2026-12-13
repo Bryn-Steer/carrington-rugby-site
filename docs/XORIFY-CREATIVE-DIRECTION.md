@@ -2,6 +2,8 @@
 
 *Private to Xorify. Branch `redesign-v3-xorify`, December 2026.*
 
+> **Superseded by v4** (branch `redesign-v4-xorify-refined`). v4 removes the 17° split, the second and third typefaces, the concepts and the mobile action bar in favour of Xorify's established language: one typeface, inset rounded panels, rounded photography and consistent motion. See [`DESIGN-SYSTEM.md`](DESIGN-SYSTEM.md). This report is kept for history.
+
 This report covers the third version of the Carrington RUFC website: why it looks the way it does, how it is built, what was measured, and what the club still needs to supply. The design tokens and components themselves are documented in [`DESIGN-SYSTEM.md`](DESIGN-SYSTEM.md).
 
 ---

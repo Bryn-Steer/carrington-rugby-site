@@ -4,24 +4,26 @@ import { matchday, socials, training } from "@/content/club";
 import { archiveSeasonLabel, fixtureSources, formatMatchDate, resultsArchive, upcomingFixtures, type Match } from "@/content/fixtures";
 import { formatArticleDate, type Article } from "@/content/news";
 import type { PhotoKey } from "@/content/photos";
-import { isPublishable, publishable } from "@/lib/verification";
+import { isPublishable, publishable, type Sourced } from "@/lib/verification";
 import { Confirm } from "./Confirm";
-import { Arrow, ButtonLink, Frame, Lines, Photo, TextLink } from "./ui";
+import { Arrow, Eyebrow, Lines, Photo } from "./ui";
+
+const verified: Pick<Sourced, "status" | "source"> = { status: "verified", source: "Standard guidance" };
 
 /* ======================================================================== */
-/* Page openings. Three compositions so inner pages never feel stamped out.  */
+/* Page header: one opening for every inner page                            */
 /* ======================================================================== */
 type Crumb = { href: string; label: string };
 
-function Crumbs({ crumbs, tone }: { crumbs: Crumb[]; tone: "dark" | "light" }) {
+function Crumbs({ crumbs }: { crumbs: Crumb[] }) {
   return (
-    <nav aria-label="Breadcrumb" className={`label ${tone === "dark" ? "text-fog" : "text-stone"}`}>
+    <nav aria-label="Breadcrumb" className="text-small text-muted" data-hero="fade">
       <ol className="flex flex-wrap items-center gap-2">
-        <li><Link href="/" className="hover:underline">Home</Link></li>
+        <li><Link href="/" className="transition-colors hover:text-ink">Home</Link></li>
         {crumbs.map((c, i) => (
           <li key={c.href} className="flex items-center gap-2">
-            <span aria-hidden="true" className="opacity-50">/</span>
-            {i === crumbs.length - 1 ? <span aria-current="page">{c.label}</span> : <Link href={c.href} className="hover:underline">{c.label}</Link>}
+            <span aria-hidden="true" className="opacity-40">/</span>
+            {i === crumbs.length - 1 ? <span aria-current="page" className="text-ink">{c.label}</span> : <Link href={c.href} className="transition-colors hover:text-ink">{c.label}</Link>}
           </li>
         ))}
       </ol>
@@ -30,107 +32,132 @@ function Crumbs({ crumbs, tone }: { crumbs: Crumb[]; tone: "dark" | "light" }) {
 }
 
 /**
- * Midnight opening with the crest-slant photo window on the right.
- * For the pages that carry the club's identity: teams, training, fixtures.
+ * Inner page opening: breadcrumb, a confident title, a short intro beside
+ * it, and optionally a wide photograph beneath.
  */
-export function IntroWindow({ title, intro, photo, crumbs, aside, focus }: {
-  title: ReactNode[];
-  intro?: ReactNode;
-  photo: PhotoKey;
-  crumbs: Crumb[];
-  aside?: ReactNode;
-  focus?: string;
-}) {
-  return (
-    <section className="on-dark hero-in relative isolate overflow-hidden bg-midnight text-bone">
-      <div className="slant-host absolute inset-y-0 right-0 hidden w-[40%] lg:block xl:w-[46%]">
-        <div className="slant-bl absolute inset-0 [--slant-scale:0.9]">
-          <div className="absolute inset-0" data-hero="photo">
-            <Photo name={photo} sizes="(min-width: 1280px) 46vw, 40vw" priority focus={focus} />
-            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-midnight/50 to-transparent" />
-          </div>
-        </div>
-      </div>
-      <div className="frame relative grid content-end gap-10 pt-36 pb-14 sm:pt-44 lg:min-h-[min(92svh,60rem)] lg:grid-cols-12 lg:pt-32 lg:pb-20">
-        <div className="lg:col-span-7 lg:pr-10 xl:pr-0">
-          <Crumbs crumbs={crumbs} tone="dark" />
-          <h1 className="mt-8 text-display">
-            <Lines lines={title} />
-          </h1>
-          {intro ? <div className="mt-8 max-w-xl text-lede text-fog" data-hero="fade">{intro}</div> : null}
-          {aside ? <div className="mt-12 max-w-xl" data-hero="fade" style={{ "--i": 2 } as CSSProperties}>{aside}</div> : null}
-        </div>
-      </div>
-      {/* Mobile: the photograph sits beneath, still on the slant */}
-      <div className="slant-host relative aspect-[4/3] lg:hidden">
-        <div className="slant-tr absolute inset-0 [--slant-scale:0.6]">
-          <div className="absolute inset-0" data-hero="photo">
-            <Photo name={photo} sizes="100vw" focus={focus} />
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/** Paper opening: typographic, editorial, with an optional photograph that breaks the grid. */
-export function IntroPaper({ title, intro, crumbs, photo, children }: {
+export function PageHeader({ title, intro, crumbs, photo, focus, actions, children }: {
   title: ReactNode[];
   intro?: ReactNode;
   crumbs: Crumb[];
   photo?: PhotoKey;
+  focus?: string;
+  actions?: ReactNode;
   children?: ReactNode;
 }) {
   return (
-    <section className="hero-in relative bg-paper pt-32 sm:pt-40">
-      <div className="frame">
-        <Crumbs crumbs={crumbs} tone="light" />
-        <h1 className="mt-8 max-w-[16ch] text-display">
-          <Lines lines={title} />
-        </h1>
-        <div className="mt-10 grid gap-8 border-t border-midnight/15 pt-8 lg:grid-cols-12" data-hero="fade">
-          {intro ? <div className="text-lede lg:col-span-6">{intro}</div> : null}
-          {children ? <div className="lg:col-span-5 lg:col-start-8">{children}</div> : null}
+    <section className="hero-in">
+      <div className="frame pt-10 pb-12 sm:pt-14 lg:pt-20 lg:pb-16">
+        <Crumbs crumbs={crumbs} />
+        <div className="mt-8 grid gap-8 lg:mt-10 lg:grid-cols-12 lg:items-end lg:gap-8">
+          <h1 className="text-h1 lg:col-span-7">
+            <Lines lines={title} />
+          </h1>
+          {intro || actions ? (
+            <div className="lg:col-span-5 lg:col-start-8 xl:col-span-4 xl:col-start-9" data-hero="fade" style={{ "--i": 1 } as CSSProperties}>
+              {intro ? <div className="text-lead text-muted">{intro}</div> : null}
+              {actions ? <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">{actions}</div> : null}
+            </div>
+          ) : null}
         </div>
+        {children}
       </div>
       {photo ? (
-        <div className="frame mt-14 sm:mt-20">
-          <div className="slant-host">
-            <div className="slant-br relative aspect-[16/9] overflow-hidden bg-navy sm:aspect-[21/9] [--slant-scale:0.18]">
-              <div className="absolute inset-0" data-hero="photo">
-                <Photo name={photo} sizes="100vw" priority />
-              </div>
+        <div className="frame">
+          <div className="photo aspect-[4/3] sm:aspect-[16/8] lg:aspect-[16/7]">
+            <div className="absolute inset-0" data-hero="photo">
+              <Photo name={photo} sizes="(min-width: 1440px) 1320px, 100vw" priority focus={focus} />
             </div>
           </div>
         </div>
-      ) : <div className="h-14 sm:h-20" />}
+      ) : null}
     </section>
   );
 }
 
 /* ======================================================================== */
-/* Training: the facts as a timetable                                       */
+/* Facts: a row of labelled values, separated by hairlines                  */
 /* ======================================================================== */
-export function TrainingTimetable({ tone = "light" }: { tone?: "light" | "dark" }) {
-  const muted = tone === "dark" ? "text-fog" : "text-stone";
-  const rows = [
-    { label: "When", value: `${training.day.value}s`, sub: training.time.value, fact: training.day },
-    { label: "Where", value: training.venue.value, sub: training.postcode.value, fact: training.venue },
-    { label: "Cost", value: training.cost.value, sub: "No commitment", fact: training.cost },
-    { label: "Bring", value: "Boots and a gum shield", sub: "And something to drink", fact: { status: "verified" as const, source: "Standard RFU player kit guidance" } },
-  ];
+export type FactItem = { label: string; value: ReactNode; sub?: ReactNode; fact?: Pick<Sourced, "status" | "source" | "note"> };
+
+export function FactGrid({ items, tone = "light", columns = 4 }: { items: FactItem[]; tone?: "light" | "dark"; columns?: 2 | 3 | 4 }) {
+  const cols = columns === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : columns === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2";
+  const line = tone === "dark" ? "border-line-dark" : "border-line";
+  const muted = tone === "dark" ? "text-mist" : "text-muted";
   return (
-    <dl className={`grid border-t ${tone === "dark" ? "border-white/15" : "border-midnight/15"}`}>
-      {rows.map((r, i) => (
-        <Confirm key={r.label} fact={r.fact} as="div" className={`grid grid-cols-[5rem_1fr] items-baseline gap-4 border-b py-5 sm:grid-cols-[8rem_1fr_auto] ${tone === "dark" ? "border-white/15" : "border-midnight/15"}`}>
-          <dt className={`label ${muted}`}>
-            <span className={tone === "dark" ? "text-gold" : "text-red-deep"}>{String(i + 1).padStart(2, "0")}</span> {r.label}
-          </dt>
-          <dd className="font-display text-[clamp(1.5rem,2.6vw,2.3rem)] leading-none font-bold tracking-[-0.02em] [font-variation-settings:'wdth'_75,'opsz'_48]">{r.value}</dd>
-          <dd className={`col-start-2 text-[0.95rem] sm:col-start-3 sm:text-right ${muted}`}>{r.sub}</dd>
+    <dl className={`grid gap-x-8 ${cols}`}>
+      {items.map((r, i) => (
+        <Confirm key={r.label} fact={r.fact ?? verified} as="div" className={`border-t py-6 ${line}`} reveal={i}>
+          <dt className={`text-small ${muted}`}>{r.label}</dt>
+          <dd className="mt-2 text-h3">{r.value}</dd>
+          {r.sub ? <dd className={`mt-1 text-small ${muted}`}>{r.sub}</dd> : null}
         </Confirm>
       ))}
     </dl>
+  );
+}
+
+export function trainingFacts(): FactItem[] {
+  return [
+    { label: "When", value: `${training.day.value}s`, sub: training.time.value, fact: training.day },
+    { label: "Where", value: training.venue.value, sub: training.postcode.value, fact: training.venue },
+    { label: "Cost", value: "Free to try", sub: "No commitment", fact: training.cost },
+    { label: "Bring", value: "Boots and a gum shield", sub: "And something to drink" },
+  ];
+}
+
+export function matchdayFacts(): FactItem[] {
+  return [
+    { label: "Matches", value: `${matchday.day.value}s`, sub: "League season", fact: matchday.day },
+    { label: "Kick-off", value: matchday.kickoff.value.replace("Usually ", ""), sub: "Usually", fact: matchday.kickoff },
+    { label: "Venue", value: "Confirmed per fixture", sub: "Home and away", fact: matchday.venue },
+  ];
+}
+
+/* ======================================================================== */
+/* Rows: a list separated by hairlines, optionally linked                   */
+/* ======================================================================== */
+export type RowItem = { title: ReactNode; text?: ReactNode; href?: string; meta?: ReactNode; external?: boolean };
+
+export function Rows({ items, tone = "light", numbered = false }: { items: RowItem[]; tone?: "light" | "dark"; numbered?: boolean }) {
+  const line = tone === "dark" ? "border-line-dark" : "border-line";
+  const muted = tone === "dark" ? "text-mist" : "text-muted";
+  return (
+    <ul className={`border-t ${line}`}>
+      {items.map((r, i) => {
+        const body = (
+          <>
+            {numbered ? <span className={`tabular text-small ${muted}`} aria-hidden="true">{String(i + 1).padStart(2, "0")}</span> : null}
+            <div className="min-w-0 flex-1">
+              <h3 className="text-[1.2rem] leading-snug font-semibold tracking-[-0.015em] sm:text-[1.3rem]">{r.title}</h3>
+              {r.text ? <p className={`mt-1.5 max-w-xl text-small ${muted}`}>{r.text}</p> : null}
+            </div>
+            {r.meta ? <span className={`hidden text-small sm:block ${muted}`}>{r.meta}</span> : null}
+            {r.href ? (
+              <span className={`grid size-10 shrink-0 place-items-center rounded-full border transition-colors duration-200 ${tone === "dark" ? "border-line-dark group-hover:bg-white group-hover:text-ink" : "border-line group-hover:bg-ink group-hover:text-white"}`}>
+                <Arrow className="size-3.5" />
+              </span>
+            ) : null}
+          </>
+        );
+        const cls = "flex items-center gap-5 py-6 sm:gap-8";
+        return (
+          <li key={i} className={`border-b ${line}`} data-reveal="" style={{ "--i": i } as CSSProperties}>
+            {r.href ? (
+              r.external ? (
+                <a href={r.href} target="_blank" rel="noopener noreferrer" className={`group ${cls}`}>
+                  {body}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              ) : (
+                <Link href={r.href} className={`group ${cls}`}>{body}</Link>
+              )
+            ) : (
+              <div className={cls}>{body}</div>
+            )}
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
@@ -141,209 +168,143 @@ function outcomeLabel(o?: Match["outcome"]) {
   return o === "W" ? "Won" : o === "L" ? "Lost" : o === "D" ? "Drawn" : "";
 }
 
-/** One upcoming fixture, set as a horizontal line on the ledger. */
-function FixtureLine({ match }: { match: Match }) {
-  const home = match.venue === "home";
-  return (
-    <li className="grid grid-cols-[4.5rem_1fr] items-center gap-x-6 gap-y-2 border-b border-white/12 py-6 sm:grid-cols-[7rem_1fr_auto]">
-      <time dateTime={match.date} className="font-display leading-[0.9] font-bold [font-variation-settings:'wdth'_75,'opsz'_48]">
-        <span className="block text-4xl">{formatMatchDate(match.date, { day: "numeric" })}</span>
-        <span className="label text-fog">{formatMatchDate(match.date, { month: "short", weekday: "short" })}</span>
-      </time>
-      <p className="font-display text-[clamp(1.6rem,3vw,2.6rem)] leading-none font-bold [font-variation-settings:'wdth'_75,'opsz'_48]">
-        {home ? "Carrington" : match.opponent} <span className="voice font-normal text-fog">v</span> {home ? match.opponent : "Carrington"}
-      </p>
-      <p className="label col-start-2 text-fog sm:col-start-3 sm:text-right">{home ? "Home" : "Away"} · {match.kickoff ?? "KO tbc"}</p>
-    </li>
-  );
-}
-
-/**
- * The season ledger: confirmed fixtures if there are any, otherwise an
- * honest "to follow" state that points to the club's verified channels.
- */
-export function SeasonLedger() {
+/** Confirmed fixtures if there are any, otherwise an honest "to follow" state. */
+export function SeasonFixtures({ tone = "dark" }: { tone?: "light" | "dark" }) {
   const fixtures = publishable(upcomingFixtures);
+  const line = tone === "dark" ? "border-line-dark" : "border-line";
+  const muted = tone === "dark" ? "text-mist" : "text-muted";
   if (fixtures.length) {
-    return <ol className="border-t border-white/12">{fixtures.slice(0, 5).map((m) => <FixtureLine key={m.date + m.opponent} match={m} />)}</ol>;
+    return (
+      <ol className={`border-t ${line}`}>
+        {fixtures.slice(0, 6).map((m) => {
+          const home = m.venue === "home";
+          return (
+            <li key={m.date + m.opponent} className={`grid grid-cols-[4.5rem_1fr] items-center gap-4 border-b py-5 sm:grid-cols-[6rem_1fr_auto] ${line}`}>
+              <time dateTime={m.date} className={`text-small ${muted}`}>{formatMatchDate(m.date, { weekday: "short", day: "numeric", month: "short" })}</time>
+              <p className="font-semibold">{home ? `Carrington v ${m.opponent}` : `${m.opponent} v Carrington`}</p>
+              <p className={`col-start-2 text-small sm:col-start-3 ${muted}`}>{home ? "Home" : "Away"} · {m.kickoff ?? "KO tbc"}</p>
+            </li>
+          );
+        })}
+      </ol>
+    );
   }
-  const channels = [...fixtureSources.filter(isPublishable), ...socials.filter(isPublishable).map((s) => ({ label: `${s.label} ${s.handle}`, href: s.href, note: "Team news and match updates" }))];
+  const channels = [
+    ...fixtureSources.filter(isPublishable).map((c) => ({ title: c.label, text: c.note, href: c.href, external: true })),
+    ...socials.filter(isPublishable).map((s) => ({ title: `${s.label} ${s.handle}`, text: "Team news and match updates", href: s.href, external: true })),
+  ];
   return (
-    <div className="border-t border-white/12 pt-8">
-      <p className="font-display text-[clamp(2.2rem,4.4vw,4rem)] leading-[0.9] font-bold [font-variation-settings:'wdth'_75,'opsz'_96]">
-        2026/27 fixtures <span className="voice font-normal text-gold">to follow.</span>
+    <div>
+      <p className="text-h3">2026/27 fixtures to follow</p>
+      <p className={`mt-3 max-w-md text-small ${muted}`}>
+        Matches appear here once the fixture secretary confirms them. Until then, team news is shared at Wednesday training and on the club’s channels.
       </p>
-      <p className="mt-5 max-w-lg text-fog">
-        Matches go up here as soon as the fixture secretary confirms them. We would rather show nothing than a date that changes. Until then, team news comes out at Wednesday training and on the club’s channels.
-      </p>
-      <ul className="mt-8 border-t border-white/12">
-        {channels.map((c) => (
-          <li key={c.href} className="border-b border-white/12">
-            <a href={c.href} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between gap-6 py-4">
-              <span>
-                <span className="block font-semibold text-bone">{c.label}</span>
-                <span className="text-sm text-fog">{c.note}</span>
-              </span>
-              <Arrow />
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          </li>
-        ))}
-      </ul>
+      <div className="mt-8"><Rows items={channels} tone={tone} /></div>
     </div>
   );
 }
 
-/** Results as a scoreboard: big tabular numbers, Carrington's score first. */
-export function ResultsLedger({ limit, tone = "light" }: { limit?: number; tone?: "light" | "dark" }) {
+/** Results, Carrington's score first. */
+export function ResultsTable({ limit, tone = "light" }: { limit?: number; tone?: "light" | "dark" }) {
   const list = limit ? resultsArchive.slice(0, limit) : resultsArchive;
-  const line = tone === "dark" ? "border-white/12" : "border-midnight/15";
-  const muted = tone === "dark" ? "text-fog" : "text-stone";
+  const line = tone === "dark" ? "border-line-dark" : "border-line";
+  const muted = tone === "dark" ? "text-mist" : "text-muted";
   return (
     <div>
       <table className="w-full border-collapse text-left">
         <caption className="sr-only">Carrington RUFC results, {archiveSeasonLabel} season, Carrington’s score first</caption>
-        <thead className="sr-only">
-          <tr><th scope="col">Date</th><th scope="col">Opponent</th><th scope="col">Result</th><th scope="col">Score</th></tr>
+        <thead>
+          <tr className={`text-small ${muted}`}>
+            <th scope="col" className="pb-3 font-normal">Date</th>
+            <th scope="col" className="pb-3 font-normal">Opponent</th>
+            <th scope="col" className="hidden pb-3 font-normal sm:table-cell">Result</th>
+            <th scope="col" className="pb-3 text-right font-normal">Score</th>
+          </tr>
         </thead>
         <tbody>
           {list.map((m) => (
-            <tr key={m.date + m.opponent} className={`border-b ${line} align-baseline first:border-t`}>
-              <td className={`label w-[5.5rem] py-5 pr-4 whitespace-nowrap ${muted}`}>
+            <tr key={m.date + m.opponent} className={`border-t ${line}`}>
+              <td className={`w-20 py-5 pr-4 align-top text-small whitespace-nowrap sm:w-28 ${muted}`}>
                 <time dateTime={m.date}>{formatMatchDate(m.date, { day: "numeric", month: "short" })}</time>
               </td>
-              <th scope="row" className="py-5 pr-4 font-normal">
+              <th scope="row" className="py-5 pr-4 align-top font-normal">
                 <span className="block font-semibold">{m.opponent}</span>
-                <span className={`text-sm ${muted}`}>{m.venue === "home" ? "Home" : "Away"}</span>
+                <span className={`text-small ${muted}`}>{m.venue === "home" ? "Home" : "Away"}<span className="sm:hidden"> · {outcomeLabel(m.outcome)}</span></span>
               </th>
-              <td className="py-5 pr-4">
-                <span className={`label ${m.outcome === "W" ? (tone === "dark" ? "text-gold" : "text-red-deep") : muted}`}>{outcomeLabel(m.outcome)}</span>
-              </td>
-              <td className="py-5 text-right">
+              <td className={`hidden py-5 pr-4 align-top text-small sm:table-cell ${m.outcome === "W" ? "" : muted}`}>{outcomeLabel(m.outcome)}</td>
+              <td className="py-5 text-right align-top">
                 {m.score ? (
-                  <span className="tabular font-display text-[clamp(1.9rem,3.4vw,3rem)] leading-none font-bold [font-variation-settings:'wdth'_100,'opsz'_48]">
-                    {m.score.carrington}<span className={`px-1.5 ${muted}`}>–</span>{m.score.opponent}
+                  <span className="tabular text-[1.35rem] leading-none font-semibold tracking-[-0.02em] sm:text-[1.6rem]">
+                    {m.score.carrington}<span className={`px-1 ${muted}`}>–</span>{m.score.opponent}
                   </span>
                 ) : (
-                  <span className={`text-sm ${muted}`}>{m.outcomeNote}</span>
+                  <span className={`text-small ${muted}`}>{m.outcomeNote}</span>
                 )}
               </td>
             </tr>
           ))}
         </tbody>
       </table>
-      <p className={`label mt-4 ${muted}`}>{resultsArchive[0]?.competition}, {archiveSeasonLabel}</p>
+      <p className={`mt-4 border-t pt-4 text-small ${line} ${muted}`}>{resultsArchive[0]?.competition}, {archiveSeasonLabel}. The most recent results the club has published.</p>
     </div>
-  );
-}
-
-export function MatchdayFacts({ tone = "dark" }: { tone?: "light" | "dark" }) {
-  const muted = tone === "dark" ? "text-fog" : "text-stone";
-  return (
-    <dl className="grid gap-6 sm:grid-cols-3">
-      {[
-        { label: "Matches", value: `${matchday.day.value}s`, fact: matchday.day },
-        { label: "Kick-off", value: matchday.kickoff.value, fact: matchday.kickoff },
-        { label: "Venue", value: matchday.venue.value, fact: matchday.venue },
-      ].map((r) => (
-        <Confirm key={r.label} fact={r.fact} as="div">
-          <dt className={`label ${muted}`}>{r.label}</dt>
-          <dd className="mt-2 text-lg leading-snug">{r.value}</dd>
-        </Confirm>
-      ))}
-    </dl>
   );
 }
 
 /* ======================================================================== */
 /* Stories                                                                   */
 /* ======================================================================== */
-export function StoryMeta({ article, tone = "light" }: { article: Article; tone?: "light" | "dark" }) {
+export function StoryMeta({ article }: { article: Article }) {
   return (
-    <p className={`label flex flex-wrap gap-x-3 ${tone === "dark" ? "text-fog" : "text-stone"}`}>
-      <span className={tone === "dark" ? "text-gold" : "text-red-deep"}>{article.category}</span>
+    <p className="flex flex-wrap items-center gap-x-2 text-small text-muted">
+      <span className="font-semibold text-red-deep">{article.category}</span>
+      <span aria-hidden="true">·</span>
       <time dateTime={article.date}>{formatArticleDate(article.date)}</time>
     </p>
   );
 }
 
-/**
- * Editorial story treatments. Use different sizes in one list so it reads
- * like a publication, not a card grid.
- */
-export function Story({ article, size = "feature", headingLevel = 3, index }: {
-  article: Article;
-  size?: "lead" | "feature" | "line";
-  headingLevel?: 2 | 3;
-  index?: number;
-}) {
+/** A story with its photograph: used in grids. */
+export function StoryCard({ article, headingLevel = 3, large = false, index = 0 }: { article: Article; headingLevel?: 2 | 3; large?: boolean; index?: number }) {
   const H = headingLevel === 2 ? "h2" : "h3";
-  const href = `/news/${article.slug}`;
-
-  if (size === "line") {
-    return (
-      <Confirm fact={article} as="div">
-        <article className="group relative grid grid-cols-[2.5rem_1fr] gap-x-4 border-b border-midnight/15 py-6 sm:grid-cols-[3.5rem_1fr_12rem] sm:items-baseline">
-          <span className="label text-stone">{index !== undefined ? String(index).padStart(2, "0") : ""}</span>
-          <H className="text-[clamp(1.5rem,2.4vw,2.2rem)] leading-[0.98]">
-            <Link href={href} className="after:absolute after:inset-0 group-hover:text-red-deep">{article.title}</Link>
-          </H>
-          <div className="col-start-2 mt-2 sm:col-start-3 sm:mt-0 sm:text-right"><StoryMeta article={article} /></div>
-        </article>
-      </Confirm>
-    );
-  }
-
-  const lead = size === "lead";
   return (
     <Confirm fact={article} as="div" className="h-full">
-      <article className="group relative flex h-full flex-col">
+      <article className="group relative flex h-full flex-col" data-reveal="" style={{ "--i": index } as CSSProperties}>
         {article.image ? (
-          <div className={`relative overflow-hidden bg-navy ${lead ? "aspect-[4/3] lg:aspect-[16/11]" : "aspect-[4/3]"}`} data-reveal="photo">
-            <Photo name={article.image} sizes={lead ? "(min-width: 1024px) 58vw, 100vw" : "(min-width: 1024px) 30vw, 100vw"} className="transition-transform duration-[1200ms] ease-[var(--ease-out)] group-hover:scale-[1.04]" />
+          <div className={`photo zoom ${large ? "aspect-[4/3] lg:aspect-[3/2]" : "aspect-[4/3]"}`}>
+            <Photo name={article.image} sizes={large ? "(min-width: 1024px) 60vw, 100vw" : "(min-width: 1024px) 32vw, (min-width: 640px) 50vw, 100vw"} />
           </div>
         ) : null}
-        <div className={lead ? "pt-7" : "pt-5"}>
+        <div className="pt-5">
           <StoryMeta article={article} />
-          <H className={`mt-3 ${lead ? "text-title" : "text-heading"}`}>
-            <Link href={href} className="after:absolute after:inset-0">
-              <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_2px] bg-[position:0_100%] bg-no-repeat transition-[background-size] duration-500 ease-[var(--ease-out)] group-hover:bg-[length:100%_2px]">{article.title}</span>
+          <H className={`mt-2.5 ${large ? "text-h2 lg:text-[2.4rem]" : "text-h3"}`}>
+            <Link href={`/news/${article.slug}`} className="after:absolute after:inset-0">
+              <span className="link [background-size:0%_1px] group-hover:[background-size:100%_1px]">{article.title}</span>
             </Link>
           </H>
-          {lead ? <p className="mt-5 max-w-xl text-lede text-stone">{article.summary}</p> : null}
+          {large || article.summary ? <p className={`mt-3 text-muted ${large ? "max-w-xl text-lead" : "line-clamp-2 text-small"}`}>{article.summary}</p> : null}
         </div>
       </article>
     </Confirm>
   );
 }
 
-/* ======================================================================== */
-/* Closing invitation                                                        */
-/* ======================================================================== */
-export function Closing({ title, children, photo = "duskCoach", action = { href: "/membership", label: "Find your place" }, secondary }: {
-  title?: ReactNode[];
-  children?: ReactNode;
-  photo?: PhotoKey;
-  action?: { href: string; label: string };
-  secondary?: { href: string; label: string };
-}) {
+/** A story as a single line: used for archives. */
+export function StoryRow({ article, index = 0 }: { article: Article; index?: number }) {
   return (
-    <section aria-labelledby="closing" className="on-dark relative isolate overflow-hidden bg-midnight text-bone">
-      <div className="frame grid gap-12 py-section lg:grid-cols-12 lg:items-end">
-        <div className="lg:col-span-7">
-          <h2 id="closing" className="text-display" data-reveal="">
-            <Lines lines={title ?? ["Wednesday.", "Seven o’clock.", <span key="v" className="voice text-gold">Bring your boots.</span>]} />
-          </h2>
-          <div className="mt-8 max-w-lg text-lede text-fog" data-reveal="fade" style={{ "--d": "300ms" } as CSSProperties}>
-            {children ?? <p>That is genuinely all it takes. New players, returners, volunteers and supporters: tell us you’re coming and someone will be looking out for you.</p>}
-          </div>
-          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5" data-reveal="fade" style={{ "--d": "420ms" } as CSSProperties}>
-            <ButtonLink href={action.href} variant="red-on-dark" className="min-w-64">{action.label}</ButtonLink>
-            {secondary ? <TextLink href={secondary.href}>{secondary.label}</TextLink> : null}
-          </div>
-        </div>
-        <Frame name={photo} sizes="(min-width: 1024px) 34vw, 100vw" slant="tr" slantScale={0.5} box="aspect-[4/5]" className="lg:col-span-4 lg:col-start-9" />
+    <Confirm fact={article} as="li" className="border-b border-line">
+      <div data-reveal="" style={{ "--i": index } as CSSProperties}>
+        <Link href={`/news/${article.slug}`} className="group grid gap-1 py-5 sm:grid-cols-[1fr_auto] sm:items-baseline sm:gap-8">
+          <span className="text-[1.15rem] font-semibold tracking-[-0.015em] transition-colors group-hover:text-red-deep">{article.title}</span>
+          <span className="text-small text-muted"><time dateTime={article.date}>{formatArticleDate(article.date)}</time></span>
+        </Link>
       </div>
-    </section>
+    </Confirm>
   );
+}
+
+/* ======================================================================== */
+/* Small helpers                                                             */
+/* ======================================================================== */
+export function Kicker({ children }: { children: ReactNode }) {
+  return <Eyebrow>{children}</Eyebrow>;
 }

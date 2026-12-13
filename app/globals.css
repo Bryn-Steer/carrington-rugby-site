@@ -1,357 +1,347 @@
 @import "tailwindcss";
 
-/*
- * ===========================================================================
- * CARRINGTON RUFC · v3 design tokens (Xorify)
- * ---------------------------------------------------------------------------
- * Colour comes from the crest and the kit: crest red, crest gold and the
- * navy of the shorts, set against warm paper. Navy is the foundation, red
- * is the voice, gold is the detail. Contrast for every text pairing is
- * recorded in docs/DESIGN-SYSTEM.md.
- *
- * Geometry: the crest's red/gold split rises at 17 degrees. That angle is
- * the only graphic signature: photo windows, wipes and the menu share it.
- * ===========================================================================
- */
+/* ========================================================================== */
+/* Carrington RUFC v4: one design system                                     */
+/*                                                                            */
+/* Built on the Xorify foundation (Neaten, Blackstar, xorify.com): one        */
+/* typeface, a light continuous page, dark content in inset rounded panels,  */
+/* rounded photography, pill buttons and one easing curve.                   */
+/* ========================================================================== */
+
 @theme {
-  /* Foundation */
-  --color-midnight: #0b1322;   /* primary dark surface, body text on paper */
-  --color-navy: #15223b;       /* raised dark surface */
-  --color-navy-2: #1f3052;     /* hover on dark, dividers */
-  --color-paper: #f3eee4;      /* warm editorial surface */
-  --color-paper-2: #e7e0d2;    /* recessed paper */
-  --color-bone: #f7f3ec;       /* text on dark */
+  /* Colour: from the crest and kit, refined for screens */
+  --color-ink: #0d1626;        /* text, deepest panel */
+  --color-navy: #111d33;       /* dark panels */
+  --color-navy-2: #1b2b4a;     /* layering on dark */
+  --color-paper: #f6f3ee;      /* page */
+  --color-sand: #ece6dc;       /* quiet tint */
+  --color-white: #ffffff;
+  --color-muted: #586072;      /* secondary text on light */
+  --color-mist: #a9b3c4;       /* secondary text on dark */
+  --color-line: rgb(13 22 38 / 0.12);
+  --color-line-dark: rgb(255 255 255 / 0.14);
+  --color-red: #c8140f;        /* action */
+  --color-red-deep: #a50f0b;   /* action hover, red text on light */
+  --color-gold: #f0b400;       /* sparing accent on dark only */
+  --color-scarlet: #c8140f;
 
-  /* Brand */
-  --color-red: #c8140f;        /* crest red: accents, primary action. Large text only on midnight (3.15:1) */
-  --color-red-deep: #a3100b;   /* red text on paper at small sizes, pressed states */
-  --color-gold: #efb300;       /* crest gold: sparse detail on dark only */
+  /* Type: Inter Tight throughout */
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
 
-  /* Neutrals for secondary type */
-  --color-stone: #5c584f;      /* secondary text on paper (6.1:1) */
-  --color-fog: #a2acbc;        /* secondary text on midnight (8.1:1) */
-  --color-fog-2: #7d889b;      /* tertiary on midnight, 5.2:1: labels only */
+  --text-display: clamp(2.6rem, 1.45rem + 4.6vw, 5.75rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.04em;
+  --text-display--font-weight: 600;
+  --text-h1: clamp(2.4rem, 1.6rem + 3.2vw, 4.5rem);
+  --text-h1--line-height: 1.02;
+  --text-h1--letter-spacing: -0.035em;
+  --text-h1--font-weight: 600;
+  --text-h2: clamp(2rem, 1.45rem + 2.2vw, 3.4rem);
+  --text-h2--line-height: 1.06;
+  --text-h2--letter-spacing: -0.03em;
+  --text-h2--font-weight: 600;
+  --text-h3: clamp(1.3rem, 1.15rem + 0.5vw, 1.6rem);
+  --text-h3--line-height: 1.2;
+  --text-h3--letter-spacing: -0.018em;
+  --text-h3--font-weight: 600;
+  --text-statement: clamp(1.5rem, 1.15rem + 1.4vw, 2.4rem);
+  --text-statement--line-height: 1.24;
+  --text-statement--letter-spacing: -0.022em;
+  --text-statement--font-weight: 500;
+  --text-lead: clamp(1.075rem, 1rem + 0.3vw, 1.25rem);
+  --text-lead--line-height: 1.6;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.65;
+  --text-small: 0.9375rem;
+  --text-small--line-height: 1.55;
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1.4;
+  --text-eyebrow--letter-spacing: 0.14em;
+  --text-eyebrow--font-weight: 600;
 
-  /* Type families (loaded in app/layout.tsx) */
-  --font-display: var(--font-bricolage), "Arial Narrow", system-ui, sans-serif;
-  --font-serif: var(--font-fraunces), Georgia, serif;
-  --font-sans: var(--font-schibsted), system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  /* Radii */
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
 
-  /* Type scale: fluid, with line heights set per step */
-  --text-colossal: clamp(4.1rem, 13.2vw, 15rem);
-  --text-colossal--line-height: 0.8;
-  --text-display: clamp(3.1rem, 8.4vw, 9rem);
-  --text-display--line-height: 0.84;
-  --text-title: clamp(2.5rem, 5.4vw, 5.6rem);
-  --text-title--line-height: 0.88;
-  --text-heading: clamp(1.65rem, 2.7vw, 2.6rem);
-  --text-heading--line-height: 0.98;
-  --text-lede: clamp(1.15rem, 1.45vw, 1.42rem);
-  --text-lede--line-height: 1.45;
-  --text-label: 0.74rem;
-  --text-label--line-height: 1.2;
-
-  /* Space */
-  --spacing-section: clamp(5.5rem, 11vw, 11rem);
-  --spacing-gutter: clamp(1.25rem, 4vw, 3.5rem);
-  --spacing-header: 4.5rem;
-
-  /* Motion: one easing family, a named timing scale */
+  /* Easing */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --ease-snap: cubic-bezier(0.5, 0, 0.1, 1);
 }
 
 :root {
-  --m-hover: 180ms;
-  --m-ui: 320ms;
-  --m-text: 900ms;
-  --m-photo: 1300ms;
-  --m-stagger: 70ms;
-  /* tan(17deg): the crest's slant as a proportion of width */
-  --slant: 0.3057;
+  /* Layout */
+  --gutter: clamp(20px, 5vw, 64px);
+  --container: 1320px;
+  --section: clamp(80px, 4.5vw + 52px, 144px);
+  --inset: clamp(8px, 1.1vw, 16px);
+  --panel-radius: clamp(20px, 2.2vw, 32px);
+  --header-h: 72px;
+
+  /* Motion */
+  --t-hover: 200ms;
+  --t-ui: 420ms;
+  --t-text: 800ms;
+  --t-photo: 1100ms;
+  --stagger: 70ms;
 }
 
-/* ------------------------------------------------------------------------ */
-/* Base                                                                      */
-/* ------------------------------------------------------------------------ */
+@media (min-width: 64rem) {
+  :root { --header-h: 80px; }
+}
+
+/* ========================================================================== */
+/* Base                                                                       */
+/* ========================================================================== */
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
-    scroll-padding-top: 5.5rem;
-    background: var(--color-midnight);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-padding-top: calc(var(--header-h) + 16px);
   }
   @media (prefers-reduced-motion: no-preference) {
     html { scroll-behavior: smooth; }
   }
   body {
-    @apply bg-paper font-sans text-midnight antialiased;
-    font-size: 1.0625rem;
-    line-height: 1.6;
-    font-feature-settings: "ss01";
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
   }
-  h1, h2, h3, h4 {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-variation-settings: "wdth" 75, "opsz" 96;
-    letter-spacing: -0.025em;
-    text-wrap: balance;
+  @media (min-width: 48rem) {
+    body { font-size: var(--text-body); }
   }
+  h1, h2, h3, h4 { text-wrap: balance; }
   p { text-wrap: pretty; }
-  ::selection { background: var(--color-red); color: var(--color-bone); }
-
+  ::selection { background: var(--color-red); color: #fff; }
   :focus-visible {
     outline: 2px solid var(--color-red);
-    outline-offset: 4px;
+    outline-offset: 3px;
+    border-radius: 4px;
   }
-  .on-dark :focus-visible,
-  .on-dark:focus-visible { outline-color: var(--color-gold); }
-  .on-dark .on-paper :focus-visible,
-  .on-paper :focus-visible { outline-color: var(--color-red); }
-
-  img { -webkit-user-drag: none; }
+  .on-dark :focus-visible { outline-color: var(--color-gold); }
+  .on-dark .on-light :focus-visible { outline-color: var(--color-red); }
 }
 
-/* ------------------------------------------------------------------------ */
-/* Components                                                                */
-/* ------------------------------------------------------------------------ */
+/* ========================================================================== */
+/* Layout primitives                                                          */
+/* ========================================================================== */
 @layer components {
+  /* The content container: one width and one margin for the whole site. */
   .frame {
     width: 100%;
-    max-width: 100rem;
+    max-width: calc(var(--container) + 2 * var(--gutter));
     margin-inline: auto;
-    padding-inline: var(--spacing-gutter);
+    padding-inline: var(--gutter);
+  }
+  .section { padding-block: var(--section); }
+
+  /*
+   * Panels: dark or photographic content sits in a rounded panel inset from
+   * the viewport edge, so the page stays one continuous light surface.
+   * Inside a panel the frame keeps exactly the same content edge as the page.
+   */
+  .panel {
+    margin-inline: var(--inset);
+    border-radius: var(--panel-radius);
+    overflow: hidden;
+    position: relative;
+    isolation: isolate;
+  }
+  .panel .frame {
+    max-width: calc(var(--container) + 2 * var(--gutter) - 2 * var(--inset));
+    padding-inline: calc(var(--gutter) - var(--inset));
   }
 
-  /* Editorial label: mono, small, tracked. Used for folios and metadata. */
-  .label {
-    font-family: var(--font-mono);
-    font-size: var(--text-label);
-    line-height: var(--text-label--line-height);
-    letter-spacing: 0.08em;
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: var(--text-eyebrow);
+    line-height: 1.4;
+    letter-spacing: 0.14em;
+    font-weight: 600;
     text-transform: uppercase;
-    font-weight: 500;
+    color: var(--color-muted);
   }
-
-  /* The human voice: serif italic inside display headlines. */
-  .voice {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-weight: 400;
-    font-variation-settings: "opsz" 144;
-    letter-spacing: -0.035em;
+  .eyebrow::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--color-red);
+    flex: none;
   }
-
-  /* Expanded display cut for short words and numerals. */
-  .wide {
-    font-variation-settings: "wdth" 100, "opsz" 96;
-  }
+  .on-dark .eyebrow { color: var(--color-mist); }
+  .on-dark .eyebrow::before { background: var(--color-gold); }
 
   .tabular { font-variant-numeric: tabular-nums; }
 
-  /*
-   * Crest slant windows. The parent must be a size container so the slant
-   * is measured in its own width (17 degrees at any size).
-   */
-  .slant-host { container-type: inline-size; }
-  .slant-bl { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 100cqw * var(--slant) * var(--slant-scale, 0.4))); }
-  .slant-tr { clip-path: polygon(0 calc(100cqw * var(--slant) * var(--slant-scale, 0.4)), 100% 0, 100% 100%, 0 100%); }
-  .slant-br { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 100cqw * var(--slant) * var(--slant-scale, 0.4)), 0 100%); }
-
-  /* The crest split as a small brand mark */
-  .split-mark {
-    display: inline-block;
-    width: 1.1em;
-    height: 0.7em;
-    background: linear-gradient(163deg, var(--color-red) 0 58%, var(--color-gold) 58% 100%);
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
-  }
-
-  /* Long-form text */
-  .prose-club { max-width: 40rem; }
-  .prose-club > p { margin-block: 0 1.3em; font-size: 1.15rem; line-height: 1.72; }
-  .prose-club > p:first-of-type::first-letter {
-    font-family: var(--font-serif);
-    font-style: italic;
-    float: left;
-    font-size: 4.6em;
-    line-height: 0.78;
-    padding: 0.06em 0.12em 0 0;
-    color: var(--color-red);
-  }
-  .prose-club > h2 {
-    font-size: clamp(1.8rem, 3vw, 2.5rem);
-    line-height: 0.98;
-    margin-block: 2em 0.55em;
-  }
-
   /* Text link with a drawn underline */
   .link {
-    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
-    padding-bottom: 0.08em;
-    transition: background-size var(--m-ui) var(--ease-out);
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 100% 1px;
+    background-position: 100% 100%;
+    background-repeat: no-repeat;
+    padding-bottom: 2px;
+    transition: background-size var(--t-ui) var(--ease-out);
   }
-  .link:hover { background-size: 0% 1px; background-position: 100% 100%; }
+  .group:hover .link, a.link:hover { background-size: 0% 1px; }
 
-  /* Hairline rule, the only divider style. */
-  .rule { border-color: color-mix(in oklab, currentColor 16%, transparent); }
+  /* Rounded photography */
+  .photo {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background: var(--color-sand);
+    isolation: isolate;
+  }
+  .on-dark .photo { background: var(--color-navy-2); }
+
+  /* Article body */
+  .prose-club > * + * { margin-top: 1.25em; }
+  .prose-club h2 {
+    margin-top: 2.2em;
+    font-size: clamp(1.45rem, 1.2rem + 0.9vw, 1.9rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+  }
+  .prose-club p { font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem); line-height: 1.75; color: #2a3243; }
+
+  /* Review markers for unconfirmed content: add ?review to a URL in development */
+  html.review [data-confirm] { outline: 2px dashed #c79500; outline-offset: 3px; }
+  html.review [data-confirm="unconfirmed"] { outline-color: var(--color-red); }
 }
 
-/* ------------------------------------------------------------------------ */
-/* Motion system                                                             */
-/*                                                                           */
-/* Static first: everything below describes a hidden starting state, and   */
-/* only applies when <html> has the "motion" class. That class is added by  */
-/* an inline script when the visitor has not asked for reduced motion, and  */
-/* is removed again if the reveal observer does not start. Without          */
-/* JavaScript, or with reduced motion, every page is complete and still.    */
-/* ------------------------------------------------------------------------ */
+/* ========================================================================== */
+/* Buttons: pills, one height, a nudging arrow                               */
+/* ========================================================================== */
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-height: 3.25rem;
+    padding: 0 1.5rem;
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color var(--t-hover) var(--ease-out),
+      color var(--t-hover) var(--ease-out),
+      border-color var(--t-hover) var(--ease-out),
+      transform var(--t-hover) var(--ease-out);
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-sm { min-height: 2.75rem; padding: 0 1.15rem; font-size: 0.875rem; gap: 0.6rem; }
+  .btn-red { background: var(--color-red); color: #fff; }
+  .btn-red:hover { background: var(--color-red-deep); }
+  .btn-ink { background: var(--color-ink); color: #fff; }
+  .btn-ink:hover { background: var(--color-navy-2); }
+  .btn-white { background: #fff; color: var(--color-ink); }
+  .btn-white:hover { background: var(--color-sand); }
+  .btn-outline { border: 1px solid rgb(13 22 38 / 0.2); color: var(--color-ink); }
+  .btn-outline:hover { border-color: var(--color-ink); }
+  .btn-glass { border: 1px solid rgb(255 255 255 / 0.36); color: #fff; background: rgb(255 255 255 / 0.1); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .btn-glass:hover { background: rgb(255 255 255 / 0.2); }
 
-/* Masked line reveal: <span data-line><span>Text</span></span> */
-[data-line] { display: block; overflow: clip; overflow-clip-margin: 0.12em; padding-bottom: 0.04em; margin-bottom: -0.04em; }
-[data-line] > span { display: inline-block; }
-
-.motion [data-reveal] [data-line] > span {
-  transform: translateY(108%) rotate(1.5deg);
-  transform-origin: 0 100%;
-  transition: transform var(--m-text) var(--ease-out);
-  transition-delay: calc(var(--d, 0ms) + var(--i, 0) * var(--m-stagger));
+  .arrow { transition: transform var(--t-ui) var(--ease-out); }
+  .btn:hover .arrow, .group:hover .arrow { transform: translateX(3px); }
 }
-.motion [data-reveal][data-in] [data-line] > span { transform: none; }
 
-/* Fade and rise */
-.motion [data-reveal="fade"] {
+/* ========================================================================== */
+/* Motion                                                                     */
+/*                                                                            */
+/* Static first: without the "motion" class (no JS, reduced motion, or the   */
+/* observer failed to start) everything is simply visible.                   */
+/* Only opacity, transform and clip-path animate.                            */
+/* ========================================================================== */
+
+/* Content rising into place */
+.motion [data-reveal=""] {
   opacity: 0;
-  transform: translateY(1.25rem);
-  transition: opacity var(--m-text) var(--ease-out), transform var(--m-text) var(--ease-out);
-  transition-delay: calc(var(--d, 0ms) + var(--i, 0) * var(--m-stagger));
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity var(--t-text) var(--ease-out),
+    transform var(--t-text) var(--ease-out);
+  transition-delay: calc(var(--d, 0ms) + var(--i, 0) * var(--stagger));
 }
-.motion [data-reveal="fade"][data-in] { opacity: 1; transform: none; }
+.motion [data-reveal=""][data-in] { opacity: 1; transform: none; }
 
-/* Photo wipe along the crest slant, with a settling scale on the image */
+/* Photographs open from a slightly smaller rounded window and settle */
 .motion [data-reveal="photo"] {
-  clip-path: polygon(0 100%, 0 100%, 0 100%, 0 100%);
-  transition: clip-path var(--m-photo) var(--ease-in-out);
-  transition-delay: calc(var(--d, 0ms) + var(--i, 0) * var(--m-stagger));
-}
-.motion [data-reveal="photo"][data-in] {
-  clip-path: polygon(0 -40%, 140% -40%, 140% 140%, 0 140%);
+  clip-path: inset(6% 6% 6% 6% round var(--radius-md));
+  transition: clip-path var(--t-photo) var(--ease-out);
+  transition-delay: calc(var(--d, 0ms) + var(--i, 0) * var(--stagger));
 }
 .motion [data-reveal="photo"] img {
-  transform: scale(1.12);
-  transition: transform calc(var(--m-photo) + 600ms) var(--ease-out);
-  transition-delay: calc(var(--d, 0ms) + var(--i, 0) * var(--m-stagger));
+  transform: scale(1.1);
+  transition: transform calc(var(--t-photo) + 400ms) var(--ease-out);
+  transition-delay: calc(var(--d, 0ms) + var(--i, 0) * var(--stagger));
 }
+.motion [data-reveal="photo"][data-in] { clip-path: inset(0 0 0 0 round var(--radius-md)); }
 .motion [data-reveal="photo"][data-in] img { transform: none; }
 
-/* A drawn rule */
-.motion [data-reveal="rule"] { transform: scaleX(0); transform-origin: 0 50%; transition: transform var(--m-photo) var(--ease-out); transition-delay: var(--d, 0ms); }
-.motion [data-reveal="rule"][data-in] { transform: none; }
+/* Image hover: a slow, small zoom (applied once the reveal has finished) */
+.zoom img { transition: transform 900ms var(--ease-out); }
+.group:hover .zoom img { transform: scale(1.035); }
 
-/* Hero entrance (runs once on load, no observer needed) */
+/* Hero entrance: runs once on load */
+[data-line] { display: block; overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+[data-line] > span { display: block; }
 @media (prefers-reduced-motion: no-preference) {
+  .motion .hero-in [data-hero="photo"] { animation: hero-photo 1800ms var(--ease-out) backwards; }
   .motion .hero-in [data-line] > span {
-    animation: line-up var(--m-text) var(--ease-out) backwards;
-    animation-delay: calc(240ms + var(--i, 0) * 110ms);
+    animation: line-up 1000ms var(--ease-out) backwards;
+    animation-delay: calc(180ms + var(--i, 0) * 90ms);
   }
   .motion .hero-in [data-hero="fade"] {
-    animation: fade-up 1000ms var(--ease-out) backwards;
-    animation-delay: calc(640ms + var(--i, 0) * 90ms);
-  }
-  .motion .hero-in [data-hero="photo"] {
-    animation: slant-open 1500ms var(--ease-in-out) backwards;
-    animation-delay: 80ms;
-  }
-  .motion .hero-in [data-hero="photo"] img {
-    animation: settle 2600ms var(--ease-out) backwards;
-    animation-delay: 80ms;
-  }
-  @keyframes line-up { from { transform: translateY(108%) rotate(1.5deg); } to { transform: none; } }
-  @keyframes fade-up { from { opacity: 0; transform: translateY(1rem); } to { opacity: 1; transform: none; } }
-  @keyframes settle { from { transform: scale(1.14); } to { transform: none; } }
-  @keyframes slant-open {
-    from { clip-path: polygon(0 100%, 0 100%, 0 100%, 0 100%); }
-    to { clip-path: polygon(0 -40%, 140% -40%, 140% 140%, 0 140%); }
+    animation: fade-up 900ms var(--ease-out) backwards;
+    animation-delay: calc(460ms + var(--i, 0) * 80ms);
   }
 }
+@keyframes hero-photo { from { transform: scale(1.07); } to { transform: none; } }
+@keyframes line-up { from { transform: translate3d(0, 105%, 0); } to { transform: none; } }
+@keyframes fade-up { from { opacity: 0; transform: translate3d(0, 14px, 0); } to { opacity: 1; transform: none; } }
 
-/* Arrow that travels out and returns on hover (see components/ui.tsx) */
-.arrow-swap { position: relative; display: inline-grid; overflow: hidden; }
-.arrow-swap > * { grid-area: 1 / 1; transition: transform var(--m-ui) var(--ease-out); }
-.arrow-swap > :last-child { transform: translateX(-130%); }
-:is(a, button):hover .arrow-swap > :first-child,
-:is(a, button):focus-visible .arrow-swap > :first-child { transform: translateX(130%); }
-:is(a, button):hover .arrow-swap > :last-child,
-:is(a, button):focus-visible .arrow-swap > :last-child { transform: none; }
-
-/* Primary button: a slanted fill sweeps across on hover */
-.btn-fill { position: relative; isolation: isolate; overflow: hidden; }
-.btn-fill::before {
-  content: "";
-  position: absolute;
-  inset: 0 -30%;
-  z-index: -1;
-  background: var(--fill, var(--color-midnight));
-  transform: translateX(-102%) skewX(-17deg);
-  transition: transform 520ms var(--ease-out);
+/* Menu overlay */
+.menu-panel { transition: opacity var(--t-ui) var(--ease-out), visibility 0s linear 0s; }
+.menu-panel[data-state="closed"] {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 240ms var(--ease-out), visibility 0s linear 240ms;
 }
-.btn-fill:hover::before,
-.btn-fill:focus-visible::before { transform: translateX(0) skewX(-17deg); }
+.menu-item {
+  transition: opacity 500ms var(--ease-out), transform 600ms var(--ease-out);
+  transition-delay: calc(80ms + var(--i, 0) * 40ms);
+}
+.menu-panel[data-state="closed"] .menu-item {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition-delay: 0ms;
+  transition-duration: 150ms;
+}
+
+/* Find your place result */
+.fyp-result { animation: fade-up 600ms var(--ease-out) backwards; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
-/* ------------------------------------------------------------------------ */
-/* Menu overlay: opens with a wipe along the crest slant, items rise in.    */
-/* ------------------------------------------------------------------------ */
-.menu-panel {
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
-  transition: clip-path 760ms var(--ease-in-out), visibility 0s;
-}
-.menu-panel[data-state="closed"] {
-  visibility: hidden;
-  clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
-  transition: clip-path 520ms var(--ease-in-out), visibility 0s linear 520ms;
-}
-.menu-panel[data-state="open"] { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
-@media (min-width: 640px) {
-  .menu-panel[data-state="closed"] { clip-path: polygon(0 0, 100% 0, 100% 0, 0 30.57vw); }
-  .menu-panel[data-state="open"] { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% + 30.57vw)); }
-}
-.menu-item, .menu-aside {
-  transition: opacity 500ms var(--ease-out), transform 700ms var(--ease-out);
-}
-.menu-panel[data-state="closed"] .menu-item { opacity: 0; transform: translateY(1.5rem); transition-duration: 200ms; }
-.menu-panel[data-state="open"] .menu-item { transition-delay: calc(260ms + var(--i) * 45ms); }
-.menu-panel[data-state="closed"] .menu-aside { opacity: 0; transform: translateY(1rem); transition-duration: 200ms; }
-.menu-panel[data-state="open"] .menu-aside { transition-delay: 480ms; }
-
-/* Find your place: each answer opens along the crest slant */
-@media (prefers-reduced-motion: no-preference) {
-  .fyp-result { animation: slant-open 900ms var(--ease-in-out) backwards; }
-  .fyp-result > * { animation: fade-up 700ms var(--ease-out) backwards; animation-delay: 260ms; }
-}
-
-/* ------------------------------------------------------------------------ */
-/* The Split: the homepage hero divided like the crest                       */
-/* ------------------------------------------------------------------------ */
-.hero-split {
-  --split: 58%;
-  clip-path: polygon(0 0, 100% 0, 100% calc(var(--split) - 100vw * var(--slant)), 0 var(--split));
-}
-.hero-split--gold {
-  clip-path: polygon(0 0, 100% 0, 100% calc(var(--split) - 100vw * var(--slant) + 6px), 0 calc(var(--split) + 6px));
-}
-@media (min-width: 1024px) {
-  .hero-split { --split: 74%; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .motion .hero-in .hero-split--gold [data-hero="photo"] { animation-delay: 380ms; }
-}
+/* Muted text inside dark panels reads as mist (unlayered so it wins over the utility). */
+.on-dark .text-muted { color: var(--color-mist); }
+.on-dark .on-light .text-muted { color: var(--color-muted); }

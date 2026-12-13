@@ -22,3 +22,11 @@ export const affiliations = [
   { name: "Cheshire RFU", href: "https://www.cheshirerfu.co.uk", status: "verified" as const, source: "Pitchero affiliations" },
   { name: "RFU HeadCase", href: "https://www.englandrugby.com/participation/playing/headcase", status: "verified" as const, source: "Pitchero affiliations (concussion awareness)" },
 ];
+
+/** Ways a business can support the club (no prices until the club confirms them). */
+export const partnerOptions = [
+  { title: "Shirt sponsorship", body: "Your name on the front, back or sleeve of the red and gold, in every match and every photo." },
+  { title: "Matchday and pitch side", body: "Boards, banners and matchday mentions in front of players, families and visiting clubs." },
+  { title: "Digital and social", body: "Your logo on this website and features across the club’s social channels." },
+  { title: "Kit, equipment and events", body: "Support training kit, balls and equipment, or back a club social or community event." },
+];

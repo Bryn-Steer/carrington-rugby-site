@@ -1,4 +1,4 @@
-# Carrington RUFC website (v3)
+# Carrington RUFC website (v4)
 
 The website of Carrington RUFC, "the Pigs": grassroots rugby union in Carrington, Greater Manchester, since 1957.
 
@@ -39,7 +39,7 @@ Each fact has a `status`:
 - `existing`: carried over from v1; shown, but awaiting sign-off.
 - `unconfirmed`: hidden from production builds.
 
-In development, anything not verified is outlined and its source shows on hover. See `docs/CONTENT-TO-CONFIRM.md`.
+In development, add `?review` to any URL to outline everything not verified; its source shows on hover. See `docs/CONTENT-TO-CONFIRM.md`.
 
 **Adding a fixture:** add an object to `upcomingFixtures` in `content/fixtures.ts`. It appears on the homepage and Fixtures page, with structured data, automatically.
 
@@ -50,7 +50,7 @@ In development, anything not verified is outlined and its source shows on hover.
 ## Project structure
 
 ```
-app/            Routes (one folder per page), layout, sitemap, robots, manifest; concepts/ holds the v3 concept prototypes (dev only, 404 in production)
+app/            Routes (one folder per page), layout, sitemap, robots, manifest
 components/     Shared blocks, form, Find your place, UI primitives; site/ holds header, menu, footer and reveal observer
 content/        Club data (edit here)
 lib/            SEO helpers, enquiry validation, verification rules
@@ -72,10 +72,10 @@ Copy `.env.example` to `.env.local`. None of the variables are secret, and none 
 
 ## Documentation
 
-- `docs/XORIFY-CREATIVE-DIRECTION.md`: v3 creative direction, concepts, systems, QA results and outstanding items.
+- `docs/DESIGN-SYSTEM.md`: v4 layout, colour, type, components and motion.
+- `docs/XORIFY-CREATIVE-DIRECTION.md`: the v3 report, kept for history (superseded by v4).
 - `docs/AUDIT.md`: recovery, the v1 audit, v2 creative direction, and measured results.
 - `docs/CONTENT-TO-CONFIRM.md`: what the club needs to check before launch.
 - `docs/PHOTOGRAPHY-SHOT-LIST.md`: photography to commission.
 - `docs/DEPLOYMENT-CHECKLIST.md`: how to release on Vercel.
 - `docs/REDIRECTS.md`: v1 URL mapping.
-- `docs/DESIGN-SYSTEM.md`: tokens, components and principles.

@@ -48,7 +48,7 @@ export const articles: Article[] = [
     category: "Joining",
     date: "2026-02-12",
     author: "Carrington RUFC",
-    image: "duskCoach",
+    image: "ballDetail",
     status: "existing",
     source: "v1 site, /blog-single2",
     body: [
@@ -70,7 +70,7 @@ export const articles: Article[] = [
     category: "Club life",
     date: "2026-02-12",
     author: "Carrington RUFC",
-    image: "summerSocial",
+    image: "squadLine",
     status: "existing",
     source: "v1 site, /blog-single3",
     body: [

@@ -1,11 +1,10 @@
 import type { CSSProperties } from "react";
-import { Closing, TrainingTimetable } from "@/components/blocks";
+import { FactGrid, PageHeader, trainingFacts } from "@/components/blocks";
 import { Confirm } from "@/components/Confirm";
 import { JsonLd } from "@/components/JsonLd";
-import { ButtonLink, Folio, Frame, Lines, Photo, TextLink } from "@/components/ui";
+import { ButtonLink, Eyebrow, Picture, SectionHead, TextLink } from "@/components/ui";
 import { training } from "@/content/club";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
-import Link from "next/link";
 
 export const metadata = pageMetadata({
   title: "Training",
@@ -28,125 +27,84 @@ const kit = [
   ["Water and layers", "A drink, and something warm for after the session."],
 ];
 
+const i = (n: number) => ({ "--i": n }) as CSSProperties;
+
 export default function TrainingPage() {
   const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${training.venue.value} ${training.postcode.value}`)}`;
   return (
     <>
-      {/* The headline is the fact itself */}
-      <section aria-labelledby="training-title" className="on-dark hero-in relative overflow-hidden bg-midnight pt-32 text-bone sm:pt-40">
-        <div className="frame grid gap-12 pb-16 lg:grid-cols-12 lg:pb-24">
-          <div className="lg:col-span-7">
-            <nav aria-label="Breadcrumb" className="label text-fog">
-              <ol className="flex gap-2"><li><Link href="/" className="hover:underline">Home</Link></li><li aria-hidden="true" className="opacity-50">/</li><li aria-current="page">Training</li></ol>
-            </nav>
-            <Confirm fact={training.day} as="div">
-              <h1 id="training-title" className="mt-8 text-display">
-                <Lines lines={[`${training.day.value}s.`, <span key="v" className="voice text-gold">{training.time.value.replace(" – ", " to ")}.</span>]} />
-              </h1>
-            </Confirm>
-            <p className="mt-8 max-w-lg text-lede text-fog" data-hero="fade">
-              Every {training.day.value} evening the squad trains together: beginners, returners and regulars on the same pitch. {training.cost.value}.
-            </p>
-            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5" data-hero="fade" style={{ "--i": 1 } as CSSProperties}>
-              <ButtonLink href="/membership#enquire" variant="red-on-dark" className="min-w-64">Tell us you’re coming</ButtonLink>
-              <Confirm fact={training.venue}>
-                <TextLink href={mapsHref} external>Directions to {training.venue.value}</TextLink>
-              </Confirm>
-            </div>
-          </div>
-          <div className="slant-host relative hidden lg:col-span-4 lg:col-start-9 lg:block">
-            <div className="slant-tr absolute inset-0 [--slant-scale:0.6]">
-              <div className="absolute inset-0" data-hero="photo">
-                <Photo name="duskCoach" sizes="34vw" priority focus="50% 40%" />
-              </div>
-            </div>
-          </div>
-        </div>
-        {/* Mobile and tablet: the same evening, as a slanted strip */}
-        <div className="slant-host relative aspect-[4/3] sm:aspect-[16/9] lg:hidden">
-          <div className="slant-tr absolute inset-0 [--slant-scale:0.6]">
-            <div className="absolute inset-0" data-hero="photo">
-              <Photo name="duskCoach" sizes="100vw" focus="50% 30%" />
-            </div>
-          </div>
-        </div>
+      <PageHeader
+        title={[`${training.day.value} nights.`]}
+        crumbs={[{ href: "/training", label: "Training" }]}
+        photo="duskCoach"
+        focus="50% 35%"
+        intro={<p>Every {training.day.value} evening the squad trains together: beginners, returners and regulars on the same pitch. {training.cost.value}.</p>}
+        actions={
+          <>
+            <ButtonLink href="/membership#enquire">Tell us you’re coming</ButtonLink>
+            <Confirm fact={training.venue}><TextLink href={mapsHref} external>Directions</TextLink></Confirm>
+          </>
+        }
+      />
+
+      <section aria-label="Training essentials" className="pt-12 lg:pt-16">
+        <div className="frame"><FactGrid items={trainingFacts()} /></div>
       </section>
 
-      <section aria-labelledby="facts" className="bg-paper py-section">
-        <div className="frame grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <Folio n="01">The essentials</Folio>
-            <h2 id="facts" className="mt-10 text-heading">Everything you need to know, in one place.</h2>
-          </div>
-          <div className="lg:col-span-7 lg:col-start-6"><TrainingTimetable /></div>
-        </div>
-      </section>
+      <div className="h-[var(--section)]" aria-hidden="true" />
 
-      {/* First night as a sequence on a single line */}
-      <section aria-labelledby="first-night" className="on-dark bg-midnight py-section text-bone">
-        <div className="frame">
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-7">
-              <Folio n="02" tone="dark">Your first night</Folio>
-              <h2 id="first-night" className="mt-10 text-title" data-reveal="">
-                <Lines lines={["Nobody feels ready.", <span key="v" className="voice text-gold">Here’s what happens.</span>]} />
-              </h2>
-            </div>
-          </div>
-          <ol className="mt-16 grid gap-px border-t border-white/12 md:grid-cols-5">
-            {firstNight.map((s, i) => (
-              <li key={s.title} className="relative pt-8 pr-6 pb-4 md:pt-10" data-reveal="fade" style={{ "--i": i } as CSSProperties}>
-                <span aria-hidden="true" className="absolute top-[-5px] left-0 size-[9px] bg-gold" />
-                <span className="voice text-5xl leading-none text-gold">{i + 1}</span>
-                <h3 className="mt-5 text-[1.7rem] leading-[0.95]">{s.title}</h3>
-                <p className="mt-3 text-[0.95rem] text-fog">{s.body}</p>
+      <section aria-labelledby="first-night" className="panel on-dark bg-navy text-white">
+        <div className="frame section">
+          <SectionHead id="first-night" layout="split" eyebrow="Your first night" title="Nobody feels ready. Here’s what happens." />
+          <ol className="mt-12 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-5">
+            {firstNight.map((s, n) => (
+              <li key={s.title} className="border-t border-line-dark py-6" data-reveal="" style={i(n)}>
+                <span className="tabular text-small text-gold">{String(n + 1).padStart(2, "0")}</span>
+                <h3 className="mt-3 text-[1.2rem] leading-snug font-semibold tracking-[-0.015em]">{s.title}</h3>
+                <p className="mt-2 text-small text-mist">{s.body}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      {/* Kit: a list beside detail photography */}
-      <section aria-labelledby="kit" className="bg-paper py-section">
-        <div className="frame grid gap-14 lg:grid-cols-12">
+      <section aria-labelledby="kit" className="section">
+        <div className="frame grid gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-5">
-            <Folio n="03">What to bring</Folio>
-            <h2 id="kit" className="mt-10 text-title" data-reveal="">
-              <Lines lines={["Nothing", <span key="v" className="voice text-red-deep">fancy.</span>]} />
-            </h2>
-            <p className="mt-8 max-w-sm text-stone">You don’t need anything new to start. Borrowed boots are fine for your first few weeks.</p>
-            <div className="mt-12 grid grid-cols-2 gap-4">
-              <Frame name="bootsDetail" sizes="(min-width: 1024px) 20vw, 50vw" box="aspect-[3/4]" focus="38% 60%" />
-              <Frame name="ballDetail" sizes="(min-width: 1024px) 20vw, 50vw" box="aspect-[3/4]" delay={140} className="mt-10" />
+            <SectionHead id="kit" eyebrow="What to bring" title="Nothing fancy." intro={<p>You don’t need anything new to start. Borrowed boots are fine for your first few weeks.</p>} />
+            <div className="mt-10 grid grid-cols-2 gap-4">
+              <Picture name="bootsDetail" sizes="(min-width: 1024px) 20vw, 50vw" ratio="aspect-[4/5]" focus="38% 60%" />
+              <Picture name="ballDetail" sizes="(min-width: 1024px) 20vw, 50vw" ratio="aspect-[4/5]" delay={120} />
             </div>
           </div>
-          <ol className="self-start border-t border-midnight/15 lg:col-span-6 lg:col-start-7">
-            {kit.map(([t, d], i) => (
-              <li key={t} className="grid grid-cols-[3rem_1fr] gap-x-4 border-b border-midnight/15 py-7">
-                <span aria-hidden="true" className="label pt-2 text-red-deep">{String(i + 1).padStart(2, "0")}</span>
-                <div>
-                  <h3 className="text-[clamp(1.7rem,2.6vw,2.3rem)] leading-none font-display font-bold [font-variation-settings:'wdth'_75,'opsz'_48]">{t}</h3>
-                  <p className="mt-2 text-stone">{d}</p>
-                </div>
+          <ul className="self-start border-t border-line lg:col-span-6 lg:col-start-7">
+            {kit.map(([t, d], n) => (
+              <li key={t} className="border-b border-line py-6" data-reveal="" style={i(n)}>
+                <h3 className="text-h3">{t}</h3>
+                <p className="mt-2 text-muted">{d}</p>
               </li>
             ))}
-          </ol>
+          </ul>
         </div>
       </section>
 
-      <section aria-labelledby="safety" className="border-t border-midnight/10 bg-paper-2 py-16 sm:py-20">
-        <div className="frame grid gap-6 lg:grid-cols-12">
-          <h2 id="safety" className="text-heading lg:col-span-4">Playing safely</h2>
-          <p className="text-stone lg:col-span-7 lg:col-start-6">
-            Carrington follows England Rugby’s guidance on safe contact and concussion. If you have an injury or medical condition, let a coach know before you train. Learn more about{" "}
-            <a className="link font-semibold text-midnight" href="https://www.englandrugby.com/participation/playing/headcase" target="_blank" rel="noopener noreferrer">
-              RFU HeadCase concussion awareness<span className="sr-only"> (opens in a new tab)</span>
-            </a>.
-          </p>
+      <section aria-labelledby="safety" className="pb-[var(--section)]">
+        <div className="frame">
+          <div className="grid gap-6 rounded-[var(--radius-lg)] bg-sand p-8 sm:p-12 lg:grid-cols-12 lg:gap-8">
+            <div className="lg:col-span-4">
+              <Eyebrow>Safety</Eyebrow>
+              <h2 id="safety" className="mt-4 text-h3">Playing safely</h2>
+            </div>
+            <p className="text-muted lg:col-span-7 lg:col-start-6">
+              Carrington follows England Rugby’s guidance on safe contact and concussion. If you have an injury or medical condition, let a coach know before you train. Learn more about{" "}
+              <a className="link font-semibold text-ink" href="https://www.englandrugby.com/participation/playing/headcase" target="_blank" rel="noopener noreferrer">
+                RFU HeadCase concussion awareness<span className="sr-only"> (opens in a new tab)</span>
+              </a>.
+            </p>
+          </div>
         </div>
       </section>
 
-      <Closing photo="conesDetail" title={["See you", <span key="v" className="voice text-gold">on Wednesday.</span>]} action={{ href: "/membership#enquire", label: "Tell us you’re coming" }} />
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Training", path: "/training" }])} />
     </>
   );

@@ -1,5 +1,4 @@
 import type { Sourced } from "@/lib/verification";
-import type { PhotoKey } from "./photos";
 
 /**
  * Core club facts. Sources:
@@ -80,31 +79,35 @@ export const teams = [
   },
 ];
 
-/** Compact header links (desktop only). Everything else lives in the menu. */
+/** Header links on desktop. */
 export const navigation = [
-  { href: "/fixtures", label: "Matchday" },
-  { href: "/training", label: "Training" },
   { href: "/about", label: "The club" },
+  { href: "/teams", label: "Teams" },
+  { href: "/training", label: "Training" },
+  { href: "/fixtures", label: "Fixtures" },
+  { href: "/news", label: "News" },
+  { href: "/contact", label: "Contact" },
 ] as const;
 
-/** The full-screen menu: numbered, each with a photograph for its window. */
+/** The mobile menu: every main page. */
 export const menu = [
-  { href: "/about", label: "The club", note: "Since 1957", photo: "squad" },
-  { href: "/teams", label: "Teams", note: "One squad", photo: "huddle" },
-  { href: "/fixtures", label: "Matchday", note: "Fixtures and results", photo: "tackle" },
-  { href: "/training", label: "Training", note: "Wednesday nights", photo: "duskCoach" },
-  { href: "/news", label: "Stories", note: "News and reports", photo: "lineout" },
-  { href: "/community", label: "Community", note: "Beyond the pitch", photo: "socialGroup" },
-  { href: "/volunteer", label: "Volunteer", note: "Help run the club", photo: "conesDetail" },
-  { href: "/contact", label: "Contact", note: "Say hello", photo: "squadLine" },
-] as const satisfies readonly { href: string; label: string; note: string; photo: PhotoKey }[];
+  { href: "/about", label: "The club" },
+  { href: "/teams", label: "Teams" },
+  { href: "/training", label: "Training" },
+  { href: "/fixtures", label: "Fixtures and results" },
+  { href: "/news", label: "News" },
+  { href: "/community", label: "Community" },
+  { href: "/volunteer", label: "Volunteer" },
+  { href: "/sponsors", label: "Sponsors" },
+  { href: "/contact", label: "Contact" },
+] as const;
 
 export const footerNavigation = {
   Club: [
     { href: "/about", label: "About the club" },
     { href: "/history", label: "Club history" },
     { href: "/teams", label: "Teams" },
-    { href: "/news", label: "Stories and reports" },
+    { href: "/news", label: "News" },
   ],
   Play: [
     { href: "/membership", label: "Join the club" },
@@ -118,3 +121,17 @@ export const footerNavigation = {
     { href: "/contact", label: "Contact" },
   ],
 } as const;
+
+/** Club traditions, from the club's published history and news. */
+export const traditions = [
+  { title: "The Windmill", when: "Since the Manchester Road years", body: "With no alcohol allowed on Shell property, The Windmill pub opposite the Manchester Road pitch became the club’s spiritual home, and its landlords made the players welcome." },
+  { title: "Unders v Overs", when: "End of season", body: "The end-of-season match between the club’s younger and older players. Scores get settled, bragging rights get decided, and the Unders took it in 2017." },
+  { title: "Christmas night out", when: "December", body: "The squad scrubs up and digs out its loudest Christmas jumpers for the club’s festive night out." },
+];
+
+/** Ways into the club for players. */
+export const pathways = [
+  { title: "New to rugby", body: "You’ll learn to pass, catch, tackle and ruck safely before you’re asked to play a game. Experienced players look after you in drills." },
+  { title: "Coming back", body: "Played at school, university or another club years ago? The skills return faster than you think. Train at your own pace and build towards Saturdays." },
+  { title: "Experienced players", body: "New to the area or looking for a club that enjoys its rugby? Come to training, meet the captain, and you could be playing within weeks, subject to RFU registration." },
+];

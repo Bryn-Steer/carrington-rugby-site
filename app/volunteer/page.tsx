@@ -1,7 +1,8 @@
-import { IntroPaper } from "@/components/blocks";
+import type { CSSProperties } from "react";
+import { PageHeader } from "@/components/blocks";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { JsonLd } from "@/components/JsonLd";
-import { Folio, Frame } from "@/components/ui";
+import { Picture, SectionHead } from "@/components/ui";
 import { contact } from "@/content/club";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
@@ -23,45 +24,41 @@ const roles = [
 export default function VolunteerPage() {
   return (
     <>
-      <IntroPaper
-        title={["The club runs", <span key="v" className="voice text-red-deep">on people like you.</span>]}
+      <PageHeader
+        title={["The club runs on people like you."]}
         crumbs={[{ href: "/volunteer", label: "Volunteer" }]}
         intro={<p>Carrington exists because volunteers keep it going. You don’t need to have played rugby to make a real difference. One Saturday a month helps.</p>}
-      >
-        <a href="#offer" className="link font-semibold">Offer to help</a>
-      </IntroPaper>
+        actions={<a href="#offer" className="link font-semibold">Offer to help</a>}
+      />
 
-      <section aria-labelledby="ways" className="border-t border-midnight/10 bg-paper py-section">
-        <div className="frame grid gap-14 lg:grid-cols-12">
+      <section aria-labelledby="ways" className="pb-[var(--section)]">
+        <div className="frame grid gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
-            <Folio n="01">Ways to help</Folio>
-            <h2 id="ways" className="mt-10 text-heading">Give as much or as little time as you can.</h2>
-            <Frame name="conesDetail" sizes="(min-width: 1024px) 30vw, 100vw" box="aspect-[4/3]" className="mt-12" slant="tr" slantScale={0.25} caption="Someone has to put the cones out." />
+            <SectionHead id="ways" eyebrow="Ways to help" title="Give as much or as little time as you can." />
+            <Picture name="conesDetail" sizes="(min-width: 1024px) 30vw, 100vw" ratio="aspect-[4/3]" className="mt-10" caption="Someone has to put the cones out." />
           </div>
-          <ol className="grid gap-x-10 sm:grid-cols-2 lg:col-span-7 lg:col-start-6">
-            {roles.map((r, i) => (
-              <li key={r.title} className="border-t border-midnight/15 py-8" data-reveal="fade">
-                <span className="label text-red-deep">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-4 text-[clamp(1.8rem,2.6vw,2.4rem)] leading-[0.95]">{r.title}</h3>
-                <p className="mt-3 text-stone">{r.body}</p>
+          <ul className="grid gap-x-8 self-start sm:grid-cols-2 lg:col-span-7 lg:col-start-6">
+            {roles.map((r, n) => (
+              <li key={r.title} className="border-t border-line py-6" data-reveal="" style={{ "--i": n % 2 } as CSSProperties}>
+                <h3 className="text-h3">{r.title}</h3>
+                <p className="mt-2 text-muted">{r.body}</p>
               </li>
             ))}
-          </ol>
+          </ul>
         </div>
       </section>
 
-      <section id="offer" aria-labelledby="volunteer-form" className="scroll-mt-16 on-dark bg-midnight py-section">
-        <div className="frame grid gap-14 lg:grid-cols-12">
-          <div className="text-bone lg:col-span-4">
-            <Folio n="02" tone="dark">Offer to help</Folio>
-            <h2 id="volunteer-form" className="mt-10 text-title">Tell us <span className="voice text-gold">what you’d enjoy.</span></h2>
-            <p className="mt-6 text-fog">Tell us a little about yourself and what you’d like to do, and someone from the committee will be in touch.</p>
+      <section id="offer" aria-labelledby="volunteer-form" className="panel scroll-mt-16 bg-sand">
+        <div className="frame section grid gap-12 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-4">
+            <SectionHead id="volunteer-form" eyebrow="Offer to help" title="Tell us what you’d enjoy." intro={<p>Tell us a little about yourself and what you’d like to do, and someone from the committee will be in touch.</p>} />
           </div>
-          <div className="on-paper bg-paper p-6 sm:p-10 lg:col-span-7 lg:col-start-6">
+          <div className="rounded-[var(--radius-lg)] bg-white p-6 sm:p-10 lg:col-span-7 lg:col-start-6">
             <EnquiryForm to={contact.email.value} defaultInterest="volunteering" heading="Your details" />
           </div>
         </div>
       </section>
+      <div className="h-[var(--section)]" aria-hidden="true" />
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Volunteer", path: "/volunteer" }])} />
     </>
   );

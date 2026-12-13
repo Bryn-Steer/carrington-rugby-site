@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Fraunces, Geist_Mono, Schibsted_Grotesk } from "next/font/google";
+import { Inter_Tight } from "next/font/google";
 import { JsonLd } from "@/components/JsonLd";
 import { RevealObserver } from "@/components/site/RevealObserver";
 import { SiteFooter } from "@/components/site/SiteFooter";
@@ -8,17 +8,8 @@ import { club, siteUrl } from "@/content/club";
 import { defaultDescription, organisationJsonLd } from "@/lib/seo";
 import "./globals.css";
 
-/*
- * Type system (all SIL Open Font Licence, self-hosted by next/font):
- *  - Bricolage Grotesque: display, set condensed through its width axis.
- *  - Fraunces italic: the human, heritage voice inside headlines.
- *  - Schibsted Grotesk: body and interface, designed for news publishing.
- *  - Geist Mono: labels, folios and fixture data.
- */
-const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage", axes: ["opsz", "wdth"], display: "swap" });
-const serif = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", style: ["italic"], axes: ["opsz"], display: "swap" });
-const sans = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-schibsted", display: "swap" });
-const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", weight: ["400", "500"], display: "swap", preload: false });
+/* One typeface throughout (SIL Open Font Licence, self-hosted by next/font). */
+const sans = Inter_Tight({ subsets: ["latin"], variable: "--font-inter-tight", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -34,7 +25,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b1322",
+  themeColor: "#f6f3ee",
   width: "device-width",
   initialScale: 1,
 };
@@ -45,16 +36,16 @@ export const viewport: Viewport = {
  * reveals [data-reveal] elements as they scroll in. If it has not started
  * within four seconds the class is removed, so nothing can stay hidden.
  */
-const motionHead = `(function(){try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){document.documentElement.classList.add('motion');setTimeout(function(){if(!window.__reveal)document.documentElement.classList.remove('motion')},4000)}}catch(e){}})();`;
+const motionHead = `(function(){try{if(/[?&]review/.test(location.search))document.documentElement.classList.add('review');if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){document.documentElement.classList.add('motion');setTimeout(function(){if(!window.__reveal)document.documentElement.classList.remove('motion')},4000)}}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-GB" className={`${display.variable} ${serif.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en-GB" className={sans.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: motionHead }} />
       </head>
       <body>
-        <a href="#main" className="sr-only z-[90] bg-gold px-5 py-3 font-semibold text-midnight focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
+        <a href="#main" className="sr-only z-[90] rounded-full bg-ink px-5 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
           Skip to content
         </a>
         <SiteHeader />

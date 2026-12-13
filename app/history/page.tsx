@@ -1,10 +1,10 @@
+import Link from "next/link";
 import type { CSSProperties } from "react";
-import { Closing } from "@/components/blocks";
+import { PageHeader } from "@/components/blocks";
 import { JsonLd } from "@/components/JsonLd";
-import { Lines, Photo } from "@/components/ui";
+import { Picture } from "@/components/ui";
 import { club } from "@/content/club";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
-import Link from "next/link";
 
 export const metadata = pageMetadata({
   title: "Club history",
@@ -31,53 +31,44 @@ const chapters = [
 export default function HistoryPage() {
   return (
     <>
-      <section aria-labelledby="history-title" className="on-dark hero-in relative overflow-hidden bg-midnight pt-32 text-bone sm:pt-40">
-        <div className="frame">
-          <nav aria-label="Breadcrumb" className="label text-fog">
-            <ol className="flex flex-wrap gap-2">
-              <li><Link href="/" className="hover:underline">Home</Link></li>
-              <li aria-hidden="true" className="opacity-50">/</li>
-              <li><Link href="/about" className="hover:underline">The club</Link></li>
-              <li aria-hidden="true" className="opacity-50">/</li>
-              <li aria-current="page">History</li>
-            </ol>
-          </nav>
-          <h1 id="history-title" className="mt-8 text-display">
-            <Lines lines={["The Pigs", <span key="v" className="voice text-gold">since {club.founded}.</span>]} />
-          </h1>
-          <p className="mt-8 max-w-xl text-lede text-fog" data-hero="fade">
-            Carrington RUFC has lost its ground, changed its name and nearly folded. It is still here because its people would not let it go.
-          </p>
-        </div>
-        <div className="slant-host mt-16 sm:mt-24">
-          <div className="slant-tr relative aspect-[16/9] sm:aspect-[21/8] [--slant-scale:0.25]">
-            <div className="absolute inset-0" data-hero="photo">
-              <Photo name="squadMono" sizes="100vw" priority focus="50% 55%" />
+      <PageHeader
+        title={[`The Pigs, since ${club.founded}.`]}
+        crumbs={[{ href: "/about", label: "The club" }, { href: "/history", label: "History" }]}
+        photo="squadLineMono"
+        focus="50% 55%"
+        intro={<p>Carrington RUFC has lost its ground, changed its name and nearly folded. It is still here because its people would not let it go.</p>}
+      />
+
+      <section aria-label="Club timeline" className="section">
+        <div className="frame grid gap-12 lg:grid-cols-12 lg:gap-8">
+          <div className="hidden lg:col-span-4 lg:block">
+            <div className="sticky top-[calc(var(--header-h)+2rem)]">
+              <Picture name="maulMono" sizes="30vw" ratio="aspect-[4/5]" focus="40% 50%" caption="Carrington forwards on a home matchday." />
             </div>
           </div>
-        </div>
-      </section>
-
-      <section aria-label="Club timeline" className="on-dark bg-midnight pb-section text-bone">
-        <div className="frame">
-          <ol className="relative">
-            {chapters.map((c, i) => (
-              <li key={c.title} className="grid gap-4 border-t border-white/12 py-12 sm:py-16 lg:grid-cols-12 lg:gap-10" data-reveal="fade" style={{ "--i": 0 } as CSSProperties}>
-                <div className="lg:col-span-3">
-                  <p className="label text-gold">{String(i + 1).padStart(2, "0")} · {c.when}</p>
+          <ol className="lg:col-span-7 lg:col-start-6">
+            {chapters.map((c, n) => (
+              <li key={c.title} className="grid gap-3 border-t border-line py-8 first:border-t-0 first:pt-0 sm:grid-cols-[10rem_1fr] sm:gap-8" data-reveal="" style={{ "--i": 0 } as CSSProperties}>
+                <p className="text-small text-muted">
+                  <span className="tabular mr-2 text-red-deep">{String(n + 1).padStart(2, "0")}</span>
+                  {c.when}
+                </p>
+                <div>
+                  <h2 className="text-h3">{c.title}</h2>
+                  <p className="mt-3 text-muted">{c.body}</p>
                 </div>
-                <h2 className="text-[clamp(2.2rem,4.6vw,4.4rem)] leading-[0.9] lg:col-span-5">{c.title}</h2>
-                <p className="max-w-lg text-fog lg:col-span-4 lg:pt-2">{c.body}</p>
               </li>
             ))}
           </ol>
-          <p className="voice mt-6 max-w-2xl border-t border-white/12 pt-10 text-2xl text-bone">
-            This history is the club’s own account. If you have photos, programmes or memories from Shell Carrington’s early years, <Link href="/contact" className="link text-gold">the club would love to hear from you</Link>.
+        </div>
+        <div className="frame mt-16">
+          <p className="mx-auto max-w-2xl rounded-[var(--radius-md)] bg-sand px-6 py-6 text-center text-small sm:px-10">
+            This history is the club’s own account. If you have photos, programmes or memories from Shell Carrington’s early years,{" "}
+            <Link href="/contact" className="link font-semibold">the club would love to hear from you</Link>.
           </p>
         </div>
       </section>
 
-      <Closing photo="maulMono" title={["Be part of", <span key="v" className="voice text-gold">the next chapter.</span>]} secondary={{ href: "/about", label: "About the club" }} />
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "About", path: "/about" }, { name: "History", path: "/history" }])} />
     </>
   );

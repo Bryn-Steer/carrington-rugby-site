@@ -16,7 +16,7 @@ To mark something confirmed, change its `status` to `"verified"` in the relevant
 | Cost to try | "Free to come and try" | v1 listed training as "Free". Confirm, and supply membership categories and annual subs for the Membership page (currently a hidden placeholder). |
 | Home ground | **Verified 14 Dec 2026:** Trafford MV, Finny Bank Lane, M33 6LR | The club's Instagram (24 Sep 2026) announced the new ground share with Trafford MV; every home matchday post since gives the same address. The old v1 address (Banky Lane, Ashton on Mersey RUFC) is no longer used anywhere. |
 | Kick-off time | **Verified:** "confirmed with each fixture"; recent home games 2:15pm | Taken from the club's 2026/27 matchday posts. Upcoming fixtures show "KO tbc" until the club posts a time. |
-| Contact email | carringtonrufc@gmail.com | From the club's own FYB profile (2023), so marked verified. v1 used hello@carringtonrugby.com and hello@CarringtonPigs.com: confirm which mailbox is monitored. |
+| Contact email | **Confirmed by the club (14 Dec 2026):** carringtonrufc@gmail.com | The club's preferred address for all enquiries. Instagram (@carrington_rufc) is offered alongside it for quick questions. Set in `channels` in `content/club.ts`. |
 | Phone number | None shown | v1 showed a placeholder (0161 123456). Pitchero lists an official's personal mobile, which has deliberately not been republished. Add a club number only if the club wants one. |
 
 ## Priority 2: people, league and sponsors

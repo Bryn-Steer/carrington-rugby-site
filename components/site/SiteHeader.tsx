@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
-import { club, contact, menu, navigation, training, venueShown } from "@/content/club";
+import { channels, club, menu, navigation, training, venueShown } from "@/content/club";
 import { CrestWatermark } from "../brand";
 import { Arrow } from "../ui";
 
@@ -175,7 +175,10 @@ export function SiteHeader() {
                 <span className="font-bold text-gold">Training</span> {training.day.value}s, {training.time.value}{venueShown ? `, ${training.venue.value}` : ""}
               </p>
               <p className="mt-1">
-                <a href={`mailto:${contact.email.value}`} className="link">{contact.email.value}</a>
+                <a href={channels.email.href} className="link">{channels.email.address}</a>
+              </p>
+              <p className="mt-1">
+                <a href={channels.instagram.href} target="_blank" rel="noopener noreferrer" className="link">{channels.instagram.label}<span className="sr-only"> (opens in a new tab)</span></a>
               </p>
             </div>
             <Link href="/membership" onClick={close} className="btn btn-gold mt-6 w-full">

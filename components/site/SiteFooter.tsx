@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { club, contact, footerNavigation, socials, training, trainingWhere } from "@/content/club";
+import { channels, club, contact, footerNavigation, invitation, socials, training, trainingWhere } from "@/content/club";
 import { publishable } from "@/lib/verification";
 import { CrestBadge } from "../brand";
 import { Confirm } from "../Confirm";
@@ -28,15 +28,18 @@ export function SiteFooter() {
           <div className="lg:col-span-8">
             <p className="eyebrow" data-reveal="">New season. Same welcome.</p>
             <h2 id="closing" className="mt-6 text-display" data-reveal="lines">
-              <span data-line=""><span style={i(0)}>Become</span></span>
-              <span data-line=""><span style={i(1)}>a <span className="text-gold">Pig.</span></span></span>
+              <span className="sr-only">{invitation.title}</span>
+              <span aria-hidden="true" data-line=""><span style={i(0)}>Fancy becoming</span></span>
+              <span aria-hidden="true" data-line=""><span style={i(1)}>a <span className="text-gold">Pig?</span></span></span>
             </h2>
             <p className="mt-7 max-w-md text-lead text-white/90" data-reveal="" style={i(2)}>
-              New players, returners, volunteers and supporters are all welcome. Bring your boots on a {training.day.value} night and someone will look out for you.
+              {invitation.body}
             </p>
             <div className="mt-9 flex flex-wrap gap-3" data-reveal="" style={i(3)}>
-              <Link href="/membership" className="btn btn-gold">Join the Pigs <Arrow /></Link>
-              <Link href="/training" className="btn btn-glass">Training details</Link>
+              <a href={channels.instagram.href} target="_blank" rel="noopener noreferrer" className="btn btn-gold">
+                {channels.instagram.label} <Arrow /><span className="sr-only"> (opens Instagram in a new tab)</span>
+              </a>
+              <a href={channels.email.href} className="btn btn-glass">{channels.email.label}</a>
             </div>
           </div>
           <div className="hidden justify-end text-white lg:col-span-4 lg:flex" data-reveal="" style={i(2)}>
@@ -86,7 +89,7 @@ export function SiteFooter() {
                   {trainingWhere}.
                 </div>
                 <Confirm fact={contact.email} as="div">
-                  <a className="link break-all" href={`mailto:${contact.email.value}`}>{contact.email.value}</a>
+                  <a className="link break-all" href={channels.email.href}>{channels.email.address}</a>
                 </Confirm>
               </address>
               <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-small" aria-label="Social media">

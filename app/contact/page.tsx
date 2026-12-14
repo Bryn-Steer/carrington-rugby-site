@@ -4,13 +4,13 @@ import { Confirm } from "@/components/Confirm";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { JsonLd } from "@/components/JsonLd";
 import { SectionHead } from "@/components/ui";
-import { contact, matchday, socials, training, trainingWhere } from "@/content/club";
+import { channels, contact, matchday, socials, training, trainingWhere } from "@/content/club";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { publishable } from "@/lib/verification";
 
 export const metadata = pageMetadata({
   title: "Contact",
-  description: "Contact Carrington RUFC about playing, volunteering, sponsorship or anything else. Email the club or send a message through the website.",
+  description: "Contact Carrington RUFC. Email carringtonrufc@gmail.com about playing, membership, sponsorship or anything else, or message the Pigs on Instagram for a quick question.",
   path: "/contact",
 });
 
@@ -20,14 +20,25 @@ export default function ContactPage() {
       <PageHeader
         title={["Get in touch."]}
         crumbs={[{ href: "/contact", label: "Contact" }]}
-        intro={<p>Questions about playing, volunteering, sponsorship or anything else. Email the club or send a message below.</p>}
+        intro={<p>Email the club about playing, membership, sponsorship or anything else. For a quick question, message us on Instagram.</p>}
       >
         <Confirm fact={contact.email} as="div" className="mt-12 block">
-          <a href={`mailto:${contact.email.value}`} className="group flex flex-wrap items-baseline justify-between gap-4 rounded-[var(--radius-lg)] bg-white px-6 py-7 sm:px-10 sm:py-9" data-hero="fade">
-            <span className="text-small text-muted">Email the club</span>
-            <span className="text-h2 break-all transition-colors group-hover:text-red-deep sm:break-normal">{contact.email.value}</span>
+          <a href={channels.email.href} className="group grid gap-3 rounded-[var(--radius-lg)] bg-white px-6 py-7 sm:px-10 sm:py-9" data-hero="fade">
+            <span className="text-small text-muted">
+              <span className="block font-semibold text-ink">{channels.email.label}</span>
+              {channels.email.useFor}
+            </span>
+            <span className="text-h2 break-all transition-colors group-hover:text-red-deep sm:break-normal">{channels.email.address}</span>
           </a>
         </Confirm>
+        <a href={channels.instagram.href} target="_blank" rel="noopener noreferrer" className="group mt-3 grid gap-3 rounded-[var(--radius-lg)] bg-white px-6 py-7 sm:px-10 sm:py-9" data-hero="fade">
+          <span className="text-small text-muted">
+            <span className="block font-semibold text-ink">{channels.instagram.label}</span>
+            {channels.instagram.useFor}
+          </span>
+          <span className="text-h2 break-all transition-colors group-hover:text-red-deep sm:break-normal">{channels.instagram.handle}</span>
+          <span className="sr-only"> (opens Instagram in a new tab)</span>
+        </a>
         <dl className="mt-10 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
           <div className="border-t border-line py-6">
             <dt className="text-small text-muted">Training</dt>
@@ -59,7 +70,7 @@ export default function ContactPage() {
       <section aria-labelledby="message" className="panel bg-sand">
         <div className="frame section grid gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
-            <SectionHead id="message" eyebrow="Send a message" title="We’ll get back to you." intro={<p>Someone from the club will reply by email.</p>} />
+            <SectionHead id="message" eyebrow="Send a message" title="We’ll get back to you." intro={<p>This sends an email to the club, and someone will reply by email. Rather just ask something quickly? <a href={channels.instagram.href} target="_blank" rel="noopener noreferrer" className="link font-semibold text-ink">Message us on Instagram<span className="sr-only"> (opens in a new tab)</span></a>.</p>} />
           </div>
           <div className="rounded-[var(--radius-lg)] bg-white p-6 sm:p-10 lg:col-span-7 lg:col-start-6">
             <EnquiryForm to={contact.email.value} />

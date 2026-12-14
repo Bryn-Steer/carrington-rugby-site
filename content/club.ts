@@ -36,7 +36,7 @@ export const training = {
 export const venueShown = isPublishable(training.venue);
 export const trainingWhere = venueShown
   ? `${training.venue.value}, ${training.postcode.value}`
-  : "Email us and we’ll send you this week’s venue";
+  : "Message us and we’ll send you this week’s venue";
 
 export const matchday = {
   day: { value: "Saturday", status: "verified", source: "NOWIRUL 2026/27 fixtures: every league match is on a Saturday" } satisfies Fact,
@@ -47,9 +47,41 @@ export const matchday = {
 } as const;
 
 export const contact = {
-  email: { value: "carringtonrufc@gmail.com", status: "verified", source: "Club FYB profile (2023)", note: "v1 site used hello@carringtonrugby.com and hello@CarringtonPigs.com. Confirm which mailbox is monitored." } satisfies Fact,
+  email: { value: "carringtonrufc@gmail.com", status: "verified", source: "Confirmed by the club on 14 Dec 2026 as its preferred address for all enquiries (also on the club’s FYB profile, 2023)" } satisfies Fact,
   mainContact: { value: "Adam Brame", status: "unconfirmed", source: "Club FYB profile (2023)" } satisfies Fact,
   phone: { value: "", status: "unconfirmed", source: "v1 site showed a placeholder (0161 123456). Pitchero lists an official's personal mobile, deliberately not republished." } satisfies Fact,
+} as const;
+
+const instagramHandle = "carrington_rufc";
+
+/**
+ * The two ways to reach the club, used everywhere on the site. Change an
+ * address or the wording here and every page, form and footer follows.
+ */
+export const channels = {
+  email: {
+    label: "Email the club",
+    address: contact.email.value,
+    href: `mailto:${contact.email.value}`,
+    useFor: "For general enquiries, membership, sponsorship and anything more formal.",
+  },
+  instagram: {
+    label: "Message us on Instagram",
+    handle: `@${instagramHandle}`,
+    /** Instagram's own link for opening a direct message to the account. */
+    href: `https://ig.me/m/${instagramHandle}`,
+    profile: `https://www.instagram.com/${instagramHandle}/`,
+    useFor: "For quick questions, training, or finding out what it’s like to join the Pigs.",
+  },
+} as const;
+
+/** A mailto link with a subject line, e.g. for "Training venue". */
+export const emailHref = (subject?: string) => (subject ? `${channels.email.href}?subject=${encodeURIComponent(subject)}` : channels.email.href);
+
+/** The shared invitation, used in the closing band on every page. */
+export const invitation = {
+  title: "Fancy becoming a Pig?",
+  body: "Whether you’ve played for years or never picked up a rugby ball, we’d love to hear from you. Drop us an email or send us a message on Instagram.",
 } as const;
 
 export interface SocialLink extends Sourced {
@@ -59,7 +91,7 @@ export interface SocialLink extends Sourced {
 }
 
 export const socials: SocialLink[] = [
-  { label: "Instagram", handle: "@carrington_rufc", href: "https://www.instagram.com/carrington_rufc/", status: "verified", source: "v1 site header; account active, posting 2026/27 matchday news (checked 14 Dec 2026)" },
+  { label: "Instagram", handle: channels.instagram.handle, href: channels.instagram.profile, status: "verified", source: "v1 site header; account active, posting 2026/27 matchday news (checked 14 Dec 2026)" },
   { label: "Facebook", handle: "CRUFCpigs", href: "https://www.facebook.com/CRUFCpigs/", status: "verified", source: "Pitchero club site" },
   { label: "X", handle: "@Carringtonrufc", href: "https://x.com/Carringtonrufc", status: "unconfirmed", source: "Pitchero club site", note: "Check the account is still active." },
 ];

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { club, contact, siteUrl, socials, training, venueShown } from "@/content/club";
+import { channels, club, contact, siteUrl, socials, training, venueShown } from "@/content/club";
 import { isPublishable } from "@/lib/verification";
 
 export const defaultDescription =
@@ -49,6 +49,10 @@ export function organisationJsonLd() {
     logo: `${siteUrl}/brand/crest.png`,
     image: `${siteUrl}/og.jpg`,
     email: isPublishable(contact.email) ? contact.email.value : undefined,
+    contactPoint: [
+      ...(isPublishable(contact.email) ? [{ "@type": "ContactPoint", contactType: "general enquiries", email: contact.email.value, availableLanguage: "English" }] : []),
+      { "@type": "ContactPoint", contactType: "quick questions", url: channels.instagram.href, availableLanguage: "English" },
+    ],
     areaServed: { "@type": "Place", name: "Carrington, Partington and Trafford, Greater Manchester" },
     memberOf: { "@type": "SportsOrganization", name: club.constituentBody },
     sameAs: socials.filter(isPublishable).map((s) => s.href),

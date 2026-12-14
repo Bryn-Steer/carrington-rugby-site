@@ -1,5 +1,6 @@
 "use client";
 
+import { channels } from "@/content/club";
 import { useId, useRef, useState, type FormEvent } from "react";
 import {
   emptyEnquiry,
@@ -93,7 +94,8 @@ export function EnquiryForm({ to, defaultInterest = "", defaultExperience = "", 
         ) : (
           <p className="mt-3 text-muted">
             Your email app should have opened with your message filled in. Press send there to reach the club. If nothing opened, email{" "}
-            <a className="link font-semibold" href={mailtoHref(to, values)}>{to}</a> directly.
+            <a className="link font-semibold" href={mailtoHref(to, values)}>{to}</a> directly, or{" "}
+            <a className="link font-semibold" href={channels.instagram.href} target="_blank" rel="noopener noreferrer">message us on Instagram<span className="sr-only"> (opens in a new tab)</span></a>.
           </p>
         )}
         <button type="button" className="link mt-6 cursor-pointer font-semibold" onClick={() => { setValues({ ...emptyEnquiry, interest: defaultInterest, experience: defaultExperience }); setStatus("idle"); }}>
@@ -121,7 +123,7 @@ export function EnquiryForm({ to, defaultInterest = "", defaultExperience = "", 
 
       {status === "failed" ? (
         <p role="alert" className="mt-6 rounded-[12px] bg-red/[0.06] p-5">
-          The message didn’t send. Check your connection and try again, or email <a className="link font-semibold" href={`mailto:${to}`}>{to}</a>.
+          The message didn’t send. Check your connection and try again, email <a className="link font-semibold" href={`mailto:${to}`}>{to}</a>, or <a className="link font-semibold" href={channels.instagram.href} target="_blank" rel="noopener noreferrer">message us on Instagram<span className="sr-only"> (opens in a new tab)</span></a>.
         </p>
       ) : null}
 

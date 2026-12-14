@@ -7,7 +7,7 @@ import { EnquiryFormFromQuery } from "@/components/EnquiryFormFromQuery";
 import { FindYourPlace } from "@/components/FindYourPlace";
 import { JsonLd } from "@/components/JsonLd";
 import { SectionHead } from "@/components/ui";
-import { contact } from "@/content/club";
+import { channels, contact } from "@/content/club";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -63,7 +63,7 @@ export default function MembershipPage() {
       <section id="enquire" aria-labelledby="enquire-title" className="section scroll-mt-16">
         <div className="frame grid gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
-            <SectionHead id="enquire-title" eyebrow="Tell us you’re coming" title="A minute now, a welcome on Wednesday." intro={<p>Someone from the club will reply by email.</p>} />
+            <SectionHead id="enquire-title" eyebrow="Tell us you’re coming" title="A minute now, a welcome on Wednesday." intro={<p>This sends an email to the club, and someone will reply by email. Rather just ask a quick question first? <a href={channels.instagram.href} target="_blank" rel="noopener noreferrer" className="link font-semibold text-ink">Message us on Instagram<span className="sr-only"> (opens in a new tab)</span></a>.</p>} />
             <div className="mt-10"><FactGrid items={trainingFacts().slice(0, 3)} columns={2} /></div>
           </div>
           <div className="rounded-[var(--radius-lg)] bg-white p-6 shadow-[0_1px_0_rgb(13_22_38/0.06)] sm:p-10 lg:col-span-7 lg:col-start-6">

@@ -114,7 +114,7 @@ export function trainingFacts(): FactItem[] {
     { label: "When", value: `${training.day.value}s`, sub: training.time.value, fact: training.day },
     venueShown
       ? { label: "Where", value: training.venue.value, sub: training.postcode.value, fact: training.venue }
-      : { label: "Where", value: "Venue by email", sub: "Ask and we’ll send this week’s pitch" },
+      : { label: "Where", value: "Just ask", sub: "Message us and we’ll send this week’s pitch" },
     { label: "Cost", value: "Free to try", sub: "No commitment", fact: training.cost },
     { label: "Bring", value: "Boots and a gum shield", sub: "And something to drink" },
   ];

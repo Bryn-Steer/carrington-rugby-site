@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { FactGrid, PageHeader, trainingFacts } from "@/components/blocks";
 import { JsonLd } from "@/components/JsonLd";
 import { ButtonLink, Eyebrow, Picture, SectionHead, TextLink } from "@/components/ui";
-import { contact, training, venueShown } from "@/content/club";
+import { channels, training, venueShown } from "@/content/club";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -43,7 +43,7 @@ export default function TrainingPage() {
             {venueShown ? (
               <TextLink href={mapsHref} external>Directions</TextLink>
             ) : (
-              <TextLink href={`mailto:${contact.email.value}?subject=${encodeURIComponent("Training venue")}`} external={false}>Ask for this week’s venue</TextLink>
+              <TextLink href={channels.instagram.href} external>Message us for this week’s venue</TextLink>
             )}
           </>
         }

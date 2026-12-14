@@ -3,7 +3,7 @@ import { Confirm } from "@/components/Confirm";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { JsonLd } from "@/components/JsonLd";
 import { SectionHead } from "@/components/ui";
-import { contact } from "@/content/club";
+import { channels, contact, emailHref } from "@/content/club";
 import { affiliations, partnerOptions, partners } from "@/content/sponsors";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { publishable } from "@/lib/verification";
@@ -57,7 +57,7 @@ export default function SponsorsPage() {
       <section id="enquire" aria-labelledby="sponsor-form" className="panel scroll-mt-16 bg-sand">
         <div className="frame section grid gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
-            <SectionHead id="sponsor-form" eyebrow="Start a conversation" title="Let’s talk about your business." intro={<p>Tell us about your business and what you’re looking for. Someone from the committee will reply.</p>} />
+            <SectionHead id="sponsor-form" eyebrow="Start a conversation" title="Let’s talk about your business." intro={<p>Tell us about your business and what you’re looking for, and someone from the committee will reply by email. You can also write to <a className="link font-semibold text-ink" href={emailHref("Sponsorship")}>{channels.email.address}</a> directly.</p>} />
             <div className="mt-10 border-t border-line pt-6">
               <h3 className="text-small text-muted">Affiliations</h3>
               <ul className="mt-3 space-y-2">

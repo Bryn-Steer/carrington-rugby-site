@@ -70,7 +70,7 @@ export default function AccessibilityPage() {
         <li><strong>Instagram.</strong> “Message us on Instagram” opens Instagram, which we don’t control and which needs an Instagram account. Email is always offered alongside it.</li>
         <li><strong>The enquiry forms</strong> open your own email app to send your message. If you don’t use an email app, email the address shown beside each form instead.</li>
         <li><strong>Other websites</strong> we link to, such as the league’s results pages, have their own accessibility.</li>
-        <li><strong>Screen reader testing</strong> has used the information screen readers receive from the browser, not yet a person using VoiceOver or NVDA (see How we tested).</li>
+        <li><strong>Screen reader testing</strong> has so far used VoiceOver on a Mac. We haven’t yet tested with NVDA or JAWS on Windows, or VoiceOver on an iPhone, and the site hasn’t yet been tested by disabled people (see How we tested).</li>
       </ul>
 
       <h2 id="help">Getting help or another format</h2>
@@ -87,10 +87,11 @@ export default function AccessibilityPage() {
         <li>keyboard-only use of the menus, forms, Find your place guide and every link;</li>
         <li>zoom and reflow at 200% and 400%, and at 320 pixels wide;</li>
         <li>the reduced-motion setting, pausing animation, and browsing with JavaScript turned off;</li>
-        <li>a screen reader walk-through of the main journeys (the menus, home page, fixtures and league table, joining and contact forms, the moving banner and its pause button, and the policy pages), reading what Chrome passes to screen readers such as VoiceOver: each item’s role, name and state, in reading order and in keyboard order, at desktop and mobile sizes.</li>
+        <li>a screen reader walk-through of the main journeys (the menus, home page, fixtures and league table, joining and contact forms, the moving banner and its pause button, and the policy pages), reading what Chrome passes to screen readers such as VoiceOver: each item’s role, name and state, in reading order and in keyboard order, at desktop and mobile sizes;</li>
+        <li>the same journeys with VoiceOver turned on, in Safari on a Mac, at desktop and mobile widths. Xorify moved through each page using VoiceOver’s own keyboard commands (reading in order, and jumping by heading, link, form control and table) and recorded what VoiceOver announced.</li>
       </ul>
       <p>
-        The walk-through found one problem, which we fixed: a heading on the home page was announced without the gaps between its sentences. Automated checks run again whenever the website changes. We haven’t yet had someone use the site with VoiceOver or NVDA turned on, or tested it with disabled users. We plan to do both before the next review of this statement.
+        The first walk-through found one problem, which we fixed: a heading on the home page was announced without the gaps between its sentences. The VoiceOver testing confirmed that fix and found no further problems: headings, menus, tables, form labels, error messages, the Find your place guide and the pause button were all announced clearly. Automated checks run again whenever the website changes. This testing was done by the team that built the site. It isn’t an independent audit, and it isn’t testing by disabled people who use screen readers every day. We plan to test with NVDA on Windows and VoiceOver on iPhone, and to ask disabled users for feedback, before the next review of this statement.
       </p>
 
       <h2 id="law">Legal background</h2>

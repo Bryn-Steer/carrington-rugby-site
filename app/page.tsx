@@ -1,12 +1,12 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { Rows, SeasonFixtures, StoryCard } from "@/components/blocks";
+import { leagueStanding, Rows, SeasonFixtures, StoryCard } from "@/components/blocks";
 import { Chapter, CrestBadge, CrestWatermark, Marquee } from "@/components/brand";
 import { Confirm } from "@/components/Confirm";
 import { FindYourPlace } from "@/components/FindYourPlace";
 import { Arrow, ButtonLink, Lines, Photo, Picture, TextLink } from "@/components/ui";
 import { club, honours, matchday, pathways, traditions, training } from "@/content/club";
-import { archiveSeasonLabel, formatMatchDate, resultsArchive } from "@/content/fixtures";
+import { formatMatchDate, homeGround, league, leagueTable, results, ukToday } from "@/content/fixtures";
 import { articles } from "@/content/news";
 import { affiliations, partners } from "@/content/sponsors";
 import { pageMetadata } from "@/lib/seo";
@@ -19,6 +19,9 @@ export const metadata = pageMetadata({
     "Carrington RUFC, “The Pigs”, is a friendly grassroots rugby union club in Carrington, Greater Manchester. Beginners and returning players welcome. Train with us on Wednesday evenings.",
   path: "/",
 });
+
+/** Rebuild at most hourly, so "next up" and the latest result roll over by themselves. */
+export const revalidate = 3600;
 
 const i = (n: number) => ({ "--i": n }) as CSSProperties;
 
@@ -36,7 +39,9 @@ export default function HomePage() {
     .sort((a, b) => b.date.localeCompare(a.date))
     .slice(0, 3);
   const shownPartners = publishable(partners);
-  const scored = resultsArchive.filter((m) => m.score).slice(0, 4);
+  const today = ukToday();
+  const latest = results().slice(0, 4);
+  const standing = leagueStanding();
 
   return (
     <>
@@ -104,8 +109,8 @@ export default function HomePage() {
               </h2>
             </div>
             <div className="max-w-sm" data-reveal="" style={i(2)}>
-              <Confirm fact={matchday.kickoff} as="div">
-                <p className="text-mist">League rugby through the season, kick-off {matchday.kickoff.value.toLowerCase()}. Come and play, or bring a flask and support.</p>
+              <Confirm fact={matchday.venue} as="div">
+                <p className="text-mist">League rugby in {league.name}, with home games at {homeGround.name}. Come and play, or bring a flask and support.</p>
               </Confirm>
               <div className="mt-6"><ButtonLink href="/fixtures" variant="white">Fixtures and results</ButtonLink></div>
             </div>
@@ -116,33 +121,46 @@ export default function HomePage() {
             <div className="lg:col-span-5" data-reveal="">
               <div className="rounded-[var(--radius-lg)] border border-gold/40 bg-white/[0.04] p-6 sm:p-8">
                 <p className="text-[0.75rem] font-bold tracking-[0.16em] text-gold uppercase">Next up</p>
-                <div className="mt-5"><SeasonFixtures /></div>
+                <div className="mt-5"><SeasonFixtures limit={3} today={today} /></div>
               </div>
             </div>
 
             {/* Latest results as a scoreboard */}
             <div className="lg:col-span-7">
               <div className="flex items-baseline justify-between gap-4" data-reveal="">
-                <p className="text-[0.75rem] font-bold tracking-[0.16em] text-gold uppercase">Latest published results</p>
-                <p className="text-small text-mist">{archiveSeasonLabel}</p>
+                <p className="text-[0.75rem] font-bold tracking-[0.16em] text-gold uppercase">Latest results</p>
+                <p className="text-small text-mist">{league.season}</p>
               </div>
               <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-                {scored.map((m, n) => (
+                {latest.map((m, n) => (
                   <li key={m.date + m.opponent} className="group relative overflow-hidden rounded-[var(--radius-md)] bg-white/[0.05] p-5 ring-1 ring-white/10 transition-colors duration-300 hover:bg-white/[0.08] sm:p-6" data-reveal="" style={i(n)}>
                     <div className="flex items-center justify-between text-[0.75rem] font-bold tracking-[0.12em] text-mist uppercase">
                       <time dateTime={m.date}>{formatMatchDate(m.date, { day: "numeric", month: "short", year: "numeric" })}</time>
                       <span className={`rounded-full px-2.5 py-1 ${m.outcome === "W" ? "bg-gold text-ink" : "bg-white/10 text-mist"}`}>{m.outcome === "W" ? "Won" : m.outcome === "L" ? "Lost" : "Drawn"}</span>
                     </div>
-                    <p className="mt-5 flex items-baseline gap-2 text-[clamp(3rem,2rem+3vw,4.25rem)] leading-[0.85] font-extrabold [font-stretch:62%]">
-                      <span className={`tabular ${m.outcome === "W" ? "text-gold" : ""}`} data-count={m.score!.carrington}>{m.score!.carrington}</span>
-                      <span className="text-white/30">–</span>
-                      <span className="tabular text-white/80" data-count={m.score!.opponent}>{m.score!.opponent}</span>
-                    </p>
+                    {m.score ? (
+                      <p className="mt-5 flex items-baseline gap-2 text-[clamp(3rem,2rem+3vw,4.25rem)] leading-[0.85] font-extrabold [font-stretch:62%]">
+                        <span className={`tabular ${m.outcome === "W" ? "text-gold" : ""}`} data-count={m.score.carrington}>{m.score.carrington}</span>
+                        <span className="text-white/30">–</span>
+                        <span className="tabular text-white/80" data-count={m.score.opponent}>{m.score.opponent}</span>
+                      </p>
+                    ) : (
+                      <p className={`mt-5 text-[clamp(3rem,2rem+3vw,4.25rem)] leading-[0.85] font-extrabold uppercase [font-stretch:62%] ${m.outcome === "W" ? "text-gold" : ""}`}>{m.outcomeNote}</p>
+                    )}
                     <p className="mt-3 font-semibold">Carrington v {m.opponent}</p>
                     <p className="text-small text-mist">{m.venue === "home" ? "Home" : "Away"}</p>
                   </li>
                 ))}
               </ul>
+              {standing ? (
+                <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-small text-mist" data-reveal="">
+                  <span className="rounded-full bg-gold px-2.5 py-1 text-[0.6875rem] font-bold tracking-[0.12em] text-ink uppercase">League</span>
+                  <span>
+                    {standing.label}, {standing.points} points from {standing.played} games
+                    <span className="text-white/50"> · table as of {formatMatchDate(leagueTable.asOf, { day: "numeric", month: "short" })}</span>
+                  </span>
+                </p>
+              ) : null}
               {publishable(honours).map((h) => (
                 <p key={h.season} className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-small text-mist" data-reveal="">
                   <span className="rounded-full bg-gold px-2.5 py-1 text-[0.6875rem] font-bold tracking-[0.12em] text-ink uppercase">Honours</span>

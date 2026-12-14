@@ -11,11 +11,11 @@ To mark something confirmed, change its `status` to `"verified"` in the relevant
 
 | Item | Currently shown | Why it needs checking |
 |---|---|---|
-| Training venue | Partington Sports Village, M31 4RB | From the v1 site. The club's own 2023 FYB profile said Wednesdays 7pm at **Flixton fields, M41 5GJ**, and that it was looking for a winter venue. Confirm the current venue and any winter changes. |
+| Training venue | Hidden; "email us for this week's venue" | Sources conflict. v1: Partington Sports Village, M31 4RB. The club's Instagram (7 Jul 2026): **pre-season** at Flixton Fields, opposite The John Alker, M41 6QY. FYB (2023): Flixton fields, and winter training moves. Confirm where training is this winter. |
 | Training time | Wednesdays, 7:00pm to 8:30pm | From the v1 site. The v3 closing line "Wednesday. Seven o’clock. Bring your boots." is written for this time: if it changes, update `Closing` in `components/blocks.tsx`. |
 | Cost to try | "Free to come and try" | v1 listed training as "Free". Confirm, and supply membership categories and annual subs for the Membership page (currently a hidden placeholder). |
-| Home ground and matchday address | "Venue confirmed with each fixture" | **The v1 site gave Banky Lane, Sale, M33 5SL as the club address. That is Ashton on Mersey RUFC's ground.** Pitchero lists The Windmill, Manchester Rd, M31 4BD; FYB lists Manchester Road, M31 4DD. No address is published until the club confirms where home games are played. |
-| Kick-off time | "Usually 2:00pm or 3:00pm" | v1 said 2pm; 2018/19 league fixtures kicked off at 3pm. |
+| Home ground | **Verified 14 Dec 2026:** Trafford MV, Finny Bank Lane, M33 6LR | The club's Instagram (24 Sep 2026) announced the new ground share with Trafford MV; every home matchday post since gives the same address. The old v1 address (Banky Lane, Ashton on Mersey RUFC) is no longer used anywhere. |
+| Kick-off time | **Verified:** "confirmed with each fixture"; recent home games 2:15pm | Taken from the club's 2026/27 matchday posts. Upcoming fixtures show "KO tbc" until the club posts a time. |
 | Contact email | carringtonrufc@gmail.com | From the club's own FYB profile (2023), so marked verified. v1 used hello@carringtonrugby.com and hello@CarringtonPigs.com: confirm which mailbox is monitored. |
 | Phone number | None shown | v1 showed a placeholder (0161 123456). Pitchero lists an official's personal mobile, which has deliberately not been republished. Add a club number only if the club wants one. |
 
@@ -26,14 +26,14 @@ To mark something confirmed, change its `status` to `"verified"` in the relevant
 | Captain "Alex", vice-captain "Tom" | Shown | First names only, from the v1 About page. Confirm full names, the season, and consent to be named. |
 | Chairman Stuart Brame | Verified | Pitchero officials list, consistent with v1. |
 | Main contact Adam Brame | Hidden | Club FYB profile (2023). |
-| Current league and division (2026/27) | Not shown | Latest published: Halbro North West Leagues, Division 3 South (2018/19). |
-| 2026/27 fixtures | Empty state shown | Add to `content/fixtures.ts` as they are confirmed. Results archive shows verified 2018/19 results. |
+| League and division (2026/27) | **Verified:** NOWIRUL Division 5 East | League site. See `docs/FIXTURES.md`. |
+| 2026/27 fixtures, results and table | **Verified:** all 20 league matches and the table | From the league site, with kick-off times only from the club's own posts. Two Broughton fixtures have a home/away question: see `npm run content:check`. |
 | Xamax (shirt sponsor) | Hidden | Name is visible on match shirts in club photos. Confirm the company, logo files and permission. |
 | Whittakers Fish & Chips (front row sponsor) | Hidden | Historical Pitchero listing. |
 | Hartford Preschool (sponsor of the backs) | Hidden | Historical Pitchero listing. |
 | Sport England | Hidden | The logo appeared in the v1 partner strip. Display only if the club has had Sport England funding and permission to use the mark. |
 | X / Twitter @Carringtonrufc | Hidden | Listed on Pitchero; check it is still active. |
-| Instagram @carrington_rufc | Shown | From v1. |
+| Instagram @carrington_rufc | Verified | Active, posting 2026/27 matchday news. |
 
 ## Priority 3: editorial
 

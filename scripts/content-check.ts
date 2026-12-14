@@ -5,7 +5,7 @@
  * e.g. as a pre-launch check.
  */
 import { contact, honours, matchday, officials, socials, teams, training } from "../content/club";
-import { resultsArchive, upcomingFixtures } from "../content/fixtures";
+import { homeGround, resultsArchive, season } from "../content/fixtures";
 import { articles } from "../content/news";
 import { partners } from "../content/sponsors";
 import type { Sourced } from "../lib/verification";
@@ -22,16 +22,17 @@ const rows: Row[] = [
   ...teams.map((t) => ({ area: "Teams", item: t.name, ...t })),
   ...partners.map((p) => ({ area: "Sponsors", item: `${p.name} (${p.role})`, ...p })),
   ...articles.map((a) => ({ area: "News", item: a.title, ...a })),
-  ...[...upcomingFixtures, ...resultsArchive].map((m) => ({ area: "Fixtures", item: `${m.date} v ${m.opponent}`, ...m })),
+  { area: "Matchday", item: `home ground: ${homeGround.name}`, ...homeGround },
+  ...[...season, ...resultsArchive].map((m) => ({ area: "Fixtures", item: `${m.date} v ${m.opponent}`, ...m })),
 ];
 
-const pending = rows.filter((r) => r.status !== "verified");
+const pending = rows.filter((r) => r.status !== "verified" || r.note);
 const order = { unconfirmed: 0, existing: 1, verified: 2 } as const;
 pending.sort((a, b) => order[a.status] - order[b.status] || a.area.localeCompare(b.area));
 
-console.log(`\nContent verification: ${rows.length - pending.length}/${rows.length} items verified.\n`);
+console.log(`\nContent verification: ${rows.filter((r) => r.status === "verified").length}/${rows.length} items verified.\n`);
 for (const r of pending) {
-  const tag = r.status === "unconfirmed" ? "HIDDEN IN PRODUCTION" : "shown, needs confirming";
+  const tag = r.status === "unconfirmed" ? "HIDDEN IN PRODUCTION" : r.status === "existing" ? "shown, needs confirming" : "verified, one detail to check";
   console.log(`- [${r.area}] ${r.item}\n    ${tag}. Source: ${r.source}${r.note ? `\n    Check: ${r.note}` : ""}`);
 }
 console.log("");

@@ -26,8 +26,8 @@ export interface Fact extends Sourced {
 
 export const training = {
   day: { value: "Wednesday", status: "verified", source: "Club FYB profile (2023): “Wednesdays @ 7pm”; v1 site (Event1) agrees" } satisfies Fact,
-  time: { value: "7:00pm – 8:30pm", status: "existing", source: "v1 site (Event1). Start time 7pm matches the club FYB profile", note: "Confirm finish time." } satisfies Fact,
-  venue: { value: "Partington Sports Village", status: "unconfirmed", source: "v1 site (Event1)", note: "Sources conflict: the club FYB profile (2023) says Flixton fields, M41 5GJ, and that winter training moves. Hidden in production until the club confirms; the site offers the venue by email instead." } satisfies Fact,
+  time: { value: "7:00pm – 8:30pm", status: "existing", source: "v1 site (Event1). Start time 7pm matches the club FYB profile and the club’s Instagram (7 Jul 2026)", note: "Confirm finish time: the 2026 pre-season post said 7:00pm – 8:00pm." } satisfies Fact,
+  venue: { value: "Partington Sports Village", status: "unconfirmed", source: "v1 site (Event1)", note: "Sources conflict. The club’s Instagram (7 Jul 2026) put pre-season training at Flixton Fields, opposite The John Alker, M41 6QY; the FYB profile (2023) also says Flixton fields and that winter training moves. Nothing confirms where training is this winter, so this stays hidden in production and the site offers the venue by email." } satisfies Fact,
   postcode: { value: "M31 4RB", status: "unconfirmed", source: "v1 site (Event1)", note: "See venue." } satisfies Fact,
   cost: { value: "Free to come and try", status: "existing", source: "v1 site: training nights listed as “Free”", note: "Confirm membership / subs fees before stating any price." } satisfies Fact,
 } as const;
@@ -39,9 +39,11 @@ export const trainingWhere = venueShown
   : "Email us and we’ll send you this week’s venue";
 
 export const matchday = {
-  day: { value: "Saturday", status: "existing", source: "v1 site (Event1)" } satisfies Fact,
-  kickoff: { value: "Usually 2:00pm or 3:00pm", status: "existing", source: "v1 site says 2:00pm; Pitchero league fixtures kicked off at 3:00pm (2018/19)", note: "Confirm standard kick-off time." } satisfies Fact,
-  venue: { value: "Venue confirmed with each fixture", status: "existing", source: "v1 site: “Contact us for location details”", note: "v1 site lists Banky Lane, Sale M33 5SL, which is Ashton on Mersey RUFC's ground. Pitchero lists The Windmill, Manchester Rd, M31 4BD; FYB lists Manchester Road, M31 4DD. Confirm the current home ground before publishing an address." } satisfies Fact,
+  day: { value: "Saturday", status: "verified", source: "NOWIRUL 2026/27 fixtures: every league match is on a Saturday" } satisfies Fact,
+  kickoff: { value: "Confirmed with each fixture", status: "verified", source: "Club Instagram matchday posts 2026/27: 2:15pm for recent home games, 2:45pm on the opening day, 3:00pm away at Stockport" } satisfies Fact,
+  /** Stated only because the club's posts show it; see content/fixtures.ts for each match. */
+  recentHomeKickoff: { value: "2:15pm", status: "verified", source: "Club Instagram: home games on 21 Nov, 28 Nov and 12 Dec 2026 all kicked off at 2:15pm" } satisfies Fact,
+  venue: { value: "Home games at Trafford MV, Finny Bank Lane, M33 6LR", status: "verified", source: "Club Instagram, 24 Sep 2026: new ground share with Trafford MV; every home matchday post since gives Trafford MV, Finny Bank Lane" } satisfies Fact,
 } as const;
 
 export const contact = {
@@ -57,7 +59,7 @@ export interface SocialLink extends Sourced {
 }
 
 export const socials: SocialLink[] = [
-  { label: "Instagram", handle: "@carrington_rufc", href: "https://www.instagram.com/carrington_rufc/", status: "existing", source: "v1 site header" },
+  { label: "Instagram", handle: "@carrington_rufc", href: "https://www.instagram.com/carrington_rufc/", status: "verified", source: "v1 site header; account active, posting 2026/27 matchday news (checked 14 Dec 2026)" },
   { label: "Facebook", handle: "CRUFCpigs", href: "https://www.facebook.com/CRUFCpigs/", status: "verified", source: "Pitchero club site" },
   { label: "X", handle: "@Carringtonrufc", href: "https://x.com/Carringtonrufc", status: "unconfirmed", source: "Pitchero club site", note: "Check the account is still active." },
 ];
@@ -78,10 +80,9 @@ export const teams = [
     name: "Senior men’s XV",
     short: "1st XV",
     description:
-      "Carrington’s senior side plays league rugby on Saturdays through the season. New players, returning players and old hands all train together and are picked from the same squad.",
+      "Carrington’s senior side plays in NOWIRUL Division 5 East on Saturdays, with home games at Trafford MV. New players, returning players and old hands all train together and are picked from the same squad.",
     status: "verified" as const,
-    source: "Pitchero (Senior: 1st XV); FYB profile: 1 men's team (2023)",
-    note: "Confirm current league and division for 2026/27.",
+    source: "Pitchero (Senior: 1st XV); FYB profile: 1 men's team (2023); NOWIRUL 2026/27 Division 5 East",
   },
 ];
 

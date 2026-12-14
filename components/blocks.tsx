@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { matchday, socials, training, venueShown } from "@/content/club";
-import { archiveSeasonLabel, fixtureSources, formatMatchDate, resultsArchive, upcomingFixtures, type Match } from "@/content/fixtures";
+import { awaitingResult, carringtonRow, fixtureSources, formatMatchDate, homeGround, league, leagueTable, ordinal, results, ukToday, upcoming, type Match } from "@/content/fixtures";
 import { formatArticleDate, type Article } from "@/content/news";
 import { photos, type Photo as PhotoData, type PhotoKey } from "@/content/photos";
 import { isPublishable, publishable, type Sourced } from "@/lib/verification";
@@ -123,8 +123,8 @@ export function trainingFacts(): FactItem[] {
 export function matchdayFacts(): FactItem[] {
   return [
     { label: "Matches", value: `${matchday.day.value}s`, sub: "League season", fact: matchday.day },
-    { label: "Kick-off", value: matchday.kickoff.value.replace("Usually ", ""), sub: "Usually", fact: matchday.kickoff },
-    { label: "Venue", value: "Confirmed per fixture", sub: "Home and away", fact: matchday.venue },
+    { label: "Kick-off", value: "Per fixture", sub: `Recent home games ${matchday.recentHomeKickoff.value}`, fact: matchday.recentHomeKickoff },
+    { label: "Home ground", value: homeGround.name, sub: homeGround.address, fact: matchday.venue },
   ];
 }
 
@@ -183,15 +183,15 @@ function outcomeLabel(o?: Match["outcome"]) {
   return o === "W" ? "Won" : o === "L" ? "Lost" : o === "D" ? "Drawn" : "";
 }
 
-/** Confirmed fixtures if there are any, otherwise an honest "to follow" state. */
-export function SeasonFixtures({ tone = "dark" }: { tone?: "light" | "dark" }) {
-  const fixtures = publishable(upcomingFixtures);
+/** The coming fixtures, soonest first, worked out from today's date; or an honest "to follow" state. */
+export function SeasonFixtures({ tone = "dark", limit = 6, today = ukToday() }: { tone?: "light" | "dark"; limit?: number; today?: string }) {
+  const fixtures = publishable(upcoming(undefined, today));
   const line = tone === "dark" ? "border-line-dark" : "border-line";
   const muted = tone === "dark" ? "text-mist" : "text-muted";
   if (fixtures.length) {
     return (
       <ol className={`border-t ${line}`}>
-        {fixtures.slice(0, 6).map((m) => {
+        {fixtures.slice(0, limit).map((m) => {
           const home = m.venue === "home";
           return (
             <li key={m.date + m.opponent} className={`grid grid-cols-[4.5rem_1fr] items-center gap-4 border-b py-5 sm:grid-cols-[6rem_1fr_auto] ${line}`}>
@@ -210,9 +210,9 @@ export function SeasonFixtures({ tone = "dark" }: { tone?: "light" | "dark" }) {
   ];
   return (
     <div>
-      <p className="text-h3">2026/27 fixtures to follow</p>
+      <p className="text-h3">Next season’s fixtures to follow</p>
       <p className={`mt-3 max-w-md text-small ${muted}`}>
-        Matches appear here once the fixture secretary confirms them. Until then, team news is shared at Wednesday training and on the club’s channels.
+        Matches appear here once the league publishes them. Until then, team news is shared at Wednesday training and on the club’s channels.
       </p>
       <div className="mt-8"><Rows items={channels} tone={tone} /></div>
     </div>
@@ -220,14 +220,15 @@ export function SeasonFixtures({ tone = "dark" }: { tone?: "light" | "dark" }) {
 }
 
 /** Results, Carrington's score first. */
-export function ResultsTable({ limit, tone = "light" }: { limit?: number; tone?: "light" | "dark" }) {
-  const list = limit ? resultsArchive.slice(0, limit) : resultsArchive;
+export function ResultsTable({ limit, tone = "light", today = ukToday() }: { limit?: number; tone?: "light" | "dark"; today?: string }) {
+  const all = [...awaitingResult(undefined, today).map((m) => ({ ...m, outcomeNote: "Result to follow" })), ...results()];
+  const list = limit ? all.slice(0, limit) : all;
   const line = tone === "dark" ? "border-line-dark" : "border-line";
   const muted = tone === "dark" ? "text-mist" : "text-muted";
   return (
     <div>
       <table className="w-full border-collapse text-left">
-        <caption className="sr-only">Carrington RUFC results, {archiveSeasonLabel} season, Carrington’s score first</caption>
+        <caption className="sr-only">Carrington RUFC results, {league.season} season, Carrington’s score first</caption>
         <thead>
           <tr className={`text-small ${muted}`}>
             <th scope="col" className="pb-3 font-normal">Date</th>
@@ -244,10 +245,10 @@ export function ResultsTable({ limit, tone = "light" }: { limit?: number; tone?:
               </td>
               <th scope="row" className="py-5 pr-4 align-top font-normal">
                 <span className="block font-semibold">{m.opponent}</span>
-                <span className={`text-small ${muted}`}>{m.venue === "home" ? "Home" : "Away"}<span className="sm:hidden"> · {outcomeLabel(m.outcome)}</span></span>
+                <span className={`text-small ${muted}`}>{m.venue === "home" ? "Home" : "Away"}{m.outcome ? <span className="sm:hidden"> · {outcomeLabel(m.outcome)}</span> : null}</span>
               </th>
               <td className="hidden py-5 pr-4 align-top sm:table-cell">
-                <span className={`inline-block rounded-full px-2.5 py-1 text-[0.6875rem] font-bold tracking-[0.12em] uppercase ${m.outcome === "W" ? "bg-gold text-ink" : tone === "dark" ? "bg-white/10 text-mist" : "bg-ink/[0.07] text-muted"}`}>{outcomeLabel(m.outcome)}</span>
+                {m.outcome ? <span className={`inline-block rounded-full px-2.5 py-1 text-[0.6875rem] font-bold tracking-[0.12em] uppercase ${m.outcome === "W" ? "bg-gold text-ink" : tone === "dark" ? "bg-white/10 text-mist" : "bg-ink/[0.07] text-muted"}`}>{outcomeLabel(m.outcome)}</span> : null}
               </td>
               <td className="py-5 text-right align-top">
                 {m.score ? (
@@ -264,9 +265,65 @@ export function ResultsTable({ limit, tone = "light" }: { limit?: number; tone?:
           ))}
         </tbody>
       </table>
-      <p className={`mt-4 border-t pt-4 text-small ${line} ${muted}`}>{resultsArchive[0]?.competition}, {archiveSeasonLabel}. The most recent results the club has published.</p>
+      <p className={`mt-4 border-t pt-4 text-small ${line} ${muted}`}>{league.name}, {league.season}. Walkovers count as wins in the league but have no score.</p>
     </div>
   );
+}
+
+/** The league table as the league publishes it, Carrington highlighted. */
+export function LeagueTable({ tone = "light" }: { tone?: "light" | "dark" }) {
+  const line = tone === "dark" ? "border-line-dark" : "border-line";
+  const muted = tone === "dark" ? "text-mist" : "text-muted";
+  const num = "py-4 pl-2 text-right align-middle tabular sm:pl-3";
+  return (
+    <div>
+      <div className="overflow-x-auto">
+        <table className="w-full border-collapse text-left">
+          <caption className="sr-only">{league.name} table, {league.season}, as published by the league on {formatMatchDate(leagueTable.asOf, { day: "numeric", month: "long", year: "numeric" })}</caption>
+          <thead>
+            <tr className={`text-small ${muted}`}>
+              <th scope="col" className="w-8 pb-3 font-normal sm:w-10"><abbr title="Position" className="no-underline">Pos</abbr></th>
+              <th scope="col" className="pb-3 font-normal">Team</th>
+              <th scope="col" className="pb-3 pl-2 text-right font-normal sm:pl-3"><abbr title="Played" className="no-underline">P</abbr></th>
+              <th scope="col" className="pb-3 pl-2 text-right font-normal sm:pl-3"><abbr title="Won" className="no-underline">W</abbr></th>
+              <th scope="col" className="hidden pb-3 pl-2 text-right font-normal sm:table-cell sm:pl-3"><abbr title="Drawn" className="no-underline">D</abbr></th>
+              <th scope="col" className="pb-3 pl-2 text-right font-normal sm:pl-3"><abbr title="Lost" className="no-underline">L</abbr></th>
+              <th scope="col" className="hidden pb-3 pl-2 text-right font-normal sm:table-cell sm:pl-3"><abbr title="Points difference" className="no-underline">+/−</abbr></th>
+              <th scope="col" className="pb-3 pl-2 text-right font-normal sm:pl-3"><abbr title="League points" className="no-underline">Pts</abbr></th>
+            </tr>
+          </thead>
+          <tbody>
+            {leagueTable.rows.map((r) => {
+              const us = r.team === "Carrington";
+              const diff = r.pointsFor - r.pointsAgainst;
+              return (
+                <tr key={r.team} className={`border-t ${line} ${us ? (tone === "dark" ? "text-gold" : "text-red-deep") : ""}`} aria-current={us ? "true" : undefined}>
+                  <td className={`py-4 align-middle tabular ${us ? "font-extrabold" : muted}`}>{r.position}</td>
+                  <th scope="row" className={`py-4 align-middle ${us ? "font-extrabold" : "font-semibold"}`}>{r.team}</th>
+                  <td className={num}>{r.played}</td>
+                  <td className={num}>{r.won}</td>
+                  <td className={`${num} hidden sm:table-cell`}>{r.drawn}</td>
+                  <td className={num}>{r.lost}</td>
+                  <td className={`${num} hidden sm:table-cell`}>{diff > 0 ? `+${diff}` : diff < 0 ? `−${-diff}` : 0}</td>
+                  <td className={`${num} text-[1.35rem] leading-none font-extrabold [font-stretch:66%]`}>{r.points}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p className={`mt-4 border-t pt-4 text-small ${line} ${muted}`}>
+        As published by the league after the games of {formatMatchDate(leagueTable.asOf, { day: "numeric", month: "long", year: "numeric" })}.{" "}
+        <a href={league.url} target="_blank" rel="noopener noreferrer" className="link font-semibold">Full table on the league site<span className="sr-only"> (opens in a new tab)</span></a>
+      </p>
+    </div>
+  );
+}
+
+/** "3rd in NOWIRUL Division 5 East, 32 points" from the published table. */
+export function leagueStanding() {
+  const row = carringtonRow();
+  return row ? { ...row, label: `${ordinal(row.position)} in ${league.name}` } : undefined;
 }
 
 /* ======================================================================== */

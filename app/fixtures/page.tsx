@@ -1,24 +1,40 @@
-import { FactGrid, matchdayFacts, PageHeader, ResultsTable, SeasonFixtures } from "@/components/blocks";
+import { FactGrid, LeagueTable, leagueStanding, matchdayFacts, PageHeader, ResultsTable, SeasonFixtures } from "@/components/blocks";
 import { JsonLd } from "@/components/JsonLd";
 import { SectionHead } from "@/components/ui";
 import { club, honours, matchday, siteUrl } from "@/content/club";
-import { archiveSeasonLabel, upcomingFixtures } from "@/content/fixtures";
+import { homeGround, league, record, ukToday, upcoming } from "@/content/fixtures";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { publishable } from "@/lib/verification";
 
 export const metadata = pageMetadata({
   title: "Fixtures and results",
-  description: "Carrington RUFC fixtures, results and match information. League rugby on Saturdays through the season.",
+  description: "Carrington RUFC fixtures, results and league table for 2026/27 in NOWIRUL Division 5 East. Home games at Trafford MV on Saturdays.",
   path: "/fixtures",
 });
 
+/** Rebuild at most hourly, so played fixtures move out of "coming up" by themselves. */
+export const revalidate = 3600;
+
+/** "2:15pm" to "14:15". Only used when the club has published a kick-off. */
+function to24h(kickoff: string) {
+  const m = kickoff.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)/i);
+  if (!m) return undefined;
+  const h = (Number(m[1]) % 12) + (m[3].toLowerCase() === "pm" ? 12 : 0);
+  return `${String(h).padStart(2, "0")}:${m[2] ?? "00"}`;
+}
+
 export default function FixturesPage() {
-  const fixtures = publishable(upcomingFixtures);
+  const today = ukToday();
+  const fixtures = publishable(upcoming(undefined, today));
+  const rec = record();
+  const standing = leagueStanding();
   const events = fixtures.map((m) => ({
     "@context": "https://schema.org",
     "@type": "SportsEvent",
     name: m.venue === "home" ? `${club.name} v ${m.opponent}` : `${m.opponent} v ${club.name}`,
-    startDate: `${m.date}T${(m.kickoff ?? "15:00").replace(/[^\d:]/g, "")}:00+00:00`,
+    // Date only unless the club has published a kick-off: never a guessed time.
+    startDate: m.kickoff && to24h(m.kickoff) ? `${m.date}T${to24h(m.kickoff)}` : m.date,
+    ...(m.venue === "home" ? { location: { "@type": "Place", name: homeGround.name, address: homeGround.address } } : {}),
     sport: "Rugby union",
     homeTeam: { "@type": "SportsTeam", name: m.venue === "home" ? club.name : m.opponent },
     awayTeam: { "@type": "SportsTeam", name: m.venue === "home" ? m.opponent : club.name },
@@ -31,7 +47,7 @@ export default function FixturesPage() {
         title={["Fixtures and results."]}
         crumbs={[{ href: "/fixtures", label: "Fixtures and results" }]}
         photo="tackle"
-        intro={<p>League rugby on {matchday.day.value}s through the season. Players, families and anyone who fancies an afternoon of rugby are welcome on the touchline.</p>}
+        intro={<p>League rugby in {league.name} on {matchday.day.value}s, with home games at {homeGround.name}. Players, families and anyone who fancies an afternoon of rugby are welcome on the touchline.</p>}
       />
 
       <section aria-label="Matchday essentials" className="pt-12 lg:pt-16">
@@ -43,9 +59,9 @@ export default function FixturesPage() {
       <section aria-labelledby="season" className="on-dark bg-night-glow grain mask-in overflow-hidden text-white">
         <div className="frame section grid gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
-            <SectionHead id="season" eyebrow="This season" title="Season 2026/27" intro={<p className="text-mist">Fixtures are added as soon as the club confirms them.</p>} />
+            <SectionHead id="season" eyebrow="Coming up" title={`Season ${league.season}`} intro={<p className="text-mist">League fixtures as the league publishes them. Kick-off times are added when the club announces each game.</p>} />
           </div>
-          <div className="lg:col-span-7 lg:col-start-6"><SeasonFixtures tone="dark" /></div>
+          <div className="lg:col-span-7 lg:col-start-6"><SeasonFixtures tone="dark" limit={20} today={today} /></div>
         </div>
       </section>
 
@@ -55,11 +71,25 @@ export default function FixturesPage() {
             <SectionHead
               id="results"
               eyebrow="Results"
-              title="The last published season."
-              intro={<p>The most recent results the club has published online, from {archiveSeasonLabel}. Newer results will be added as they are confirmed. Scores are shown Carrington first.</p>}
+              title={`${rec.won} wins from ${rec.played}.`}
+              intro={<p>Every league result this season, most recent first. Scores are shown Carrington first.</p>}
             />
           </div>
-          <div className="min-w-0 lg:col-span-7 lg:col-start-6"><ResultsTable /></div>
+          <div className="min-w-0 lg:col-span-7 lg:col-start-6"><ResultsTable today={today} /></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="table" className="pb-[var(--section)]">
+        <div className="frame grid gap-12 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-4">
+            <SectionHead
+              id="table"
+              eyebrow="League table"
+              title={standing ? `${standing.label.split(" in ")[0]} in the league.` : "League table."}
+              intro={<p>{league.fullName}, {league.season}.</p>}
+            />
+          </div>
+          <div className="min-w-0 lg:col-span-7 lg:col-start-6"><LeagueTable /></div>
         </div>
       </section>
 

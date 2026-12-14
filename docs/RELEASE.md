@@ -39,3 +39,15 @@ If that deployment has expired under the project's 30-day retention policy, rede
 | Live Lighthouse, mobile | Performance 96 to 100 on all routes tested, home 100 on a warm cache; accessibility, best practices and SEO 100; CLS 0 |
 | Live Lighthouse, desktop | 100 in every category for home and training |
 | Infrastructure | No DNS, domain or plan changes. No environment variables added |
+
+### Fixtures and results 2026/27 (14 December 2026)
+
+| | |
+|---|---|
+| Commits | `efbe3e3` and `c6ec0a6` on `main` (fast-forward from `de7176f`) |
+| Preview checked | `fixtures-2026-27` branch alias (c6ec0a6): 21 routes 200, 22 internal links OK, content assertions, images, console |
+| Production deployment | `CyDcNRDetQL8PfRTCXDEmiBjKVkz` |
+| Previous production (rollback) | `9dQ3DYcVV2fzBsCPuGPWKYGTeqfS` (de7176f, v5 launch). The original CRA site remains `3NXJL47NptDcYRPbN4ZCuVHPAigH`. |
+| Content | 9 results, 11 fixtures and the table for NOWIRUL Division 5 East (all matching the league page on 14 Dec); home ground Trafford MV; both Broughton fixtures "Venue tbc" |
+| Live Lighthouse | `/` and `/fixtures`, mobile and desktop: 100 in all four categories, CLS 0 |
+| Infrastructure | `.github/workflows/league-check.yml` added. Its schedule is off until the `NOWIRUL_AUTOMATION` repository variable is set. No Vercel, DNS or plan changes. |

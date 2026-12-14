@@ -6,7 +6,7 @@ import { Confirm } from "@/components/Confirm";
 import { FindYourPlace } from "@/components/FindYourPlace";
 import { Arrow, ButtonLink, Lines, Photo, Picture, TextLink } from "@/components/ui";
 import { club, honours, matchday, pathways, traditions, training } from "@/content/club";
-import { formatMatchDate, homeGround, league, leagueTable, results, ukToday } from "@/content/fixtures";
+import { formatMatchDate, homeGround, league, leagueTable, results, ukToday, venueLabel } from "@/content/fixtures";
 import { articles } from "@/content/news";
 import { affiliations, partners } from "@/content/sponsors";
 import { pageMetadata } from "@/lib/seo";
@@ -148,7 +148,7 @@ export default function HomePage() {
                       <p className={`mt-5 text-[clamp(3rem,2rem+3vw,4.25rem)] leading-[0.85] font-extrabold uppercase [font-stretch:62%] ${m.outcome === "W" ? "text-gold" : ""}`}>{m.outcomeNote}</p>
                     )}
                     <p className="mt-3 font-semibold">Carrington v {m.opponent}</p>
-                    <p className="text-small text-mist">{m.venue === "home" ? "Home" : "Away"}</p>
+                    <p className="text-small text-mist">{venueLabel(m)}</p>
                   </li>
                 ))}
               </ul>

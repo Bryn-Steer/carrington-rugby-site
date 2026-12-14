@@ -28,7 +28,7 @@ All club information lives in **`content/`**. Edit it there, not in the page fil
 | File | Contains |
 |---|---|
 | `content/club.ts` | Training times and venue, matchday info, contact details, social links, officials, honours, navigation |
-| `content/fixtures.ts` | The 2026/27 season (results and fixtures), the league table and the 2018/19 archive |
+| `content/data/season-2026-27.json` | The 2026/27 season: league results, fixtures, table, club announcements and update log (read by `content/fixtures.ts`) |
 | `content/news.ts` | News articles and match reports |
 | `content/sponsors.ts` | Sponsors and affiliations |
 | `content/photos.ts` | The photo registry: file, size, alt text and focal point |
@@ -41,7 +41,7 @@ Each fact has a `status`:
 
 In development, add `?review` to any URL to outline everything not verified; its source shows on hover. See `docs/CONTENT-TO-CONFIRM.md`.
 
-**After a match:** run `npm run league:check`, copy any new result or table change into `content/fixtures.ts`, then deploy. The homepage works out the latest result and the next fixture from the date by itself. See `docs/FIXTURES.md`.
+**After a match:** run `npm run league:check`, review the proposed changes, then `npm run league:check -- --write` to apply them to `content/data/season-2026-27.json` with a dated log entry, and deploy. The homepage works out the latest result and the next fixture from the date by itself. See `docs/FIXTURES.md`.
 
 **Adding a news article:** add an object to `articles` in `content/news.ts`. Its page, listing card, sitemap entry and metadata are generated for you.
 
@@ -74,6 +74,7 @@ Copy `.env.example` to `.env.local`. None of the variables are secret, and none 
 
 - `docs/DESIGN-SYSTEM.md`: v5 "The Pigs" identity: colour, type, brand components, layout and motion.
 - `docs/FIXTURES.md`: where match data comes from, updating it after each game, and automatic updates.
+- `docs/NOWIRUL-PERMISSION-REQUEST.md`: draft email asking the league for permission to automate (not sent).
 - `docs/PHOTOGRAPHY.md`: photo inventory, enhancement pipeline and composition rules.
 - `docs/RELEASE.md`: production release record and rollback instructions.
 - `docs/XORIFY-CREATIVE-DIRECTION.md`: the v3 report, kept for history (superseded by v4).

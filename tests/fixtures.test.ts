@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { awaitingResult, carringtonRow, latestResult, nextFixture, record, season, ukToday, upcoming, type Match } from "@/content/fixtures";
-import { clubMatches, parseLeaguePage } from "@/lib/nowirul";
+import { awaitingResult, carringtonRow, latestResult, nextFixture, record, season, seasonData, ukToday, upcoming, type Match } from "@/content/fixtures";
+import { compareSeason, openQuestions } from "@/lib/league-sync";
+import { clubMatches, parseLeaguePage, type LeagueMatch, type LeagueRow } from "@/lib/nowirul";
 
 describe("season data", () => {
   it("agrees with the league's own table for Carrington", () => {
@@ -11,7 +12,11 @@ describe("season data", () => {
   });
 
   it("only carries kick-off times the club has published", () => {
-    for (const m of season.filter((m) => m.kickoff)) expect(m.source).toMatch(/Instagram/);
+    for (const m of season.filter((m) => m.kickoff)) expect(m.clubPost).toMatch(/instagram\.com/);
+  });
+
+  it("records the source and date of every update", () => {
+    for (const entry of seasonData.log) expect(entry).toMatchObject({ date: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/), source: expect.any(String) });
   });
 
   it("keeps dates in order and every match sourced", () => {
@@ -74,10 +79,66 @@ describe("league page parser", () => {
     expect(table.map((r) => [r.position, r.team, r.points])).toEqual([[1, "Village Spartans", 47], [3, "Carrington", 32]]);
     expect(matches).toHaveLength(5);
     expect(clubMatches(matches, "Carrington")).toEqual([
-      { date: "2026-10-03", opponent: "Heaton Moor 3rd XV", venue: "away", score: undefined, outcome: "W", walkover: true, postponed: false },
-      { date: "2026-10-10", opponent: "Congleton 2nd XV", venue: "away", score: { carrington: 26, opponent: 43 }, outcome: "L", walkover: false, postponed: false },
-      { date: "2026-12-12", opponent: "Congleton 2nd XV", venue: "home", score: { carrington: 39, opponent: 19 }, outcome: "W", walkover: false, postponed: false },
-      { date: "2027-01-09", opponent: "Crewe & Nantwich 3rd XV", venue: "away", score: undefined, outcome: undefined, walkover: false, postponed: false },
+      { date: "2026-10-03", opponent: "Heaton Moor 3rd XV", venue: "away", score: undefined, outcome: "W", walkover: true, state: undefined },
+      { date: "2026-10-10", opponent: "Congleton 2nd XV", venue: "away", score: { carrington: 26, opponent: 43 }, outcome: "L", walkover: false, state: undefined },
+      { date: "2026-12-12", opponent: "Congleton 2nd XV", venue: "home", score: { carrington: 39, opponent: 19 }, outcome: "W", walkover: false, state: undefined },
+      { date: "2027-01-09", opponent: "Crewe & Nantwich 3rd XV", venue: "away", score: undefined, outcome: undefined, walkover: false, state: undefined },
     ]);
+  });
+});
+
+describe("league check proposals", () => {
+  // Rebuild a league page from the season file, then alter it like the league would.
+  const base = (): { table: LeagueRow[]; matches: LeagueMatch[] } => ({
+    table: seasonData.table.rows.map((r) => ({ ...r })),
+    matches: seasonData.matches.map((m) => {
+      const home = m.venue === "home";
+      return {
+        date: m.date,
+        home: home ? "Carrington" : m.opponent,
+        away: home ? m.opponent : "Carrington",
+        ...(m.score ? { score: home ? { home: m.score.carrington, away: m.score.opponent } : { home: m.score.opponent, away: m.score.carrington } } : {}),
+        ...(m.walkover ? { walkover: (m.outcome === "W") === home ? "home" : "away" } : {}),
+      } as LeagueMatch;
+    }),
+  });
+
+  it("proposes nothing when the league matches the file", () => {
+    expect(compareSeason(seasonData, base(), "2026-12-14").changes).toEqual([]);
+  });
+
+  it("picks up a new result, a postponement and a rescheduled game, keeping club data", () => {
+    const page = base();
+    const crewe = page.matches.find((m) => m.date === "2027-01-09")!;
+    crewe.score = { home: 10, away: 31 };
+    page.matches.find((m) => m.date === "2027-01-16")!.state = "postponed";
+    page.matches.find((m) => m.date === "2027-02-06")!.date = "2027-03-20";
+    page.table[2] = { ...page.table[2], played: 10, won: 8, pointsFor: 277, pointsAgainst: 160, points: 37 };
+
+    const { changes, updated } = compareSeason(seasonData, page, "2027-01-17");
+    expect(changes.map((c) => c.kind).sort()).toEqual(["date", "result", "state", "table"]);
+    expect(changes.find((c) => c.kind === "result")!.text).toContain("31–10");
+    const m = updated.matches.find((x) => x.opponent === "Crewe & Nantwich 3rd XV" && x.venue === "away")!;
+    expect(m).toMatchObject({ outcome: "W", score: { carrington: 31, opponent: 10 } });
+    expect(updated.matches.find((x) => x.opponent === "Stockport 4th XV" && x.venue === "home")!.date).toBe("2027-03-20");
+    expect(updated.table.asOf).toBe("2027-01-09");
+    // Club announcements and open queries are never touched.
+    expect(updated.matches.filter((x) => x.club)).toEqual(seasonData.matches.filter((x) => x.club));
+    expect(updated.matches.find((x) => x.query)).toBeTruthy();
+  });
+
+  it("flags a changed score for a person to check", () => {
+    const page = base();
+    page.matches.find((m) => m.date === "2026-12-12")!.score = { home: 39, away: 21 };
+    const { changes } = compareSeason(seasonData, page, "2026-12-14");
+    expect(changes).toEqual([expect.objectContaining({ kind: "correction", attention: true })]);
+  });
+
+  it("keeps the 31 Oct Broughton game as 'Venue tbc' while the club and league disagree", () => {
+    const oct = season.find((m) => m.date === "2026-10-31")!;
+    expect(oct.venueTbc).toBe(true);
+    expect(season.find((m) => m.date === "2027-02-13")!.venueTbc).toBe(true);
+    expect(season.filter((m) => m.venueTbc)).toHaveLength(2);
+    expect(openQuestions(seasonData)).toHaveLength(2);
   });
 });

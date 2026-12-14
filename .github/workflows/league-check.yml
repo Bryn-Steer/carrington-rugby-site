@@ -1,0 +1,86 @@
+# Checks the league's published results, fixtures and table, and proposes any
+# changes as a pull request for a person to review. Nothing is published until
+# that pull request is merged into main (which deploys through Vercel).
+#
+# Permission: the scheduled run only happens once the repository variable
+# NOWIRUL_AUTOMATION is set to "enabled" (Settings → Secrets and variables →
+# Actions → Variables). Set it only after NOWIRUL has agreed to automated
+# retrieval. Until then, run it by hand from the Actions tab, or run
+# `npm run league:check` locally. See docs/FIXTURES.md.
+#
+# One-time setting for pull requests: Settings → Actions → General →
+# "Allow GitHub Actions to create and approve pull requests". Without it the
+# check opens an issue with the same report instead.
+
+name: League check
+
+on:
+  schedule:
+    # Saturday 19:00 and Sunday 10:00 UTC: after matchday and after the league updates.
+    - cron: "0 19 * * 6"
+    - cron: "0 10 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: league-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.event_name == 'workflow_dispatch' || vars.NOWIRUL_AUTOMATION == 'enabled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Compare with the league
+        id: check
+        run: |
+          set +e
+          npx tsx scripts/league-check.ts --write --report report.md --by "GitHub Actions (${{ github.event_name == 'schedule' && 'scheduled' || 'run by hand' }})"
+          code=$?
+          set -e
+          if [ "$code" -eq 2 ]; then echo "The league page could not be read."; exit 1; fi
+          if git diff --quiet -- content/data; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Run the site checks on the proposal
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          set +e
+          npm run -s typecheck && npm run -s test > test.log 2>&1
+          if [ $? -eq 0 ]; then
+            printf '\n**Site checks:** typecheck and tests pass with this update.\n' >> report.md
+          else
+            printf '\n**Site checks failed.** The table and results may not add up yet (the league sometimes updates one before the other). Do not merge until this is resolved.\n\n```\n%s\n```\n' "$(tail -n 30 test.log)" >> report.md
+          fi
+
+      - name: Propose the update
+        if: steps.check.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch="league-update/$(date -u +%Y-%m-%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add content/data
+          git commit -m "League update $(date -u +%Y-%m-%d) from the NOWIRUL page"
+          git push --force origin "$branch"
+          existing=$(gh pr list --head "$branch" --state open --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then
+            gh pr edit "$existing" --body-file report.md
+          elif ! gh pr create --base main --head "$branch" --title "League update $(date -u +%d\ %b\ %Y)" --body-file report.md; then
+            gh issue create --title "League update $(date -u +%d\ %b\ %Y): review needed" --body-file report.md
+          fi

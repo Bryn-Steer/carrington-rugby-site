@@ -28,16 +28,21 @@ export default function FixturesPage() {
   const fixtures = publishable(upcoming(undefined, today));
   const rec = record();
   const standing = leagueStanding();
-  const events = fixtures.map((m) => ({
+  const events = fixtures.filter((m) => !m.state).map((m) => ({
     "@context": "https://schema.org",
     "@type": "SportsEvent",
     name: m.venue === "home" ? `${club.name} v ${m.opponent}` : `${m.opponent} v ${club.name}`,
     // Date only unless the club has published a kick-off: never a guessed time.
     startDate: m.kickoff && to24h(m.kickoff) ? `${m.date}T${to24h(m.kickoff)}` : m.date,
-    ...(m.venue === "home" ? { location: { "@type": "Place", name: homeGround.name, address: homeGround.address } } : {}),
+    ...(m.venue === "home" && !m.venueTbc ? { location: { "@type": "Place", name: homeGround.name, address: homeGround.address } } : {}),
     sport: "Rugby union",
-    homeTeam: { "@type": "SportsTeam", name: m.venue === "home" ? club.name : m.opponent },
-    awayTeam: { "@type": "SportsTeam", name: m.venue === "home" ? m.opponent : club.name },
+    // Home and away only when not in doubt.
+    ...(m.venueTbc
+      ? { competitor: [{ "@type": "SportsTeam", name: club.name }, { "@type": "SportsTeam", name: m.opponent }] }
+      : {
+          homeTeam: { "@type": "SportsTeam", name: m.venue === "home" ? club.name : m.opponent },
+          awayTeam: { "@type": "SportsTeam", name: m.venue === "home" ? m.opponent : club.name },
+        }),
     organizer: { "@id": `${siteUrl}/#club` },
   }));
 

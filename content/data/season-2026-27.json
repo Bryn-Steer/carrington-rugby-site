@@ -1,0 +1,347 @@
+{
+  "competition": {
+    "name": "NOWIRUL Division 5 East",
+    "fullName": "NOWIRUL County Courier Division 5 East",
+    "season": "2026/27",
+    "url": "https://www.nowirul.org.uk/nowirul.nsf/URL/JGOH-DVQKA2/",
+    "club": "Carrington"
+  },
+  "checked": "2026-12-14",
+  "table": {
+    "asOf": "2026-12-12",
+    "rows": [
+      {
+        "position": 1,
+        "team": "Village Spartans",
+        "played": 10,
+        "won": 9,
+        "drawn": 0,
+        "lost": 1,
+        "pointsFor": 381,
+        "pointsAgainst": 193,
+        "points": 47
+      },
+      {
+        "position": 2,
+        "team": "Broughton",
+        "played": 11,
+        "won": 5,
+        "drawn": 0,
+        "lost": 6,
+        "pointsFor": 164,
+        "pointsAgainst": 277,
+        "points": 33
+      },
+      {
+        "position": 3,
+        "team": "Carrington",
+        "played": 9,
+        "won": 7,
+        "drawn": 0,
+        "lost": 2,
+        "pointsFor": 246,
+        "pointsAgainst": 150,
+        "points": 32
+      },
+      {
+        "position": 4,
+        "team": "Stockport 4th XV",
+        "played": 9,
+        "won": 5,
+        "drawn": 0,
+        "lost": 4,
+        "pointsFor": 301,
+        "pointsAgainst": 194,
+        "points": 30
+      },
+      {
+        "position": 5,
+        "team": "Sale FC Norsemen",
+        "played": 7,
+        "won": 5,
+        "drawn": 0,
+        "lost": 2,
+        "pointsFor": 105,
+        "pointsAgainst": 68,
+        "points": 26
+      },
+      {
+        "position": 6,
+        "team": "Oldham 2nd XV",
+        "played": 9,
+        "won": 4,
+        "drawn": 0,
+        "lost": 5,
+        "pointsFor": 221,
+        "pointsAgainst": 255,
+        "points": 24
+      },
+      {
+        "position": 7,
+        "team": "Broughton Park 3rd XV",
+        "played": 9,
+        "won": 4,
+        "drawn": 0,
+        "lost": 5,
+        "pointsFor": 219,
+        "pointsAgainst": 309,
+        "points": 23
+      },
+      {
+        "position": 8,
+        "team": "Crewe & Nantwich 3rd XV",
+        "played": 8,
+        "won": 4,
+        "drawn": 0,
+        "lost": 4,
+        "pointsFor": 208,
+        "pointsAgainst": 180,
+        "points": 22
+      },
+      {
+        "position": 9,
+        "team": "Congleton 2nd XV",
+        "played": 8,
+        "won": 3,
+        "drawn": 0,
+        "lost": 5,
+        "pointsFor": 221,
+        "pointsAgainst": 250,
+        "points": 19
+      },
+      {
+        "position": 10,
+        "team": "Littleborough 3rd XV",
+        "played": 8,
+        "won": 1,
+        "drawn": 0,
+        "lost": 7,
+        "pointsFor": 77,
+        "pointsAgainst": 202,
+        "points": 10
+      },
+      {
+        "position": 11,
+        "team": "Heaton Moor 3rd XV",
+        "played": 6,
+        "won": 0,
+        "drawn": 0,
+        "lost": 6,
+        "pointsFor": 52,
+        "pointsAgainst": 117,
+        "points": 3
+      }
+    ]
+  },
+  "matches": [
+    {
+      "date": "2026-09-26",
+      "opponent": "Oldham 2nd XV",
+      "venue": "home",
+      "score": {
+        "carrington": 37,
+        "opponent": 17
+      },
+      "outcome": "W",
+      "club": {
+        "post": "https://www.instagram.com/carrington_rufc/p/Ddqs1GFMDJD/",
+        "posted": "2026-09-24",
+        "venue": "home",
+        "kickoff": "2:45pm",
+        "detail": "Trafford MV, Finny Bank Lane, M33 6LR"
+      }
+    },
+    {
+      "date": "2026-10-03",
+      "opponent": "Heaton Moor 3rd XV",
+      "venue": "away",
+      "outcome": "W",
+      "walkover": true
+    },
+    {
+      "date": "2026-10-10",
+      "opponent": "Congleton 2nd XV",
+      "venue": "away",
+      "score": {
+        "carrington": 26,
+        "opponent": 43
+      },
+      "outcome": "L"
+    },
+    {
+      "date": "2026-10-17",
+      "opponent": "Littleborough 3rd XV",
+      "venue": "home",
+      "outcome": "W",
+      "walkover": true,
+      "club": {
+        "post": "https://www.instagram.com/carrington_rufc/p/Dbio5joDCFX/",
+        "posted": "2026-08-02",
+        "venue": "home",
+        "detail": "Social calendar: “after the home game vs Littleborough 3”"
+      }
+    },
+    {
+      "date": "2026-10-24",
+      "opponent": "Stockport 4th XV",
+      "venue": "away",
+      "score": {
+        "carrington": 10,
+        "opponent": 17
+      },
+      "outcome": "L",
+      "club": {
+        "post": "https://www.instagram.com/carrington_rufc/p/DezeDq9CWuB/",
+        "posted": "2026-10-22",
+        "venue": "away",
+        "kickoff": "3:00pm",
+        "detail": "Stockport RUFC"
+      }
+    },
+    {
+      "date": "2026-10-31",
+      "opponent": "Broughton",
+      "venue": "home",
+      "score": {
+        "carrington": 36,
+        "opponent": 13
+      },
+      "outcome": "W",
+      "club": {
+        "post": "https://www.instagram.com/carrington_rufc/p/DfIkkiqR7lV/",
+        "posted": "2026-10-30",
+        "venue": "away",
+        "kickoff": "2:15pm",
+        "detail": "Broughton RUFC, Yew Street, M7 2HL"
+      }
+    },
+    {
+      "date": "2026-11-21",
+      "opponent": "Broughton Park 3rd XV",
+      "venue": "home",
+      "score": {
+        "carrington": 74,
+        "opponent": 24
+      },
+      "outcome": "W",
+      "club": {
+        "post": "https://www.instagram.com/carrington_rufc/p/Df__5h1x2hZ/",
+        "posted": "2026-11-21",
+        "venue": "home",
+        "kickoff": "2:15pm",
+        "detail": "Trafford MV, Finny Bank Lane"
+      }
+    },
+    {
+      "date": "2026-11-28",
+      "opponent": "Village Spartans",
+      "venue": "home",
+      "score": {
+        "carrington": 24,
+        "opponent": 17
+      },
+      "outcome": "W",
+      "club": {
+        "post": "https://www.instagram.com/carrington_rufc/p/DgSEeaFR3h8/",
+        "posted": "2026-11-28",
+        "venue": "home",
+        "kickoff": "2:15pm",
+        "detail": "Trafford MV, Finny Bank Lane"
+      }
+    },
+    {
+      "date": "2026-12-12",
+      "opponent": "Congleton 2nd XV",
+      "venue": "home",
+      "score": {
+        "carrington": 39,
+        "opponent": 19
+      },
+      "outcome": "W",
+      "club": {
+        "post": "https://www.instagram.com/carrington_rufc/p/Dg2XSdKIygn/",
+        "posted": "2026-12-12",
+        "venue": "home",
+        "kickoff": "2:15pm",
+        "detail": "Trafford MV, Finny Bank Lane"
+      }
+    },
+    {
+      "date": "2027-01-09",
+      "opponent": "Crewe & Nantwich 3rd XV",
+      "venue": "away"
+    },
+    {
+      "date": "2027-01-16",
+      "opponent": "Heaton Moor 3rd XV",
+      "venue": "home"
+    },
+    {
+      "date": "2027-01-23",
+      "opponent": "Littleborough 3rd XV",
+      "venue": "home"
+    },
+    {
+      "date": "2027-02-06",
+      "opponent": "Stockport 4th XV",
+      "venue": "home"
+    },
+    {
+      "date": "2027-02-13",
+      "opponent": "Broughton",
+      "venue": "away",
+      "query": "The first meeting with Broughton (31 Oct) was listed by the league as a Carrington home game but the club’s matchday post said it was played at Broughton. Confirm where this return fixture will be played."
+    },
+    {
+      "date": "2027-02-20",
+      "opponent": "Crewe & Nantwich 3rd XV",
+      "venue": "home",
+      "club": {
+        "post": "https://www.instagram.com/carrington_rufc/p/Dbio5joDCFX/",
+        "posted": "2026-08-02",
+        "venue": "home",
+        "detail": "Social calendar: “after the home game vs Crewe & Nantwich 3”"
+      }
+    },
+    {
+      "date": "2027-02-27",
+      "opponent": "Oldham 2nd XV",
+      "venue": "away"
+    },
+    {
+      "date": "2027-03-06",
+      "opponent": "Sale FC Norsemen",
+      "venue": "away"
+    },
+    {
+      "date": "2027-03-13",
+      "opponent": "Village Spartans",
+      "venue": "away"
+    },
+    {
+      "date": "2027-04-10",
+      "opponent": "Broughton Park 3rd XV",
+      "venue": "away"
+    },
+    {
+      "date": "2027-04-17",
+      "opponent": "Sale FC Norsemen",
+      "venue": "home",
+      "club": {
+        "post": "https://www.instagram.com/carrington_rufc/p/Dbio5joDCFX/",
+        "posted": "2026-08-02",
+        "detail": "Social calendar: “after our final game of the season vs Sale FC Norsemen”"
+      }
+    }
+  ],
+  "log": [
+    {
+      "date": "2026-12-14",
+      "by": "Manual check",
+      "source": "NOWIRUL Division 5 East page; club Instagram matchday posts",
+      "changes": [
+        "Season loaded: 9 results, 11 fixtures and the league table after the games of 12 Dec 2026. All 20 matches and the table matched the league page."
+      ]
+    }
+  ]
+}

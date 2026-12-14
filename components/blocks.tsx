@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { matchday, socials, training, venueShown } from "@/content/club";
-import { awaitingResult, carringtonRow, fixtureSources, formatMatchDate, homeGround, league, leagueTable, ordinal, results, ukToday, upcoming, type Match } from "@/content/fixtures";
+import { awaitingResult, carringtonRow, fixtureSources, venueLabel, formatMatchDate, homeGround, league, leagueTable, ordinal, results, ukToday, upcoming, type Match } from "@/content/fixtures";
 import { formatArticleDate, type Article } from "@/content/news";
 import { photos, type Photo as PhotoData, type PhotoKey } from "@/content/photos";
 import { isPublishable, publishable, type Sourced } from "@/lib/verification";
@@ -197,7 +197,7 @@ export function SeasonFixtures({ tone = "dark", limit = 6, today = ukToday() }: 
             <li key={m.date + m.opponent} className={`grid grid-cols-[4.5rem_1fr] items-center gap-4 border-b py-5 sm:grid-cols-[6rem_1fr_auto] ${line}`}>
               <time dateTime={m.date} className={`text-small ${muted}`}>{formatMatchDate(m.date, { weekday: "short", day: "numeric", month: "short" })}</time>
               <p className="font-semibold">{home ? `Carrington v ${m.opponent}` : `${m.opponent} v Carrington`}</p>
-              <p className={`col-start-2 text-small sm:col-start-3 ${muted}`}>{home ? "Home" : "Away"} · {m.kickoff ?? "KO tbc"}</p>
+              <p className={`col-start-2 text-small sm:col-start-3 ${muted}`}>{venueLabel(m)} · {m.state ? m.state[0].toUpperCase() + m.state.slice(1) : (m.kickoff ?? "KO tbc")}</p>
             </li>
           );
         })}
@@ -245,7 +245,7 @@ export function ResultsTable({ limit, tone = "light", today = ukToday() }: { lim
               </td>
               <th scope="row" className="py-5 pr-4 align-top font-normal">
                 <span className="block font-semibold">{m.opponent}</span>
-                <span className={`text-small ${muted}`}>{m.venue === "home" ? "Home" : "Away"}{m.outcome ? <span className="sm:hidden"> · {outcomeLabel(m.outcome)}</span> : null}</span>
+                <span className={`text-small ${muted}`}>{venueLabel(m)}{m.outcome ? <span className="sm:hidden"> · {outcomeLabel(m.outcome)}</span> : null}</span>
               </th>
               <td className="hidden py-5 pr-4 align-top sm:table-cell">
                 {m.outcome ? <span className={`inline-block rounded-full px-2.5 py-1 text-[0.6875rem] font-bold tracking-[0.12em] uppercase ${m.outcome === "W" ? "bg-gold text-ink" : tone === "dark" ? "bg-white/10 text-mist" : "bg-ink/[0.07] text-muted"}`}>{outcomeLabel(m.outcome)}</span> : null}

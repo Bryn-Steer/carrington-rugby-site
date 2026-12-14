@@ -25,7 +25,8 @@ export interface LeagueMatch {
   score?: { home: number; away: number };
   /** "home" or "away" side awarded a walkover. */
   walkover?: "home" | "away";
-  postponed?: boolean;
+  /** The league marked the match as not played on this date. */
+  state?: "postponed" | "cancelled" | "abandoned";
 }
 
 /** League spellings that differ from the names used on this site. */
@@ -75,7 +76,8 @@ export function parseLeaguePage(html: string): { table: LeagueRow[]; matches: Le
     let match: LeagueMatch | undefined;
     let r: RegExpMatchArray | null;
     if ((r = line.match(/^(.+?) (Home|Away) Walkover (.+)$/))) match = { date, home: name(r[1]), away: name(r[3]), walkover: r[2].toLowerCase() as "home" | "away" };
-    else if ((r = line.match(/^(.+?) Postponed (.+)$/))) match = { date, home: name(r[1]), away: name(r[2]), postponed: true };
+    else if ((r = line.match(/^(.+?) (Postponed|Cancelled|Canceled|Abandoned|Void) (.+)$/i)))
+      match = { date, home: name(r[1]), away: name(r[3]), state: r[2].toLowerCase() === "postponed" ? "postponed" : r[2].toLowerCase() === "abandoned" ? "abandoned" : "cancelled" };
     else if ((r = line.match(/^(.+?) (\d{1,3}) (\d{1,3}) (.+)$/))) match = { date, home: name(r[1]), away: name(r[4]), score: { home: +r[2], away: +r[3] } };
     else if ((r = line.match(/^(.+?) v (.+)$/))) match = { date, home: name(r[1]), away: name(r[2]) };
     else continue;
@@ -102,7 +104,7 @@ export function clubMatches(matches: LeagueMatch[], club: string) {
         : score
           ? (score.carrington > score.opponent ? "W" : score.carrington < score.opponent ? "L" : "D")
           : undefined;
-      return { date: m.date, opponent: home ? m.away : m.home, venue: us as "home" | "away", score, outcome, walkover: Boolean(m.walkover), postponed: Boolean(m.postponed) };
+      return { date: m.date, opponent: home ? m.away : m.home, venue: us as "home" | "away", score, outcome, walkover: Boolean(m.walkover), state: m.state };
     })
     .sort((a, b) => a.date.localeCompare(b.date));
 }

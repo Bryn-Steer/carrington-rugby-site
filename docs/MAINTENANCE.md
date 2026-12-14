@@ -19,14 +19,24 @@ All workflows have read-only permissions except the league check, which can open
 |---|---|
 | After each match | `npm run league:check -- --write`, review, merge (see `docs/FIXTURES.md`). |
 | Weekly | Glance at the Monday monitor run and any Dependabot pull requests. |
-| Monthly | Check the Vercel usage page stays within the plan's included credit. Check the club's Instagram for changes to kick-offs, training or contact details. |
+| Monthly | Check the Vercel usage page stays within the plan's included credit. Check the club's Instagram for changes to kick-offs, training or contact details. Review Search Console, Bing Webmaster Tools and the Google Business Profile. |
 | Quarterly | Run Lighthouse on `/`, `/fixtures` and `/membership` (mobile). Review `npm run content:check` with the club. |
 | Every six months | Review the cookie notice, accessibility statement and safeguarding page. |
-| Yearly | Review the privacy notice and the committee compliance pack, rotate who has access to GitHub, Vercel, the club Gmail and Instagram, and confirm domain auto-renewal. |
+| Yearly | Review the privacy notice and the committee compliance pack, rotate who has access to GitHub, Vercel, Cloudflare, Search Console, Bing, the Business Profile, the club Gmail and Instagram, and confirm domain auto-renewal (on; renews 18 April) and that the payment card is in date. |
 
-## Search Console and Bing
+## Search Console, Bing and Google Business Profile
 
-The site can be verified without touching DNS: set `GOOGLE_SITE_VERIFICATION` (the token from Search Console's "HTML tag" method) and, optionally, `BING_SITE_VERIFICATION` as Vercel environment variables for Production, then redeploy. Then submit `https://www.carringtonrugby.com/sitemap.xml`. Bing Webmaster Tools can import the property from Search Console.
+Set up on 14 December 2026:
+
+- **Google Search Console:** domain property `carringtonrugby.com`, verified by a `google-site-verification` TXT record in Cloudflare. Don't delete that record. The XML sitemap is submitted. More owners can be added under Settings → Users and permissions without touching DNS.
+- **Bing Webmaster Tools:** imported from Search Console; sitemap and all public URLs submitted.
+- **Google Business Profile:** the existing "Carrington RUFC" listing, managed but not yet verified (video verification at the ground). Address and phone decisions are with the committee.
+
+Check all three monthly (see the table above). The `GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION` environment variables remain available as an alternative meta-tag method but aren't needed.
+
+## Dependencies
+
+Dependabot opens pull requests weekly (npm) and monthly (Actions). Review each one: security fixes first, then grouped minor and patch updates once CI passes. Take a major upgrade only for a reason (a fix you need or an end of support), test it on a preview, and never merge one that fails CI. Majors of `typescript` and `@types/node` are ignored in `.github/dependabot.yml` until the toolchain and Vercel's Node runtime catch up. CI and the monitor run on Node 24, the same major as production.
 
 ## Running the audit locally
 

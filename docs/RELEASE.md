@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Domain | `www.carringtonrugby.com`. The apex `carringtonrugby.com` redirects to www with a 307, set up in Vercel. DNS is on Cloudflare nameservers and is unchanged by this release. |
-| Vercel project | `carrington-rugby-site` (team "bryn-steer's projects", Pro plan). A second project, `carrington-rugby-site-xqpn`, is also connected to this repository and builds every push to a `*.vercel.app` URL with no custom domain. It's a duplicate; those copies now send `noindex` and canonical tags point to www. Disconnecting or deleting it needs the owner's approval (see `docs/SECURITY.md`). |
+| Vercel project | `carrington-rugby-site` (team "bryn-steer's projects", Pro plan). A duplicate project, `carrington-rugby-site-xqpn`, built every push until it was deleted on 14 Dec 2026 after checks showed nothing depended on it. Each push now creates exactly one deployment. |
 | Git | `Bryn-Steer/carrington-rugby-site`. The production branch is `main`. Pushes to other branches create preview deployments. |
 | Framework | The project's preset is still **Create React App** (from the v1 site). `vercel.json` sets `"framework": "nextjs"` for each deployment from this repository. The project settings did not need to change, and an old commit still builds as CRA if it is redeployed. |
 | Environment variables | Only `CI` (a CRA leftover, harmless). The site needs none: it defaults to the canonical www URL, the enquiry form falls back to a prefilled email, and unconfirmed content stays hidden. |
@@ -73,3 +73,15 @@ If that deployment has expired under the project's 30-day retention policy, rede
 | Change | Privacy notice rewritten; new cookies, safeguarding and HTML sitemap pages; accessibility statement rewritten; terms and inclusion built as unpublished drafts; route registry; footer policy links; animation pause control; enquiry form consent box replaced with a privacy note; CSP, COOP and Permissions-Policy headers; `noindex` on non-canonical hosts; structured data and home ground address; CI, weekly monitor, Dependabot |
 | Live checks | Site audit (axe WCAG 2.2, headers, links, storage, third parties, overflow at 390 and 320): 24 pages, no failures. Lighthouse lab: 11 of 12 runs 100 in all categories; `/membership` mobile performance 99 |
 | Infrastructure | No DNS, domain, plan or environment-variable changes |
+
+### Closeout: dependencies, address and screen-reader fixes (14 December 2026)
+
+| | |
+|---|---|
+| Commit | `659f892` on `main` (fast-forward from `32b2911`) |
+| Preview checked | `8tniZyGCYPkeFrw1yeqpZ8w2uCy7`: 200, noindex, CSP, no console errors |
+| Production deployment | `E8LAD6LdN8TaQHoHvTRrVYDLpn7x` |
+| Previous production (rollback) | `2kh3kYYnvxTrMJjKtKrZvpDcxPcB` (32b2911) |
+| Change | puppeteer-core 26.1.0 (dev; clears dev-only advisories); actions/checkout and setup-node v7; CI and monitor on Node 24; home ground corrected to Finny Bank Road; accessible name for the home "One club" heading; accessibility statement describes the screen-reader walk-through |
+| Infrastructure | Duplicate Vercel project deleted. One TXT record added in Cloudflare for Search Console. No other DNS, domain, plan or environment changes |
+| Live checks | Full site audit against production after deploy: 24 pages, no failures (axe WCAG 2.2, links, headers, storage, third parties, overflow); home JS 160 KB; CSP, COOP, X-Frame-Options and HSTS present; /terms and /inclusion 404 (drafts) |

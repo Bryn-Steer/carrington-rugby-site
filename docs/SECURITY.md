@@ -36,7 +36,7 @@ Preview deployments additionally allow Vercel's comments toolbar (`vercel.live`)
 ## Known issues needing a decision
 
 - `legacy/` holds the archived v1 source, including a commercial template and 101 known-vulnerable development dependencies. It is never built or deployed, but it is public. See the private handover pack for the recommendation.
-- A second Vercel project, `carrington-rugby-site-xqpn`, is connected to this repository and builds every push. Its `*.vercel.app` address serves a public copy of the site (now `noindex`).
+- The duplicate Vercel project `carrington-rugby-site-xqpn` was deleted on 14 Dec 2026; only `carrington-rugby-site` builds from this repository.
 
 ## Reporting a vulnerability
 

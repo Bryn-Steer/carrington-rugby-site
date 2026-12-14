@@ -61,7 +61,7 @@ export function organisationJsonLd() {
       {
         "@type": "SportsActivityLocation",
         name: `${homeGround.name} (home ground)`,
-        address: { "@type": "PostalAddress", streetAddress: "Finny Bank Lane", addressLocality: "Sale", addressRegion: "Greater Manchester", postalCode: "M33 6LR", addressCountry: "GB" },
+        address: { "@type": "PostalAddress", streetAddress: "Finny Bank Road", addressLocality: "Sale", addressRegion: "Greater Manchester", postalCode: "M33 6LR", addressCountry: "GB" },
       },
       ...(!venueShown ? [] : [{
         "@type": "SportsActivityLocation",

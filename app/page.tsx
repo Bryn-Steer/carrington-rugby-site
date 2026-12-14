@@ -177,7 +177,7 @@ export default function HomePage() {
       <section aria-labelledby="club-title" className="section overflow-hidden">
         <div className="frame">
           <Chapter n="03" className="text-muted">Meet the Pigs</Chapter>
-          <h2 id="club-title" className="mt-6 text-display" data-reveal="">
+          <h2 id="club-title" className="mt-6 text-display" data-reveal="" aria-label="One club. One squad. All welcome.">
             One club.{" "}
             <span aria-hidden="true" className="relative inline-block h-[0.72em] w-[1.5em] -translate-y-[0.04em] overflow-hidden rounded-full align-middle">
               <Photo name="carry" sizes="240px" box="aspect-[25/12]" focus="50% 30%" />

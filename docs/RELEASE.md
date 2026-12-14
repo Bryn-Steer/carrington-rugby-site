@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Domain | `www.carringtonrugby.com`. The apex `carringtonrugby.com` redirects to www with a 307, set up in Vercel. DNS is on Cloudflare nameservers and is unchanged by this release. |
-| Vercel project | `carrington-rugby-site` (team "bryn-steer's projects", Pro plan). The second project, `carrington-rugby-site-xqpn`, has no deployments and no domain. It was left untouched. |
+| Vercel project | `carrington-rugby-site` (team "bryn-steer's projects", Pro plan). A second project, `carrington-rugby-site-xqpn`, is also connected to this repository and builds every push to a `*.vercel.app` URL with no custom domain. It's a duplicate; those copies now send `noindex` and canonical tags point to www. Disconnecting or deleting it needs the owner's approval (see `docs/SECURITY.md`). |
 | Git | `Bryn-Steer/carrington-rugby-site`. The production branch is `main`. Pushes to other branches create preview deployments. |
 | Framework | The project's preset is still **Create React App** (from the v1 site). `vercel.json` sets `"framework": "nextjs"` for each deployment from this repository. The project settings did not need to change, and an old commit still builds as CRA if it is redeployed. |
 | Environment variables | Only `CI` (a CRA leftover, harmless). The site needs none: it defaults to the canonical www URL, the enquiry form falls back to a prefilled email, and unconfirmed content stays hidden. |
@@ -57,7 +57,19 @@ If that deployment has expired under the project's 30-day retention policy, rede
 | | |
 |---|---|
 | Commit | `af98507` on `main` (fast-forward from `81f8b45`) |
-| Production deployment | Built from `af98507`; the preview built cleanly first |
+| Production deployment | `EMAf1iBGGcXpY9ocrZvTTHQwJUFa`, built from `af98507`; the preview built cleanly first |
 | Previous production (rollback) | `33r1TeD4Vt4zTS7rGcLZFfysVdwS` (81f8b45) |
 | Change | carringtonrufc@gmail.com confirmed by the club; Instagram direct messages (ig.me/m/carrington_rufc) offered alongside it. Both are set in `channels` in `content/club.ts`. |
 | Live checks | All 21 routes return 200 and link only to carringtonrufc@gmail.com; Instagram links resolve; the closing band, contact page, mobile menu and forms were checked at 1440 and 390 with no console errors |
+
+### Compliance, accessibility, security and SEO (14 December 2026)
+
+| | |
+|---|---|
+| Commit | `0419c71` on `main` (fast-forward from `f77a568`), branch `compliance-and-optimisation` |
+| Preview checked | `59hUH7hSJeXRWJcZExkTx8vqgLPd`: preview CSP, `noindex`, no console or CSP errors |
+| Production deployment | `6Jjjqkmv1GSxLQ9hfJNTRCNTSCjK` |
+| Previous production (rollback) | `5M4Bd5KBdDdGkjiYGBdBdDHnkw42` (f77a568). Git tag `release-2026-12-14-contact` |
+| Change | Privacy notice rewritten; new cookies, safeguarding and HTML sitemap pages; accessibility statement rewritten; terms and inclusion built as unpublished drafts; route registry; footer policy links; animation pause control; enquiry form consent box replaced with a privacy note; CSP, COOP and Permissions-Policy headers; `noindex` on non-canonical hosts; structured data and home ground address; CI, weekly monitor, Dependabot |
+| Live checks | Site audit (axe WCAG 2.2, headers, links, storage, third parties, overflow at 390 and 320): 24 pages, no failures. Lighthouse lab: 11 of 12 runs 100 in all categories; `/membership` mobile performance 99 |
+| Infrastructure | No DNS, domain, plan or environment-variable changes |

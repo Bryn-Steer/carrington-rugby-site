@@ -85,6 +85,7 @@ export function SiteHeader() {
   return (
     <>
       <header
+        onFocus={() => setHidden(false)}
         className={`on-dark fixed inset-x-0 top-0 z-[70] text-white transition-[transform,background-color,box-shadow] duration-[450ms] ease-[var(--ease-out)] ${
           hidden && !open ? "-translate-y-full" : ""
         } ${solid ? "bg-night/82 shadow-[0_1px_0_rgb(255_240_230/0.08)] backdrop-blur-xl backdrop-saturate-150" : "bg-[linear-gradient(to_bottom,rgb(18_12_13/0.55),rgb(18_12_13/0))]"}`}
@@ -139,13 +140,12 @@ export function SiteHeader() {
         </div>
       </header>
 
-      {/* Mobile and tablet menu: a scarlet stage that wipes down from the header */}
+      {/* Mobile and tablet menu: a scarlet stage that wipes down from the header.
+          A disclosure, not a dialog: the Close toggle lives in the header, and
+          everything behind the panel is made inert while it is open. */}
       <div
         id="site-menu"
         ref={panelRef}
-        role="dialog"
-        aria-modal="true"
-        aria-label="Site menu"
         data-state={open ? "open" : "closed"}
         inert={!open}
         className="menu-panel on-red bg-red-glow grain fixed inset-0 z-[60] overflow-y-auto text-white lg:hidden"

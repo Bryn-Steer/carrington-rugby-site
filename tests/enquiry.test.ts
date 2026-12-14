@@ -1,16 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { emptyEnquiry, enquiryBody, isSpam, mailtoHref, prefillFromQuery, validateEnquiry, type Enquiry } from "@/lib/enquiry";
 
-const valid: Enquiry = { ...emptyEnquiry, name: "Sam Taylor", email: "sam@example.com", interest: "playing", experience: "never", consent: true };
+const valid: Enquiry = { ...emptyEnquiry, name: "Sam Taylor", email: "sam@example.com", interest: "playing", experience: "never" };
 
 describe("validateEnquiry", () => {
   it("accepts a complete playing enquiry", () => {
     expect(validateEnquiry(valid)).toEqual({});
   });
 
-  it("requires name, email, interest and consent", () => {
+  it("requires name, email and interest (no consent box: replies rely on legitimate interests)", () => {
     const errors = validateEnquiry(emptyEnquiry);
-    expect(Object.keys(errors).sort()).toEqual(["consent", "email", "interest", "name"]);
+    expect(Object.keys(errors).sort()).toEqual(["email", "interest", "name"]);
   });
 
   it("rejects malformed email addresses", () => {

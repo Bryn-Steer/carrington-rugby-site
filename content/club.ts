@@ -43,7 +43,7 @@ export const matchday = {
   kickoff: { value: "Confirmed with each fixture", status: "verified", source: "Club Instagram matchday posts 2026/27: 2:15pm for recent home games, 2:45pm on the opening day, 3:00pm away at Stockport" } satisfies Fact,
   /** Stated only because the club's posts show it; see content/fixtures.ts for each match. */
   recentHomeKickoff: { value: "2:15pm", status: "verified", source: "Club Instagram: home games on 21 Nov, 28 Nov and 12 Dec 2026 all kicked off at 2:15pm" } satisfies Fact,
-  venue: { value: "Home games at Trafford MV, Finny Bank Lane, M33 6LR", status: "verified", source: "Club Instagram, 24 Sep 2026: new ground share with Trafford MV; every home matchday post since gives Trafford MV, Finny Bank Lane" } satisfies Fact,
+  venue: { value: "Home games at Trafford MV, Finny Bank Lane, Sale, M33 6LR", status: "verified", source: "Club Instagram, 24 Sep 2026: new ground share with Trafford MV; every home matchday post since gives Trafford MV, Finny Bank Lane" } satisfies Fact,
 } as const;
 
 export const contact = {

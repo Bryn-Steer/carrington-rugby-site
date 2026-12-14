@@ -2,10 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { channels, club, contact, footerNavigation, invitation, socials, training, trainingWhere } from "@/content/club";
+import { policyLinks } from "@/content/routes";
 import { publishable } from "@/lib/verification";
 import { CrestBadge } from "../brand";
 import { Confirm } from "../Confirm";
 import { Arrow, Photo } from "../ui";
+import { MotionToggle } from "./MotionToggle";
 
 const i = (n: number) => ({ "--i": n }) as CSSProperties;
 
@@ -114,17 +116,19 @@ export function SiteFooter() {
         </div>
 
         <div className="frame">
-          <div className="flex flex-col gap-3 border-t border-line-dark py-7 text-[0.8125rem] text-mist sm:flex-row sm:items-center sm:justify-between">
-            <p>© {year} {club.name}. Affiliated to {club.constituentBody}.</p>
-            <ul className="flex flex-wrap gap-x-6 gap-y-2">
-              <li><Link href="/privacy" className="transition-colors hover:text-white">Privacy</Link></li>
-              <li><Link href="/accessibility" className="transition-colors hover:text-white">Accessibility</Link></li>
-              <li><Link href="/sitemap.xml" className="transition-colors hover:text-white" prefetch={false}>Sitemap</Link></li>
-              <li>
-                Designed &amp; developed by{" "}
-                <a href="https://www.xorify.com" className="text-white underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-gold" rel="noopener">Xorify</a>.
-              </li>
-            </ul>
+          <div className="flex flex-col gap-3 border-t border-line-dark py-7 text-[0.8125rem] text-mist lg:flex-row lg:items-center lg:justify-between">
+            <p>
+              © {year} {club.name}. Affiliated to {club.constituentBody}. Designed &amp; developed by{" "}
+              <a href="https://www.xorify.com" className="text-white underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-gold" rel="noopener">Xorify</a>.
+            </p>
+            <nav aria-label="Policies and legal information">
+              <ul className="flex flex-wrap gap-x-6 gap-y-2">
+                {policyLinks.map((l) => (
+                  <li key={l.path}><Link href={l.path} className="inline-block py-1 transition-colors hover:text-white">{l.path === "/privacy" ? "Privacy" : l.label}</Link></li>
+                ))}
+                <li><MotionToggle className="py-1" /></li>
+              </ul>
+            </nav>
           </div>
         </div>
       </div>

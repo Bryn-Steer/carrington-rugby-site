@@ -23,7 +23,7 @@ const FORM_ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT;
 type Status = "idle" | "sending" | "sent-endpoint" | "sent-mailto" | "failed";
 
 const fieldBase =
-  "mt-2 block w-full rounded-[12px] border border-ink/15 bg-white px-4 py-3 text-base text-ink transition-[border-color,box-shadow] duration-200 placeholder:text-muted hover:border-ink/30 focus:border-ink focus:shadow-[0_0_0_3px_rgb(200_20_15/0.14)] focus:outline-none aria-[invalid=true]:border-red";
+  "mt-2 block w-full rounded-[12px] border border-ink/15 bg-white px-4 py-3 text-base text-ink transition-[border-color,box-shadow] duration-200 placeholder:text-muted hover:border-ink/30 focus:border-ink focus:shadow-[0_0_0_3px_rgb(200_9_12/0.35)] focus:outline-none aria-[invalid=true]:border-red";
 
 const messageHints: Partial<Record<string, string>> = {
   playing: "Anything we should know: questions, injuries, when you’d like to start.",
@@ -170,16 +170,11 @@ export function EnquiryForm({ to, defaultInterest = "", defaultExperience = "", 
         <input id={fid("company")} name="company" tabIndex={-1} autoComplete="off" value={values.company} onChange={(e) => set("company", e.target.value)} />
       </div>
 
-      <div className="mt-6">
-        <label className="flex cursor-pointer items-start gap-3 text-small">
-          <input id={fid("consent")} type="checkbox" checked={values.consent} onChange={(e) => set("consent", e.target.checked)} className="mt-0.5 size-5 shrink-0 accent-red" aria-invalid={!!errors.consent} aria-describedby={errors.consent ? `${fid("consent")}-error` : undefined} />
-          <span>
-            I’m happy for Carrington RUFC to use these details to reply to me. See the{" "}
-            <a href="/privacy" className="link font-semibold">privacy notice</a>.
-          </span>
-        </label>
-        {errors.consent ? <p id={`${fid("consent")}-error`} className="mt-2 font-semibold text-red-deep">{errors.consent}</p> : null}
-      </div>
+      <p id={`${id}-privacy`} className="mt-6 text-small text-muted">
+        {FORM_ENDPOINT ? "Your message goes to the club’s inbox. " : "Nothing you type here is sent to or stored by this website: your own email app sends the message to the club. "}
+        The club uses your details only to reply and help you get involved. See the{" "}
+        <a href="/privacy#enquiries" className="link font-semibold text-ink">privacy notice</a>.
+      </p>
 
       <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
         <Button type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Send message"}</Button>

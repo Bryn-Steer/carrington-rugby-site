@@ -71,7 +71,7 @@ export const league = seasonData.competition;
 /** The club's home ground for 2026/27 (a ground share), as the club publishes it. */
 export const homeGround = {
   name: "Trafford MV",
-  address: "Finny Bank Lane, M33 6LR",
+  address: "Finny Bank Lane, Sale, M33 6LR",
   status: "verified",
   source: "Club Instagram, 24 Sep 2026: “our first ever match at our new ground share” at Trafford MV, Finny Bank Lane, M33 6LR; repeated in every home matchday post since",
 } as const satisfies Sourced & { name: string; address: string };

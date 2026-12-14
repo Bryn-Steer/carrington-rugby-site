@@ -1,0 +1,51 @@
+# Weekly check of the live site, free on a public repository.
+#
+# Audits https://www.carringtonrugby.com (availability, sitemap, links,
+# metadata, headers, accessibility, no cookies or trackers), checks the TLS
+# certificate and domain expiry, and flags results the league has published
+# but the site doesn't show yet. A failed run emails the repository's
+# maintainers through GitHub's normal notifications; nothing is sent anywhere
+# else, and the workflow can only read the repository.
+name: Live site monitor
+
+on:
+  schedule:
+    - cron: "0 7 * * 1" # Mondays, 07:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Audit the live site
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: node scripts/site-audit.mjs https://www.carringtonrugby.com --report audit.md
+      - name: Certificate and domain expiry
+        run: |
+          end=$(echo | openssl s_client -servername www.carringtonrugby.com -connect www.carringtonrugby.com:443 2>/dev/null | openssl x509 -noout -enddate | cut -d= -f2)
+          days=$(( ($(date -d "$end" +%s) - $(date +%s)) / 86400 ))
+          echo "TLS certificate expires $end ($days days)" | tee -a audit.md
+          [ "$days" -gt 14 ] || { echo "::error::TLS certificate expires in $days days"; exit 1; }
+          sudo apt-get install -y -qq whois > /dev/null
+          exp=$(whois carringtonrugby.com | grep -i -m1 "Registry Expiry Date" | awk '{print $NF}')
+          if [ -n "$exp" ]; then
+            ddays=$(( ($(date -d "$exp" +%s) - $(date +%s)) / 86400 ))
+            echo "Domain registration expires $exp ($ddays days)" | tee -a audit.md
+            [ "$ddays" -gt 45 ] || echo "::warning::Domain registration expires in $ddays days: check auto-renew"
+          fi
+      - name: Results awaiting publication
+        run: npx tsx scripts/freshness-check.ts | tee -a audit.md
+      - name: Report
+        if: always()
+        run: test -f audit.md && cat audit.md >> "$GITHUB_STEP_SUMMARY" || true

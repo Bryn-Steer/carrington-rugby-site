@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { channels, club, contact, siteUrl, socials, training, venueShown } from "@/content/club";
+import { homeGround } from "@/content/fixtures";
 import { isPublishable } from "@/lib/verification";
 
 export const defaultDescription =
-  "Carrington RUFC, “The Pigs”: a friendly grassroots rugby union club in Carrington, Greater Manchester, since 1957. New and returning players welcome. Training on Wednesday evenings.";
+  "Carrington RUFC, “The Pigs”: a friendly grassroots rugby union club in Carrington, Greater Manchester, since 1957. Home games at Trafford MV, Sale. New and returning players welcome, with training on Wednesday evenings.";
 
 interface PageMetaInput {
   title: string;
@@ -56,17 +57,31 @@ export function organisationJsonLd() {
     areaServed: { "@type": "Place", name: "Carrington, Partington and Trafford, Greater Manchester" },
     memberOf: { "@type": "SportsOrganization", name: club.constituentBody },
     sameAs: socials.filter(isPublishable).map((s) => s.href),
-    location: !venueShown ? undefined : {
-      "@type": "SportsActivityLocation",
-      name: `${training.venue.value} (training)`,
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Partington",
-        addressRegion: "Greater Manchester",
-        postalCode: training.postcode.value,
-        addressCountry: "GB",
+    location: [
+      {
+        "@type": "SportsActivityLocation",
+        name: `${homeGround.name} (home ground)`,
+        address: { "@type": "PostalAddress", streetAddress: "Finny Bank Lane", addressLocality: "Sale", addressRegion: "Greater Manchester", postalCode: "M33 6LR", addressCountry: "GB" },
       },
-    },
+      ...(!venueShown ? [] : [{
+        "@type": "SportsActivityLocation",
+        name: `${training.venue.value} (training)`,
+        address: { "@type": "PostalAddress", addressLocality: "Partington", addressRegion: "Greater Manchester", postalCode: training.postcode.value, addressCountry: "GB" },
+      }]),
+    ],
+  };
+}
+
+/** Schema.org WebSite, published by the club. */
+export function websiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${siteUrl}/#website`,
+    name: club.name,
+    url: siteUrl,
+    inLanguage: "en-GB",
+    publisher: { "@id": `${siteUrl}/#club` },
   };
 }
 

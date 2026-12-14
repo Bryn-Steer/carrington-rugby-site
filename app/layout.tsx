@@ -6,7 +6,7 @@ import { RevealObserver } from "@/components/site/RevealObserver";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { club, siteUrl } from "@/content/club";
-import { defaultDescription, organisationJsonLd } from "@/lib/seo";
+import { defaultDescription, organisationJsonLd, websiteJsonLd } from "@/lib/seo";
 import "./globals.css";
 
 /*
@@ -27,6 +27,12 @@ export const metadata: Metadata = {
   },
   manifest: "/manifest.webmanifest",
   formatDetection: { telephone: false },
+  /* Search Console / Bing ownership via HTML tag (no DNS change). Set the
+     tokens as Vercel environment variables; see docs/MAINTENANCE.md. */
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : undefined,
+  },
 };
 
 export const viewport: Viewport = {
@@ -40,8 +46,9 @@ export const viewport: Viewport = {
  * before first paint unless reduced motion is requested; RevealObserver then
  * reveals [data-reveal] elements as they scroll in. If it has not started
  * within four seconds the class is removed, so nothing can stay hidden.
+ * A visitor who paused animation (MotionToggle) gets the "paused" class too.
  */
-const motionHead = `(function(){try{if(/[?&]review/.test(location.search))document.documentElement.classList.add('review');if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){document.documentElement.classList.add('motion');setTimeout(function(){if(!window.__reveal)document.documentElement.classList.remove('motion')},4000)}}catch(e){}})();`;
+const motionHead = `(function(){try{if(/[?&]review/.test(location.search))document.documentElement.classList.add('review');if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){document.documentElement.classList.add('motion');try{if(localStorage.getItem('carrington:motion')==='paused')document.documentElement.classList.add('paused')}catch(e){}setTimeout(function(){if(!window.__reveal)document.documentElement.classList.remove('motion')},4000)}}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -59,6 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </main>
         <SiteFooter />
         <JsonLd data={organisationJsonLd()} />
+        <JsonLd data={websiteJsonLd()} />
         <RevealObserver />
         <MotionEffects />
       </body>

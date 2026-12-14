@@ -27,7 +27,6 @@ export interface Enquiry {
   interest: Interest | "";
   experience: Experience | "";
   message: string;
-  consent: boolean;
   /** Honeypot: must stay empty. */
   company: string;
 }
@@ -41,7 +40,6 @@ export const emptyEnquiry: Enquiry = {
   interest: "",
   experience: "",
   message: "",
-  consent: false,
   company: "",
 };
 
@@ -59,7 +57,6 @@ export function validateEnquiry(e: Enquiry): EnquiryErrors {
   if (e.interest === "playing" && !e.experience) errors.experience = "Tell us how much rugby you’ve played.";
   if ((e.interest === "other" || e.interest === "sponsorship") && e.message.trim().length < 10) errors.message = "Tell us a little more, in at least 10 characters.";
   if (e.message.length > 2000) errors.message = "Keep your message under 2,000 characters.";
-  if (!e.consent) errors.consent = "Tick the box so we can reply to you.";
   return errors;
 }
 

@@ -139,7 +139,7 @@ export default function HomePage() {
                       <span className={`rounded-full px-2.5 py-1 ${m.outcome === "W" ? "bg-gold text-ink" : "bg-white/10 text-mist"}`}>{m.outcome === "W" ? "Won" : m.outcome === "L" ? "Lost" : "Drawn"}</span>
                     </div>
                     {m.score ? (
-                      <p className="mt-5 flex items-baseline gap-2 text-[clamp(3rem,2rem+3vw,4.25rem)] leading-[0.85] font-extrabold [font-stretch:62%]">
+                      <p className="mt-5 flex items-baseline gap-2 text-[clamp(3rem,2rem+3vw,4.25rem)] leading-[0.85] font-extrabold [font-stretch:62%]" aria-hidden="true">
                         <span className={`tabular ${m.outcome === "W" ? "text-gold" : ""}`} data-count={m.score.carrington}>{m.score.carrington}</span>
                         <span className="text-white/30">–</span>
                         <span className="tabular text-white/80" data-count={m.score.opponent}>{m.score.opponent}</span>
@@ -147,6 +147,7 @@ export default function HomePage() {
                     ) : (
                       <p className={`mt-5 text-[clamp(3rem,2rem+3vw,4.25rem)] leading-[0.85] font-extrabold uppercase [font-stretch:62%] ${m.outcome === "W" ? "text-gold" : ""}`}>{m.outcomeNote}</p>
                     )}
+                    {m.score ? <p className="sr-only">Score: Carrington {m.score.carrington}, {m.opponent} {m.score.opponent}.</p> : null}
                     <p className="mt-3 font-semibold">Carrington v {m.opponent}</p>
                     <p className="text-small text-mist">{venueLabel(m)}</p>
                   </li>

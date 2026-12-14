@@ -16,7 +16,7 @@ const verified: Pick<Sourced, "status" | "source"> = { status: "verified", sourc
 /* ======================================================================== */
 type Crumb = { href: string; label: string };
 
-function Crumbs({ crumbs }: { crumbs: Crumb[] }) {
+export function Crumbs({ crumbs }: { crumbs: Crumb[] }) {
   return (
     <nav aria-label="Breadcrumb" className="text-[0.75rem] font-bold tracking-[0.14em] text-white/65 uppercase" data-hero="fade">
       <ol className="flex flex-wrap items-center gap-2">

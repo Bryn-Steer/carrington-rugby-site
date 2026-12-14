@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
+import { MotionToggle } from "./site/MotionToggle";
 
 /**
  * Brand elements built around the official crest. The crest itself is only
@@ -7,7 +8,10 @@ import type { CSSProperties, ReactNode } from "react";
  * here redraws it.
  */
 
-/** A continuous typographic ribbon. Decorative: hidden from assistive tech. */
+/**
+ * A continuous typographic ribbon. Decorative, so hidden from assistive tech;
+ * the pause button beside it stops all continuous motion (WCAG 2.2.2).
+ */
 export function Marquee({ words, tone = "gold", speed = 42, className = "" }: {
   words: string[];
   tone?: "gold" | "red" | "night";
@@ -31,13 +35,16 @@ export function Marquee({ words, tone = "gold", speed = 42, className = "" }: {
     </div>
   );
   return (
-    <div aria-hidden="true" className={`marquee overflow-hidden py-4 select-none sm:py-5 ${tones[tone]} ${className}`} style={{ "--marquee-speed": `${speed}s` } as CSSProperties}>
-      <div className="marquee-track">
-        {run}
-        {run}
-        {run}
-        {run}
+    <div className={`relative ${tones[tone]} ${className}`}>
+      <div aria-hidden="true" className="marquee overflow-hidden py-4 select-none sm:py-5" style={{ "--marquee-speed": `${speed}s` } as CSSProperties}>
+        <div className="marquee-track">
+          {run}
+          {run}
+          {run}
+          {run}
+        </div>
       </div>
+      <MotionToggle variant="icon" className="absolute top-1/2 right-[var(--inset)] -translate-y-1/2" />
     </div>
   );
 }

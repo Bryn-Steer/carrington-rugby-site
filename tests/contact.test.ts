@@ -24,11 +24,12 @@ describe("contact channels", () => {
     expect(socials.find((s) => s.label === "Instagram")).toMatchObject({ href: channels.instagram.profile, handle: "@carrington_rufc", status: "verified" });
   });
 
-  it("has no other email address anywhere in the site's code or content", () => {
+  it("has no other club email address anywhere in the site's code or content", () => {
+    // The only other address allowed is the RFU Safeguarding Team's, published by the RFU.
     const found = new Set<string>();
     for (const f of ["app", "components", "content", "lib"].flatMap(files)) {
       for (const m of readFileSync(f, "utf8").matchAll(/[\w.+-]+@[\w-]+\.[\w.]+/g)) if (!/@example\.com/i.test(m[0])) found.add(m[0].toLowerCase());
     }
-    expect([...found]).toEqual(["carringtonrufc@gmail.com"]);
+    expect([...found].sort()).toEqual(["carringtonrufc@gmail.com", "safeguarding@rfu.com"]);
   });
 });

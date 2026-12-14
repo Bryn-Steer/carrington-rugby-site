@@ -20,6 +20,8 @@ npm run dev        # http://localhost:3000, with unconfirmed content outlined
 | `npm start` | Serve the production build on port 3000 |
 | `npm run check` | Type-check, lint, unit tests and content report |
 | `npm run content:check` | List every fact still awaiting club confirmation (`-- --strict` to fail on hidden items) |
+| `node scripts/site-audit.mjs <url>` | Release audit of a running site: sitemap, links, metadata, headers, WCAG 2.2 AA (axe-core), reflow, reduced motion, no cookies or trackers (see `docs/MAINTENANCE.md`) |
+| `node scripts/secret-scan.mjs` | Fail on credentials or personal phone numbers in tracked files |
 
 ## Editing content
 
@@ -69,9 +71,15 @@ Copy `.env.example` to `.env.local`. None of the variables are secret, and none 
 - `NEXT_PUBLIC_SITE_URL`: canonical URL (default `https://www.carringtonrugby.com`).
 - `NEXT_PUBLIC_FORM_ENDPOINT`: optional JSON form endpoint. Without it, forms open the visitor's email app.
 - `NEXT_PUBLIC_SHOW_UNCONFIRMED`: set to `true` to show unconfirmed content in a production build (for preview deploys only).
+- `NEXT_PUBLIC_SHOW_DRAFTS`: set to `true` to render draft policy pages (`/terms`, `/inclusion`) for committee review. They 404 in production until marked published in `content/routes.ts`.
+- `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION`: optional search-engine ownership tokens (HTML tag method).
+
+Pages are listed once, in `content/routes.ts`: the XML sitemap, the visitor sitemap at `/sitemap` and the footer's policy links are generated from it, and a test fails if a page is missing from it.
 
 ## Documentation
 
+- `docs/SECURITY.md`: security headers, CSP rationale and known issues.
+- `docs/MAINTENANCE.md`: automated checks, the maintenance schedule, search-engine verification and recovery.
 - `docs/DESIGN-SYSTEM.md`: v5 "The Pigs" identity: colour, type, brand components, layout and motion.
 - `docs/FIXTURES.md`: where match data comes from, updating it after each game, and automatic updates.
 - `docs/NOWIRUL-PERMISSION-REQUEST.md`: draft email asking the league for permission to automate (not sent).

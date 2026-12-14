@@ -85,3 +85,14 @@ If that deployment has expired under the project's 30-day retention policy, rede
 | Change | puppeteer-core 26.1.0 (dev; clears dev-only advisories); actions/checkout and setup-node v7; CI and monitor on Node 24; home ground corrected to Finny Bank Road; accessible name for the home "One club" heading; accessibility statement describes the screen-reader walk-through |
 | Infrastructure | Duplicate Vercel project deleted. One TXT record added in Cloudflare for Search Console. No other DNS, domain, plan or environment changes |
 | Live checks | Full site audit against production after deploy: 24 pages, no failures (axe WCAG 2.2, links, headers, storage, third parties, overflow); home JS 160 KB; CSP, COOP, X-Frame-Options and HSTS present; /terms and /inclusion 404 (drafts) |
+
+### Accessibility statement: live VoiceOver testing (14 December 2026)
+
+| | |
+|---|---|
+| Commit | `150c515` on `main` (fast-forward from `078542f`) |
+| Preview | `CZPAZMX89NVETGiBzBjQgHny8DFo`: built and Ready |
+| Production deployment | `HA3pnRFdYSJHNteqQ5JiDcXpDErd` |
+| Previous production (rollback) | `HiW7dm7zi9TNr3UwzG8ZpT5oHqnq` (078542f) |
+| Change | Accessibility statement only: records VoiceOver testing in Safari on macOS and states what has not been tested (NVDA/JAWS, iOS, disabled users, independent audit). No code or design change |
+| Checks | `npm run check` passed; local site audit: 24 pages, no failures; live: new text present, key pages 200, CSP and HSTS present |

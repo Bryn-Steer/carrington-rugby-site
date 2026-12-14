@@ -51,3 +51,13 @@ If that deployment has expired under the project's 30-day retention policy, rede
 | Content | 9 results, 11 fixtures and the table for NOWIRUL Division 5 East (all matching the league page on 14 Dec); home ground Trafford MV; both Broughton fixtures "Venue tbc" |
 | Live Lighthouse | `/` and `/fixtures`, mobile and desktop: 100 in all four categories, CLS 0 |
 | Infrastructure | `.github/workflows/league-check.yml` added. Its schedule is off until the `NOWIRUL_AUTOMATION` repository variable is set. No Vercel, DNS or plan changes. |
+
+### Contact: confirmed email and Instagram (14 December 2026)
+
+| | |
+|---|---|
+| Commit | `af98507` on `main` (fast-forward from `81f8b45`) |
+| Production deployment | Built from `af98507`; the preview built cleanly first |
+| Previous production (rollback) | `33r1TeD4Vt4zTS7rGcLZFfysVdwS` (81f8b45) |
+| Change | carringtonrufc@gmail.com confirmed by the club; Instagram direct messages (ig.me/m/carrington_rufc) offered alongside it. Both are set in `channels` in `content/club.ts`. |
+| Live checks | All 21 routes return 200 and link only to carringtonrufc@gmail.com; Instagram links resolve; the closing band, contact page, mobile menu and forms were checked at 1440 and 390 with no console errors |
